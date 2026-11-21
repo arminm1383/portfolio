@@ -1,60 +1,64 @@
-/* ── Sidebar navbar (Figma "Navbar" component set 2227:457): rows of Open Sans 16 with a right arrow at the far
-   edge, 12 apart, padded 24 4. Current page at full opacity, the rest at 50%. Backdrop blur 9.15px and a soft drop
-   shadow under the text and arrows. Sizes are Figma pixels × --sb-u (see Sidebar.css), so the navbar scales with
-   the sidebar. ── */
+/* ── Sidebar nav (Figma "navbar" component 2373:4100, gap 26): "Navbar/Default" (the pages) and "Navbar/Subbar"
+   (the contact "nodes"). Each list: padded 0 4, no effects (no blur or shadow); a black Pixelify Sans 12 heading,
+   then rows of a number + label in Open Sans 12, 8 apart. Rows are 4 apart in the page list, 2 in the nodes.
+   Colour: the current page at 100%, every other row (pages and nodes) at 50%. Sizes are Figma pixels × --sb-u
+   (see Sidebar.css), so the nav scales with the sidebar. ── */
+.sidebar-nav-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: calc(26 * var(--sb-u));
+}
+
 .sidebar-nav {
   box-sizing: border-box;
   width: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  gap: calc(12 * var(--sb-u));
-  padding: calc(24 * var(--sb-u)) calc(4 * var(--sb-u));
-  border-radius: calc(12 * var(--sb-u));
-  backdrop-filter: blur(9.15px);
-  -webkit-backdrop-filter: blur(9.15px);
-  filter: drop-shadow(0 calc(4 * var(--sb-u)) calc(4 * var(--sb-u)) rgba(0, 0, 0, 0.08));
+  align-items: flex-start;
+  gap: calc(4 * var(--sb-u));
+  padding: 0 calc(4 * var(--sb-u));
 }
 
-/* Figma row: label and a 27px-tall arrow slot, bottom-aligned; the arrow sits 6px off the bottom */
+.sidebar-nav--nodes {
+  gap: calc(2 * var(--sb-u));
+}
+
+.sidebar-nav-heading {
+  min-height: calc(14 * var(--sb-u));
+  font-family: var(--font-pixel-display);
+  font-size: max(11px, calc(12 * var(--sb-u)));
+  line-height: normal;
+  color: #000;
+}
+
 .sidebar-nav-item {
+  appearance: none;
   display: flex;
-  align-items: flex-end;
-  gap: calc(12 * var(--sb-u));
-  min-height: calc(27 * var(--sb-u));
+  align-items: flex-start;
+  gap: calc(8 * var(--sb-u));
+  min-height: calc(17 * var(--sb-u));
+  padding: 0;
+  border: 0;
+  background: none;
   font-family: var(--font-body);
-  font-size: max(13px, calc(16 * var(--sb-u)));
+  font-size: max(11px, calc(12 * var(--sb-u)));
   font-weight: 400;
   line-height: normal;
   color: #000;
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
   opacity: 0.5;
   transition: opacity 0.2s ease;
 }
 
-.sidebar-nav-item--current {
-  opacity: 1;
-}
-
-.sidebar-nav-arrow {
-  display: block;
-  width: calc(16 * var(--sb-u));
-  height: calc(12 * var(--sb-u));
-  margin: 0 0 calc(6 * var(--sb-u)) auto;
-  flex-shrink: 0;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Only live pages react on hover; unbuilt ones ("play") stay inert */
-.sidebar-nav-item--link:hover {
+/* Rows brighten on hover; the current page stays at full opacity */
+.sidebar-nav-item:hover {
   opacity: 0.8;
 }
 
+.sidebar-nav-item--current,
 .sidebar-nav-item--current:hover {
   opacity: 1;
-}
-
-.sidebar-nav-item--link:hover .sidebar-nav-arrow {
-  transform: translateX(calc(4 * var(--sb-u)));
 }

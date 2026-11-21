@@ -1,5 +1,5 @@
-/* ── About page content (Figma v2.2 About frame 2227:88). The sidebar, shell and footer live in
-   components/Sidebar.css and components/SidebarPage.css. ── */
+/* ── About page content (Figma About frame 2227:88). The sidebar and shell live in components/Sidebar.css and
+   components/SidebarPage.css. ── */
 
 /* ── Photos — three masonry columns (285 | 408 | 329 = 1058, gap 18; photos 20 apart) ── */
 .about-photos {

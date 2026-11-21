@@ -1,6 +1,6 @@
-/* ── Sidebar (Figma v2.2 "Side Navbar" component 2227:58903, drawn in a 1648×1024 frame: vertical, padding
-   72 40 72 40, gap 4, centred): a text block that grows to fill the height (title, bio, navbar pinned to its
-   bottom) and the gif under it.
+/* ── Sidebar (Figma "Side Navbar" component set 2227:58903, drawn in a 1648×1024 frame: vertical, padding
+   72 40 72 40, gap 4, centred): a text block that grows to fill the height (title, bio, divider, nav, 12 apart),
+   then the gif and the copyright line at the bottom.
 
    Scale: every size below is a Figma pixel × --sb-u, so the sidebar shrinks in proportion to the window and keeps
    the mockup's look instead of staying a fixed 366px column. --sb-u is 1px at the 1648×1024 frame size or larger
@@ -28,7 +28,8 @@
   -webkit-backdrop-filter: blur(9.15px);
 }
 
-/* Figma "Text": FILL height. It takes the room left above the gif (never less than its content) */
+/* Figma "Text": FILL height. It takes the room left above the gif (never less than its content), so the gif sits at
+   the bottom while the nav follows straight on from the divider */
 .sidebar-text {
   flex: 1 1 auto;
   width: 100%;
@@ -37,25 +38,49 @@
   gap: calc(12 * var(--sb-u));
 }
 
+/* ── Header: the same size on every page, so the divider, nav, gif and copyright never move between routes. Title
+   96 + gap 12 + bio 96 (Figma fixes both frames), and its type scales strictly with --sb-u (no px floors), so the
+   proportions hold at every window size. ── */
+
+/* Figma "Frame 1820": each title line is its own 48px text element (58 tall at Pixelify's auto line height),
+   stacked with a −20 gap so the lines sit closer than the font's own leading (96 tall for two lines). CSS gap can't
+   be negative, so every line after the first is pulled up by a −20 margin instead. Fixed at 96 and lines never wrap,
+   so a short or long title keeps the same footprint. */
 .sidebar-title {
+  flex-shrink: 0;
+  height: calc(96 * var(--sb-u));
   margin: 0;
-  white-space: pre-line; /* a "\n" in the title is a deliberate line break (about / me, art as of / late) */
-  font-family: var(--font-pixel);
-  font-size: 64px; /* fallback */
-  font-size: round(nearest, calc(64 * var(--sb-u)), 1px); /* whole pixels keep the pixel font crisp */
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-pixel-display);
+  font-size: 48px; /* fallback */
+  font-size: round(nearest, calc(48 * var(--sb-u)), 1px); /* whole pixels keep the pixel font crisp */
   font-weight: 400;
   line-height: normal;
   color: #000;
 }
 
-/* Bio: rows 12 apart. Tagline Open Sans 12; role rows a pixel-font label (60% black) over Open Sans 16 */
+.sidebar-title-line {
+  display: block;
+  white-space: nowrap;
+  line-height: 1.2083; /* 58 / 48: Figma's auto line height for Pixelify Sans (Chrome's "normal" gives 57) */
+}
+
+.sidebar-title-line + .sidebar-title-line {
+  margin-top: calc(-20 * var(--sb-u));
+}
+
+/* Bio: rows 12 apart. Tagline Open Sans 12; then (landing) the status rows. Figma's Bio frame is a fixed 96 on every
+   page; each page's copy is written to fit it (About fills it exactly). */
 .sidebar-bio {
+  flex-shrink: 0;
+  height: calc(96 * var(--sb-u));
   display: flex;
   flex-direction: column;
   gap: calc(12 * var(--sb-u));
   font-family: var(--font-body);
   font-weight: 400;
-  line-height: normal;
+  line-height: calc(16 * var(--sb-u)); /* Figma's auto line height for Open Sans 12 (Chrome's "normal" gives 16.34) */
   color: #000;
 }
 
@@ -64,31 +89,46 @@
 }
 
 .sidebar-tagline {
-  font-size: max(11px, calc(12 * var(--sb-u)));
+  font-size: calc(12 * var(--sb-u));
 }
 
-.sidebar-role {
+/* Figma "Status" (2373:3801): rows 2 apart; each a 34-wide Pixelify Sans 12 label at 40% and an Open Sans 12 value,
+   8 apart */
+.sidebar-status {
   display: flex;
   flex-direction: column;
-  font-size: max(13px, calc(16 * var(--sb-u)));
+  gap: calc(2 * var(--sb-u));
 }
 
-.sidebar-role-label {
-  font-family: var(--font-pixel);
-  font-size: 20px; /* fallback */
-  font-size: max(14px, round(nearest, calc(20 * var(--sb-u)), 1px));
-  color: rgba(0, 0, 0, 0.6);
-}
-
-/* Figma "Navbar Fill": takes the rest of the text block and sits the navbar on its bottom edge */
-.sidebar-nav-slot {
-  flex: 1 0 auto;
+.sidebar-status-row {
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  align-items: center;
+  gap: calc(8 * var(--sb-u));
+  font-size: calc(12 * var(--sb-u));
+  white-space: nowrap;
 }
 
-/* Figma "Gif Container": a 244×130 box, centred, clipping a 270×144 gif placed 13 left of it */
+.sidebar-status-label {
+  flex-shrink: 0;
+  width: calc(34 * var(--sb-u));
+  font-family: var(--font-pixel-display);
+  color: rgba(0, 0, 0, 0.4);
+}
+
+/* Figma "Rectangle 12": a 2px rule at 10% black with a faint drop shadow, between the bio and the nav */
+.sidebar-divider {
+  flex-shrink: 0;
+  width: 100%;
+  height: max(1px, calc(2 * var(--sb-u)));
+  margin: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 calc(4 * var(--sb-u)) calc(4 * var(--sb-u)) rgba(0, 0, 0, 0.02);
+}
+
+/* Figma "Gif Container" (2217:58093, clipping) → "Gif" (286×130): the 208×111 gif at (43, 19), and over it a divider
+   (2380:4626, same rule as the one above the nav) at (4, 115), so the sprites stand on a ground line. The rule runs
+   4px past the right edge and is clipped by the container. */
 .sidebar-gif {
   flex-shrink: 0;
   width: 100%;
@@ -99,17 +139,36 @@
 
 .sidebar-gif-frame {
   position: relative;
-  width: calc(244 * var(--sb-u));
+  width: calc(286 * var(--sb-u));
   height: calc(130 * var(--sb-u));
 }
 
 .sidebar .pixel-sprites {
   position: absolute;
-  left: calc(-13 * var(--sb-u));
-  top: 0;
-  width: calc(270 * var(--sb-u));
-  height: calc(144 * var(--sb-u));
+  left: calc(43 * var(--sb-u));
+  top: calc(19 * var(--sb-u));
+  width: calc(208 * var(--sb-u));
+  height: calc(111 * var(--sb-u));
   object-fit: cover;
+}
+
+.sidebar-gif-rule {
+  position: absolute;
+  left: calc(4 * var(--sb-u));
+  top: calc(115 * var(--sb-u));
+  width: calc(286 * var(--sb-u));
+}
+
+/* Figma "2026 armin mohammadi" (2380:4635): Open Sans 12, black, left-aligned, 4 below the gif (the sidebar's gap) */
+.sidebar-copyright {
+  flex-shrink: 0;
+  width: 100%;
+  margin: 0;
+  font-family: var(--font-pixel-display);
+  font-size: max(11px, calc(12 * var(--sb-u)));
+  font-weight: 400;
+  line-height: normal;
+  color: #000;
 }
 
 /* ── Narrow screens: the sidebar becomes the top of the page, at a fixed smaller scale ── */
@@ -125,7 +184,6 @@
     -webkit-backdrop-filter: none;
   }
   .sidebar-text { flex: none; }
-  .sidebar-nav-slot { flex: none; }
 }
 
 @media (max-width: 520px) {

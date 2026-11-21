@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import Home from './pages/Home'
 import About from './pages/About'
 import Art from './pages/Art'
+import Play from './pages/Play'
 import HomeAlt from './pages/HomeAlt'
 import CaseStudy from './pages/CaseStudy'
 import FindyCaseStudy from './pages/FindyCaseStudy'
@@ -16,6 +17,7 @@ const SITE = 'armin mohammadi | ui/ux'
 const TITLES: Record<string, string> = {
   '/about': 'About',
   '/art': 'Art as of Late',
+  '/play': 'Play',
   '/work/findy': 'Findy',
   '/work/rocket-lawyer': 'Rocket Copilot',
   '/work/aura': 'Aura',
@@ -49,6 +51,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/art" element={<Art />} />
+        <Route path="/play" element={<Play />} />
         <Route path="/alt" element={<HomeAlt />} />
         <Route path="/work/findy" element={<FindyCaseStudy />} />
         <Route path="/work/aura" element={<AuraCaseStudy />} />

@@ -14,7 +14,7 @@ import photoDesignathon from '../assets/images/about-photo-designathon.jpg'
 import photoFruit       from '../assets/images/about-photo-fruit.jpg'
 import photoMonet       from '../assets/images/about-photo-monet.jpg'
 
-// Figma v2.2 About "Photos" (2227:237) — three columns (285 | 408 | 329 = 1058, gap 18). Every frame spans its column;
+// Figma About "Photos" (2227:237) — three columns (285 | 408 | 329 = 1058, gap 18). Every frame spans its column;
 // `focus` keeps each Figma crop's framing under object-fit: cover.
 const COLUMNS: { width: number; photos: Photo[] }[] = [
   {
@@ -51,14 +51,9 @@ export default function About() {
       title={'about\nme'}
       mainTop={116}
       bio={
-        <>
-          <p className="sidebar-tagline">
-            From the stories 6-year-old me used to doodle in my journal to the case study stories I inspire my audience to connect with, I’ve always been a storyteller. This imaginative and creative side has always been innate, and it is this natural passion that made me fall in love with product design.
-          </p>
-          <p className="sidebar-tagline">
-            I want my stories to not just reflect my craft but to also reflect the journeys, culture, and individuality that continues to excite me to connect with others every single day.
-          </p>
-        </>
+        <p className="sidebar-tagline">
+          From the stories 6-year-old me used to doodle in my journal to the design stories I now inspire my audience to connect with, I’ve always been a storyteller; I carry that with me in every conversation, moment, and thoughts that define my story.
+        </p>
       }
     >
       <AmLMProvider>

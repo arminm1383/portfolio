@@ -19,9 +19,7 @@ interface WorkCardProps {
   pixelVideo?: LoopVideoSource // pixel-art cut of `video`: shown by default, depixelizes into `video` on hover
   artworkAlt?: string
   title: string
-  status?: string
-  year?: string
-  description: string
+  description?: string
   isGif?: boolean
   to?: string
   href?: string
@@ -30,7 +28,7 @@ interface WorkCardProps {
   framed?: boolean // artwork sits in an inner frame instead of filling the card
 }
 
-export function WorkCard({ artwork, video, pixelVideo, artworkAlt, title, status, year, description, isGif, to, href, objectPosition, className, framed }: WorkCardProps) {
+export function WorkCard({ artwork, video, pixelVideo, artworkAlt, title, description, isGif, to, href, objectPosition, className, framed }: WorkCardProps) {
   const imgRef = useRef<HTMLImageElement>(null)
   const artworkRef = useRef<HTMLDivElement>(null)
   const [hovered, setHovered] = useState(false)
@@ -85,14 +83,8 @@ export function WorkCard({ artwork, video, pixelVideo, artworkAlt, title, status
         <div className="work-card-artwork-inset" aria-hidden />
       </div>
       <div className="work-card-content">
-        <div className="work-card-meta">
-          <h2 className="work-card-title">
-            <strong>{title}</strong>
-            {status && <span className="work-card-status"> / {status}</span>}
-          </h2>
-          {year && <span className="work-card-year">{year}</span>}
-        </div>
-        <p className="work-card-description">{description}</p>
+        <h2 className="work-card-title">{title}</h2>
+        {description && <p className="work-card-description">{description}</p>}
       </div>
     </>
   )
@@ -117,36 +109,27 @@ export function WorkCard({ artwork, video, pixelVideo, artworkAlt, title, status
 export default function Home() {
   return (
     <SidebarPage
-      title="armin mohammadi"
+      title={'armin\nmohammadi'}
       bio={
         <>
           <p className="sidebar-tagline">
             i’m a builder designing with taste, engineering with intuition, and putting it all together with a commitment to visual craft
           </p>
-          <p className="sidebar-role">
-            <span className="sidebar-role-label">current</span>
-            <span>cs + business @ uci</span>
-          </p>
-          <p className="sidebar-role">
-            <span className="sidebar-role-label">prev</span>
-            <span>ux research @ rocket lawyer</span>
-          </p>
+          <div className="sidebar-status">
+            <p className="sidebar-status-row">
+              <span className="sidebar-status-label">now</span>
+              <span>cs + business @ uci</span>
+            </p>
+            <p className="sidebar-status-row">
+              <span className="sidebar-status-label">prev</span>
+              <span>ux research @ rocket lawyer</span>
+            </p>
+          </div>
         </>
       }
     >
       <section className="landing-works">
         <div className="landing-works-col">
-          <WorkCard
-            className="work-card--streets"
-            video={STREETS_VIDEO}
-            pixelVideo={STREETS_PIXEL_VIDEO}
-            artworkAlt="Streets"
-            title="Streets"
-            status="Shipping"
-            year="2026"
-            description="design engineering enterprise B2B software"
-            to="/work/streets"
-          />
           <WorkCard
             className="work-card--findy"
             video={FINDY_VIDEO}
@@ -154,10 +137,17 @@ export default function Home() {
             artworkAlt="Findy"
             framed
             title="Findy"
-            status="Concept"
-            year="2026"
             description="case-competition winning story built for elders, tested by elders"
             to="/work/findy"
+          />
+          <WorkCard
+            className="work-card--streets"
+            video={STREETS_VIDEO}
+            pixelVideo={STREETS_PIXEL_VIDEO}
+            artworkAlt="Streets"
+            title="Streets"
+            description="design engineering enterprise B2B software"
+            to="/work/streets"
           />
         </div>
         <div className="landing-works-col landing-works-col--right">
@@ -167,8 +157,6 @@ export default function Home() {
             pixelVideo={ROCKET_PIXEL_VIDEO}
             artworkAlt="Rocket Copilot"
             title="Rocket Copilot"
-            status="Shipped"
-            year="2026"
             description="redefining legal tech software through data-driven research"
             to="/work/rocket-lawyer"
           />
@@ -178,8 +166,6 @@ export default function Home() {
             pixelVideo={MEMENTO_PIXEL_VIDEO}
             artworkAlt="Memento"
             title="Memento"
-            status="Concept"
-            year="2026"
             description="connecting memories through emerging interfaces"
             href="https://devpost.com/software/memento-3p1kjl"
           />

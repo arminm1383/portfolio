@@ -5,6 +5,7 @@ import { gsap } from 'gsap'
 // starts the downloads as early as possible; main.tsx kicks this off before React renders.
 const CORE_FONTS = [
   "400 24px 'Pokemon Pixel'",
+  "400 48px 'Pixelify Sans'",
   "400 16px 'Open Sans'",
   "600 16px 'Open Sans'",
   "700 16px 'Open Sans'",

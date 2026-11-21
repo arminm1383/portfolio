@@ -21,6 +21,7 @@
   --font-heading: 'Open Sans', system-ui, sans-serif;        /* headings — Open Sans Bold (replaced Peace Sans) */
   --font-body: 'Open Sans', system-ui, sans-serif;
   --font-pixel: 'Pokemon Pixel', 'Courier New', monospace;   /* pixel titles, top navbar, footer, cursor labels */
+  --font-pixel-display: 'Pixelify Sans', 'Courier New', monospace; /* sidebar titles, status and nav labels */
 
   /* ── Case-study design system — mirrors Figma Portfolio-v4 variables (set by the Findy case study) ── */
   --color-surface: #fff;                          /* color/background/surface */

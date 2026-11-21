@@ -1,12 +1,22 @@
 import { useState } from 'react'
+import { createPortal } from 'react-dom'
 import './SiteFooter.css'
 
-const RESUME_URL = 'https://www.figma.com/design/leZEBxJorC3mH2RtuKTTQN/Resume?node-id=601-2&t=vdyJ9xRD5AjN6ltP-1'
-const RESUME_EMBED_URL = `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(RESUME_URL)}`
-const LINKEDIN_URL = 'https://www.linkedin.com/in/arminmoh'
-const EMAIL = 'arminmohammadi1342@gmail.com'
-const X_URL = 'https://x.com/arminmo_'
-const RESUME_PDF = '/armin-mohammadi-resume.pdf' // public/armin-mohammadi-resume.pdf
+import { EMAIL, LINKEDIN_URL, RESUME_EMBED_URL, RESUME_PDF, X_URL } from '../lib/contact'
+
+// Portalled to <body>: opened from the sidebar, whose backdrop-filter would otherwise trap the fixed overlay in its box
+export function ResumeModal({ onClose }: { onClose: () => void }) {
+  return createPortal(
+    <div className="resume-modal-overlay" onClick={onClose}>
+      <div className="resume-modal" onClick={e => e.stopPropagation()}>
+        <a className="resume-modal-download" href={RESUME_PDF} download="Armin Mohammadi - Resume.pdf">Download PDF</a>
+        <button className="resume-modal-close" onClick={onClose} aria-label="Close resume">✕</button>
+        <iframe className="resume-modal-frame" src={RESUME_EMBED_URL} allowFullScreen title="Resume" />
+      </div>
+    </div>,
+    document.body,
+  )
+}
 
 export default function SiteFooter() {
   const [resumeOpen, setResumeOpen] = useState(false)
@@ -26,15 +36,7 @@ export default function SiteFooter() {
         </nav>
       </footer>
 
-      {resumeOpen && (
-        <div className="resume-modal-overlay" onClick={() => setResumeOpen(false)}>
-          <div className="resume-modal" onClick={e => e.stopPropagation()}>
-            <a className="resume-modal-download" href={RESUME_PDF} download="Armin Mohammadi - Resume.pdf">Download PDF</a>
-            <button className="resume-modal-close" onClick={() => setResumeOpen(false)} aria-label="Close resume">✕</button>
-            <iframe className="resume-modal-frame" src={RESUME_EMBED_URL} allowFullScreen title="Resume" />
-          </div>
-        </div>
-      )}
+      {resumeOpen && <ResumeModal onClose={() => setResumeOpen(false)} />}
     </>
   )
 }
