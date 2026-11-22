@@ -102,75 +102,87 @@
 
 .fcs-sidebar-sticky { display: contents; }
 
-/* ── Plain text nav ── */
+/* ── Case-study nav, in the landing sidebar navbar's system (components/SidebarNav.css, Figma "navbar" 2373:4100),
+   adapted per case study: a "< back" row in Pixelify Sans 12 (the pixel type of the landing's headings), then the
+   page's sections, each row a number + label in Open Sans 12 (lowercase, 8 apart, rows 4 apart, 17 tall). Rows sit at
+   50%, 80% on hover, 100% for the active section; no effects. The numbers and the arrow are CSS (a counter and
+   ::before), so each page's NAV_ITEMS and click / scroll-spy wiring stay exactly as they are. ── */
 .fcs-nav {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-6);
+  gap: 4px;
   width: 198px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  counter-reset: fcs-nav;
 }
 
-.fcs-nav-item {
-  /* Figma sidebar tabs: Label/Eyebrow, inactive at 50% */
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-family: var(--font-body);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.32px;
-  text-transform: uppercase;
-  text-align: left;
-  color: var(--color-text-primary);
-  opacity: 0.5;
+.fcs-nav-item,
+.fcs-nav-back {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 17px;
   padding: 0;
   margin: 0;
-  transition: opacity 0.15s;
-}
-
-/* Active / selected section — full opacity */
-.fcs-nav-item--active {
-  opacity: 1;
-}
-
-/* Non-routable items — no pointer */
-.fcs-nav-item--soon {
-  cursor: default;
-}
-
-/* Back button above nav */
-.fcs-nav-back {
-  /* Figma: 16px arrow + Label/Eyebrow at 50% */
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
+  border: none;
+  background: none;
   font-family: var(--font-body);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.32px;
-  text-transform: uppercase;
-  color: var(--color-text-primary);
-  opacity: 0.5;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  text-align: left;
   text-decoration: none;
-  margin-bottom: var(--space-12);
-  transition: opacity 0.15s;
+  white-space: nowrap;
+  color: #000;
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
 }
 
+/* The number column (01, 02…): tabular figures so every label starts at the same x */
+.fcs-nav-item::before {
+  counter-increment: fcs-nav;
+  content: counter(fcs-nav, decimal-leading-zero);
+  min-width: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fcs-nav-item:hover,
 .fcs-nav-back:hover {
+  opacity: 0.8;
+}
+
+/* Active / selected section: full opacity, hovered or not */
+.fcs-nav-item--active,
+.fcs-nav-item--active:hover {
   opacity: 1;
 }
 
-.fcs-nav-back-icon {
-  display: block;
-  width: 16px;
-  height: 16px;
+/* Non-routable items (Aura): no pointer, no hover */
+.fcs-nav-item--soon,
+.fcs-nav-item--soon:hover {
+  cursor: default;
+  opacity: 0.5;
 }
 
-.fcs-nav-item:hover {
-  opacity: 0.8;
+/* Back: in the slot the old "contents" heading had, 43 below the sidebar's top padding (the old 17px back row + its
+   26 gap), 14 tall and 4 above the sections, so the section rows keep their position. Pixelify Sans throughout: its
+   "<" is the arrow (the font has no "←" glyph), sitting in the 14px number column so "back" lines up with the
+   section labels. */
+.fcs-nav-back {
+  min-height: 14px;
+  margin: 43px 0 4px;
+  padding: 0 4px;
+  font-family: var(--font-pixel-display);
+}
+
+.fcs-nav-back::before {
+  content: "<";
+  min-width: 14px;
 }
 
 /* Resume modal */

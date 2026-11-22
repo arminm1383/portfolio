@@ -4,7 +4,6 @@ import UpNext from '../components/UpNext'
 import './FindyCaseStudy.css'
 import TopNavbar from '../components/TopNavbar'
 import LoopVideo, { type LoopVideoSource } from '../components/LoopVideo'
-import backArrow from '../assets/images/cs-back-arrow.svg'
 import { useRevealWhenReady } from '../lib/pageReady'
 
 import rocketHeroMp4    from '../assets/images/rocket-cs-hero.mp4'
@@ -341,7 +340,7 @@ export default function RocketLawyerCaseStudy() {
       <div className="fcs-body">
 
         <aside className="fcs-sidebar">
-          <Link to="/" className="fcs-nav-back"><img src={backArrow} alt="" className="fcs-nav-back-icon" />Back</Link>
+          <Link to="/" className="fcs-nav-back">Back</Link>
           <nav className="fcs-nav">
             {NAV_ITEMS.map(({ id, label }, i) => (
               <button

@@ -7,7 +7,6 @@ import './FindyCaseStudy.css'
 import TopNavbar from '../components/TopNavbar'
 import { useRevealWhenReady } from '../lib/pageReady'
 
-import backArrow        from '../assets/images/cs-back-arrow.svg'
 import orgLogo          from '../assets/images/findy-v2-org.png'
 import bubbleDetective  from '../assets/images/findy-v2-detective.svg'
 import bubbleZen        from '../assets/images/findy-v2-zen.svg'
@@ -192,7 +191,7 @@ export default function FindyCaseStudy() {
       <div className="fcs-body">
 
         <aside className="fcs-sidebar">
-          <Link to="/" className="fcs-nav-back"><img src={backArrow} alt="" className="fcs-nav-back-icon" />Back</Link>
+          <Link to="/" className="fcs-nav-back">Back</Link>
           <nav className="fcs-nav">
             {NAV_ITEMS.map(({ id, label }) => (
               <button

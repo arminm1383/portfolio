@@ -6,7 +6,6 @@ import './StreetsCaseStudy.css'
 import TopNavbar from '../components/TopNavbar'
 import StreetsDemo from '../components/StreetsDemo'
 import LoopVideo, { type LoopVideoSource } from '../components/LoopVideo'
-import backArrow from '../assets/images/cs-back-arrow.svg'
 import { useRevealWhenReady } from '../lib/pageReady'
 
 import orgStreets from '../assets/images/org-streets.png'
@@ -234,7 +233,7 @@ export default function StreetsCaseStudy() {
       <div className="fcs-body">
 
         <aside className="fcs-sidebar">
-          <Link to="/" className="fcs-nav-back"><img src={backArrow} alt="" className="fcs-nav-back-icon" />Back</Link>
+          <Link to="/" className="fcs-nav-back">Back</Link>
           <nav className="fcs-nav">
             {NAV_ITEMS.map(({ id, label }) => (
               <button

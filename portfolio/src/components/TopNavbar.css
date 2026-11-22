@@ -1,5 +1,6 @@
-/* ── Top navbar (Figma "Top Navbar" component 2042:155940; Landing instance x=24 y=24, 1586×56, no side
-   padding). Just "armin mohammadi", left-aligned (Figma dropped the Poké Ball). No fill, stroke, shadow or blur. ── */
+/* ── Top navbar (Figma "Top Navbar" component 2042:155940; instance x=24 y=24, 1586×56, no side padding). Just
+   "armin mohammadi" in Pixelify Sans 24, left-aligned (Figma dropped the Poké Ball). No fill, stroke or shadow; a
+   6.25px background blur behind it. ── */
 .top-navbar {
   position: fixed;
   top: 24px;
@@ -13,6 +14,8 @@
   padding: 12px 0;
   overflow: clip;
   border-radius: 12px;
+  backdrop-filter: blur(6.25px);
+  -webkit-backdrop-filter: blur(6.25px);
   pointer-events: none;
   transform: translateY(calc(-100% - 24px));
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -24,7 +27,7 @@
 }
 
 .top-navbar-name {
-  font-family: var(--font-pixel);
+  font-family: var(--font-pixel-display);
   font-size: 24px;
   line-height: normal;
   color: #000;

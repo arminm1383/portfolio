@@ -5,15 +5,13 @@ import SidebarPage from '../components/SidebarPage'
 import LoopVideo, { type LoopVideoSource } from '../components/LoopVideo'
 import PixelRevealMedia from '../components/PixelRevealMedia'
 import { registerPageImages } from '../lib/pageAssets'
-// Static artwork (Figma 2391:5044, exported at 2x): case study coming soon
-import auraWork from '../assets/images/aura-work.jpg'
 
 import {
   STREETS_VIDEO, STREETS_PIXEL_VIDEO, MEMENTO_VIDEO, MEMENTO_PIXEL_VIDEO,
-  ROCKET_VIDEO, ROCKET_PIXEL_VIDEO, FINDY_VIDEO, FINDY_PIXEL_VIDEO, D4A_VIDEO, D4A_PIXEL_VIDEO, ALL_WORK_POSTERS,
+  ROCKET_VIDEO, ROCKET_PIXEL_VIDEO, FINDY_VIDEO, FINDY_PIXEL_VIDEO, D4A_VIDEO, D4A_PIXEL_VIDEO, AURA_VIDEO, AURA_PIXEL_VIDEO, ALL_WORK_POSTERS,
 } from '../lib/workMedia'
 
-registerPageImages('/', [...ALL_WORK_POSTERS, auraWork])
+registerPageImages('/', ALL_WORK_POSTERS)
 
 interface WorkCardProps {
   artwork?: string
@@ -153,7 +151,9 @@ export default function Home() {
           />
           {/* No `to`/`href`: the card shows the "coming soon" cursor until its case study ships */}
           <WorkCard
-            artwork={auraWork}
+            className="work-card--aura"
+            video={AURA_VIDEO}
+            pixelVideo={AURA_PIXEL_VIDEO}
             artworkAlt="Aura"
             title="Aura"
             description="delivering a 0→1 skill-learning experience in 10 weeks"

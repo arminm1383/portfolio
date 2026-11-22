@@ -37,6 +37,15 @@ import d4aPoster         from '../assets/images/d4a-work-poster.jpg'
 import d4aPixelMp4       from '../assets/images/d4a-work-pixel.mp4'
 import d4aPixelWebm      from '../assets/images/d4a-work-pixel.webm'
 import d4aPixelPoster    from '../assets/images/d4a-work-pixel-poster.jpg'
+// Aura: the glowing wordmark and its pixel-art cut, both 1088×634 (2x the 513×317 box after cover: the 2682×1562
+// sources are wider than the card, so it fills the height and trims the sides), 30fps, 5.6s. Tagged BT.709; the pixel
+// cut's source was untagged, read as BT.601 and converted through RGB like Design 4 Access
+import auraMp4           from '../assets/images/aura-work.mp4'
+import auraWebm          from '../assets/images/aura-work.webm'
+import auraPoster        from '../assets/images/aura-work-poster.jpg'
+import auraPixelMp4      from '../assets/images/aura-work-pixel.mp4'
+import auraPixelWebm     from '../assets/images/aura-work-pixel.webm'
+import auraPixelPoster   from '../assets/images/aura-work-pixel-poster.jpg'
 
 export const STREETS_VIDEO: LoopVideoSource = { webm: streetsWebm, mp4: streetsMp4, poster: streetsPoster }
 export const STREETS_PIXEL_VIDEO: LoopVideoSource = { webm: streetsPixelWebm, mp4: streetsPixelMp4, poster: streetsPixelPoster }
@@ -48,9 +57,11 @@ export const FINDY_VIDEO: LoopVideoSource = { webm: findyWebm, mp4: findyMp4, po
 export const FINDY_PIXEL_VIDEO: LoopVideoSource = { webm: findyPixelWebm, mp4: findyPixelMp4, poster: findyPixelPoster }
 export const D4A_VIDEO: LoopVideoSource = { webm: d4aWebm, mp4: d4aMp4, poster: d4aPoster }
 export const D4A_PIXEL_VIDEO: LoopVideoSource = { webm: d4aPixelWebm, mp4: d4aPixelMp4, poster: d4aPixelPoster }
+export const AURA_VIDEO: LoopVideoSource = { webm: auraWebm, mp4: auraMp4, poster: auraPoster }
+export const AURA_PIXEL_VIDEO: LoopVideoSource = { webm: auraPixelWebm, mp4: auraPixelMp4, poster: auraPixelPoster }
 
 
 export const ALL_WORK_POSTERS = [
-  streetsPixelPoster, rocketPixelPoster, mementoPixelPoster, findyPixelPoster, d4aPixelPoster,
-  streetsPoster, mementoPoster, rocketPoster, findyPoster, d4aPoster,
+  streetsPixelPoster, rocketPixelPoster, mementoPixelPoster, findyPixelPoster, d4aPixelPoster, auraPixelPoster,
+  streetsPoster, mementoPoster, rocketPoster, findyPoster, d4aPoster, auraPoster,
 ]
