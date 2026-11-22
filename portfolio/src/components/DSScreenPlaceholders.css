@@ -1,0 +1,46 @@
+/* ── DS screen placeholders (Figma "DS Gameplay" 2395:5107): white Pixelify Sans 16 on the black screen. Every size is
+   Figma pixels × --ds-u (components/DSScreen.css), so the text scales with the screen. ── */
+.ds-placeholder {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  margin: 0;
+  font-size: calc(16 * var(--ds-u));
+  line-height: normal;
+  text-align: center;
+  color: #fff;
+}
+
+/* Figma 2395:5108 (top): one line, centred, 106 from the top (a touch above the middle) */
+.ds-placeholder--coming-soon {
+  top: calc(106 * var(--ds-u));
+  white-space: nowrap;
+}
+
+/* Figma 2395:5109 (bottom): a 235-wide centred block 106 from the top, wrapping to two lines */
+.ds-placeholder--stay-tuned {
+  top: calc(106 * var(--ds-u));
+  width: calc(235 * var(--ds-u));
+}
+
+/* "..." types itself out: the dots appear one at a time (".", "..", "...") and reset, every 1.6s, in hard steps to
+   match the pixel font. Only their opacity changes, so the centred line never changes width. */
+.ds-ellipsis > span {
+  opacity: 0;
+  animation: 1.6s step-end infinite;
+}
+
+.ds-ellipsis > span:nth-child(1) { animation-name: ds-dot-1; }
+.ds-ellipsis > span:nth-child(2) { animation-name: ds-dot-2; }
+.ds-ellipsis > span:nth-child(3) { animation-name: ds-dot-3; }
+
+@keyframes ds-dot-1 { 0% { opacity: 0; } 25%, 100% { opacity: 1; } }
+@keyframes ds-dot-2 { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }
+@keyframes ds-dot-3 { 0% { opacity: 0; } 75%, 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-ellipsis > span {
+    opacity: 1;
+    animation: none;
+  }
+}

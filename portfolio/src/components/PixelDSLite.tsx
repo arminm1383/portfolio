@@ -1,13 +1,19 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import DSScreen from "./DSScreen";
+import { DSComingSoonScreen, DSStayTunedScreen } from "./DSScreenPlaceholders";
 
 export interface PixelDSLiteProps {
   /** Open automatically once after mounting. The console always starts closed. */
   autoOpen?: boolean;
   className?: string;
   style?: CSSProperties;
+  /** Content of the lid's display (a <DSScreen screen="top">). Defaults to the coming-soon placeholder. */
+  topScreen?: ReactNode;
+  /** Content of the base's display (a <DSScreen screen="bottom">). Defaults to the stay-tuned placeholder. */
+  bottomScreen?: ReactNode;
 }
 
 // Embedded 576 × 552 pixel-art shell. The two faces meet at source row 272.
@@ -136,7 +142,13 @@ const styles = `
   }
 `;
 
-export function PixelDSLite({ autoOpen = true, className, style }: PixelDSLiteProps) {
+export function PixelDSLite({
+  autoOpen = true,
+  className,
+  style,
+  topScreen = <DSComingSoonScreen />,
+  bottomScreen = <DSStayTunedScreen />,
+}: PixelDSLiteProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
   const prefersReducedMotion = useReducedMotion();
@@ -166,6 +178,7 @@ export function PixelDSLite({ autoOpen = true, className, style }: PixelDSLitePr
             <div className="pixel-ds-animation__base-edge" />
             <div className="pixel-ds-animation__face pixel-ds-animation__base-face">
               <img className="pixel-ds-animation__art" src={shellArtwork} alt="" draggable={false} />
+              <DSScreen screen="bottom">{bottomScreen}</DSScreen>
             </div>
           </div>
           <motion.div
@@ -176,6 +189,7 @@ export function PixelDSLite({ autoOpen = true, className, style }: PixelDSLitePr
           >
             <div className="pixel-ds-animation__face pixel-ds-animation__lid-face">
               <img className="pixel-ds-animation__art" src={shellArtwork} alt="" draggable={false} />
+              <DSScreen screen="top">{topScreen}</DSScreen>
             </div>
             <div className="pixel-ds-animation__face pixel-ds-animation__cover">
               <div className="pixel-ds-animation__mark"><span /><span /></div>

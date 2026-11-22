@@ -5,16 +5,15 @@ import SidebarPage from '../components/SidebarPage'
 import LoopVideo, { type LoopVideoSource } from '../components/LoopVideo'
 import PixelRevealMedia from '../components/PixelRevealMedia'
 import { registerPageImages } from '../lib/pageAssets'
-// Static artwork (Figma 2391:5044 and 2391:5067, exported at 2x): case studies coming soon
+// Static artwork (Figma 2391:5044, exported at 2x): case study coming soon
 import auraWork from '../assets/images/aura-work.jpg'
-import d4aWork from '../assets/images/d4a-work.png'
 
 import {
   STREETS_VIDEO, STREETS_PIXEL_VIDEO, MEMENTO_VIDEO, MEMENTO_PIXEL_VIDEO,
-  ROCKET_VIDEO, ROCKET_PIXEL_VIDEO, FINDY_VIDEO, FINDY_PIXEL_VIDEO, ALL_WORK_POSTERS,
+  ROCKET_VIDEO, ROCKET_PIXEL_VIDEO, FINDY_VIDEO, FINDY_PIXEL_VIDEO, D4A_VIDEO, D4A_PIXEL_VIDEO, ALL_WORK_POSTERS,
 } from '../lib/workMedia'
 
-registerPageImages('/', [...ALL_WORK_POSTERS, auraWork, d4aWork])
+registerPageImages('/', [...ALL_WORK_POSTERS, auraWork])
 
 interface WorkCardProps {
   artwork?: string
@@ -171,7 +170,9 @@ export default function Home() {
             to="/work/rocket-lawyer"
           />
           <WorkCard
-            artwork={d4aWork}
+            className="work-card--d4a"
+            video={D4A_VIDEO}
+            pixelVideo={D4A_PIXEL_VIDEO}
             artworkAlt="Design 4 Access: University of Washington and AccessComputing"
             title="Design 4 Access"
             description="uci hci lab redesigning accessibility resources for UW"

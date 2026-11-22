@@ -29,6 +29,14 @@ import findyPoster       from '../assets/images/findy-work-phone-poster.jpg'
 import findyPixelMp4     from '../assets/images/findy-work-phone-pixel.mp4'
 import findyPixelWebm    from '../assets/images/findy-work-phone-pixel.webm'
 import findyPixelPoster  from '../assets/images/findy-work-phone-pixel-poster.jpg'
+// Design 4 Access (Figma 2391:5067): the UW + AccessComputing panel and its pixel-art cut, both 1026×634 (2x the
+// 513×317 box), 30fps, 3.2s. Both tagged BT.709; the pixel cut's source was BT.601, converted through RGB
+import d4aMp4            from '../assets/images/d4a-work.mp4'
+import d4aWebm           from '../assets/images/d4a-work.webm'
+import d4aPoster         from '../assets/images/d4a-work-poster.jpg'
+import d4aPixelMp4       from '../assets/images/d4a-work-pixel.mp4'
+import d4aPixelWebm      from '../assets/images/d4a-work-pixel.webm'
+import d4aPixelPoster    from '../assets/images/d4a-work-pixel-poster.jpg'
 
 export const STREETS_VIDEO: LoopVideoSource = { webm: streetsWebm, mp4: streetsMp4, poster: streetsPoster }
 export const STREETS_PIXEL_VIDEO: LoopVideoSource = { webm: streetsPixelWebm, mp4: streetsPixelMp4, poster: streetsPixelPoster }
@@ -38,9 +46,11 @@ export const ROCKET_VIDEO: LoopVideoSource = { webm: rocketWebm, mp4: rocketMp4,
 export const ROCKET_PIXEL_VIDEO: LoopVideoSource = { webm: rocketPixelWebm, mp4: rocketPixelMp4, poster: rocketPixelPoster }
 export const FINDY_VIDEO: LoopVideoSource = { webm: findyWebm, mp4: findyMp4, poster: findyPoster }
 export const FINDY_PIXEL_VIDEO: LoopVideoSource = { webm: findyPixelWebm, mp4: findyPixelMp4, poster: findyPixelPoster }
+export const D4A_VIDEO: LoopVideoSource = { webm: d4aWebm, mp4: d4aMp4, poster: d4aPoster }
+export const D4A_PIXEL_VIDEO: LoopVideoSource = { webm: d4aPixelWebm, mp4: d4aPixelMp4, poster: d4aPixelPoster }
 
 
 export const ALL_WORK_POSTERS = [
-  streetsPixelPoster, rocketPixelPoster, mementoPixelPoster, findyPixelPoster,
-  streetsPoster, mementoPoster, rocketPoster, findyPoster,
+  streetsPixelPoster, rocketPixelPoster, mementoPixelPoster, findyPixelPoster, d4aPixelPoster,
+  streetsPoster, mementoPoster, rocketPoster, findyPoster, d4aPoster,
 ]

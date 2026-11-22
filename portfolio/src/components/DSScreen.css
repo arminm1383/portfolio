@@ -1,0 +1,31 @@
+/* ── DS screen (components/DSScreen.tsx). Positioned in shell pixels via PixelDSLite's `--pixel` (100cqw / 576 of the
+   576×552 shell art), so it tracks the art at any size. Both screens' glass is 268×200, inside the 6px (sides) / 4px
+   (top, bottom) dark frame and its 2px bevel: x 154 on both, y 42 on the lid, y 306 on the base. Each sits in its
+   own face, whose box starts at shell row 0 (lid) or 272 (base, the hinge), so the base offset is 306 − 272 = 34. ── */
+.ds-screen {
+  position: absolute;
+  left: calc(154 * var(--pixel));
+  width: calc(268 * var(--pixel));
+  height: calc(200 * var(--pixel));
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-family: var(--font-pixel-display);
+  /* Content sizes off the screen itself: --ds-u is 1px of a 321×241 Figma screen frame (268×200 is the same 4:3) */
+  container-type: size;
+  --ds-u: calc(100cqw / 321);
+}
+
+.ds-screen--top {
+  top: calc(42 * var(--pixel));
+}
+
+.ds-screen--bottom {
+  top: calc(34 * var(--pixel));
+}
+
+/* Pixel content (sprites, canvases) stays hard-edged when the screen scales */
+.ds-screen img,
+.ds-screen canvas {
+  image-rendering: pixelated;
+}
