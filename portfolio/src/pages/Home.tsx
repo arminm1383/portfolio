@@ -113,7 +113,7 @@ export default function Home() {
       bio={
         <>
           <p className="sidebar-tagline">
-            i’m a builder designing with taste, engineering with intuition, and putting it all together with a commitment to visual craft
+            i’m a designer building with taste, engineering with intuition, and putting it all together with a commitment to visual craft
           </p>
           <div className="sidebar-status">
             <p className="sidebar-status-row">
