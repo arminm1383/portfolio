@@ -1,6 +1,14 @@
+import './Play.css'
 import SidebarPage from '../components/SidebarPage'
+import PixelDSLite from '../components/PixelDSLite'
 
-// Placeholder (Figma Side Navbar Variant4, 2373:4546): the title only; bio and body are still to come
+// Play (Figma Side Navbar Variant4, 2373:4546): the sidebar title only, and the Pixel DS Lite centred in Main
 export default function Play() {
-  return <SidebarPage title={'play\n<3'} mainTop={116}>{null}</SidebarPage>
+  return (
+    <SidebarPage title={'play\n<3'} mainTop={0}>
+      <section className="play-stage">
+        <PixelDSLite />
+      </section>
+    </SidebarPage>
+  )
 }

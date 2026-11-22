@@ -5,13 +5,16 @@ import SidebarPage from '../components/SidebarPage'
 import LoopVideo, { type LoopVideoSource } from '../components/LoopVideo'
 import PixelRevealMedia from '../components/PixelRevealMedia'
 import { registerPageImages } from '../lib/pageAssets'
+// Static artwork (Figma 2391:5044 and 2391:5067, exported at 2x): case studies coming soon
+import auraWork from '../assets/images/aura-work.jpg'
+import d4aWork from '../assets/images/d4a-work.png'
 
 import {
   STREETS_VIDEO, STREETS_PIXEL_VIDEO, MEMENTO_VIDEO, MEMENTO_PIXEL_VIDEO,
   ROCKET_VIDEO, ROCKET_PIXEL_VIDEO, FINDY_VIDEO, FINDY_PIXEL_VIDEO, ALL_WORK_POSTERS,
 } from '../lib/workMedia'
 
-registerPageImages('/', ALL_WORK_POSTERS)
+registerPageImages('/', [...ALL_WORK_POSTERS, auraWork, d4aWork])
 
 interface WorkCardProps {
   artwork?: string
@@ -149,6 +152,13 @@ export default function Home() {
             description="design engineering enterprise B2B software"
             to="/work/streets"
           />
+          {/* No `to`/`href`: the card shows the "coming soon" cursor until its case study ships */}
+          <WorkCard
+            artwork={auraWork}
+            artworkAlt="Aura"
+            title="Aura"
+            description="delivering a 0→1 skill-learning experience in 10 weeks"
+          />
         </div>
         <div className="landing-works-col landing-works-col--right">
           <WorkCard
@@ -159,6 +169,12 @@ export default function Home() {
             title="Rocket Copilot"
             description="redefining legal tech software through data-driven research"
             to="/work/rocket-lawyer"
+          />
+          <WorkCard
+            artwork={d4aWork}
+            artworkAlt="Design 4 Access: University of Washington and AccessComputing"
+            title="Design 4 Access"
+            description="uci hci lab redesigning accessibility resources for UW"
           />
           <WorkCard
             className="work-card--memento"

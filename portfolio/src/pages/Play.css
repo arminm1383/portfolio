@@ -1,0 +1,27 @@
+/* ── Play page content. The sidebar and shell live in components/Sidebar.css and components/SidebarPage.css. ── */
+
+/* The Pixel DS Lite, centred on both axes in the window beside the sidebar, never scrolling. Main has no padding on
+   this page (mainTop={0}), so the stage is exactly the window's height and the page never grows past it. */
+.play-stage {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 2x the component's own 27rem cap (overridden here so PixelDSLite.tsx stays untouched), but never taller than the
+   window: the box is 576:552, so its width is capped at 100vh × 576/552. It also still shrinks to the body's width. */
+.play-stage .pixel-ds-animation {
+  max-width: min(54rem, 100vh * 576 / 552);
+}
+
+/* Narrow screens: the sidebar sits on top of the page (and Main gets its 48px padding back from SidebarPage.css), so
+   the console simply follows it at the body's width */
+@media (max-width: 900px) {
+  .play-stage {
+    height: auto;
+  }
+  .play-stage .pixel-ds-animation {
+    max-width: 54rem;
+  }
+}
