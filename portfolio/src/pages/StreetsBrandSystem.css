@@ -76,6 +76,14 @@
   user-select: none;
 }
 
+/* Org row (2445:874): the ring mark itself, 24 wide (the rings are 99.49% of the mark's frame) */
+.sbs-org-mark {
+  display: block;
+  flex-shrink: 0;
+  width: 24.12px;
+  color: #000;
+}
+
 /* ── Header hero (2412:386): 900×506, the halftone with the white mark (140) centred ── */
 .sbs-hero {
   width: 100%;
@@ -100,26 +108,26 @@
 
 /* ══ Mark (2413:374) ══ */
 
-/* Evolution (2418:465): four 213×212 tiles; each mark centred (+0.5px, as in Figma) */
+/* Evolution (2418:465): five 167.2 squares, 16 apart, each mark centred */
 .sbs-evo {
-  aspect-ratio: 213 / 212;
+  aspect-ratio: 1;
 }
 
 .sbs-evo > img,
 .sbs-evo > svg {
   position: absolute;
-  left: calc(50% + 0.5px);
+  left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
 }
 
-.sbs-evo-globe    { width: 46.95%; } /* 100 of 213 */
-.sbs-evo-peak     { width: 65.73%; } /* 140 */
-.sbs-evo-contours { width: 46.95%; } /* 100 */
+.sbs-evo-road     { width: 45.45%; } /* 76 of 167.2 */
+.sbs-evo-globe    { width: 47.85%; } /* 80 */
+.sbs-evo-peak     { width: 66.99%; } /* 112 */
+.sbs-evo-contours { width: 47.85%; } /* 80 */
 
 .sbs-evo .sbs-evo-rings {
-  left: calc(50% - 0.5px);
-  width: 45.07%; /* 96 */
+  width: 45.93%; /* 76.8 */
   color: #fff;
 }
 
@@ -618,3 +626,6 @@
   .sbs-palette > * { flex-basis: calc((100% - 2 * var(--space-4)) / 3); }
   .sbs-grounds { grid-template-columns: 1fr; }
 }
+
+/* Figma's tag values don't wrap ("Founding Product Designer" runs 196 in a 189 column) */
+.fcs-page--streets-brand .fcs-tag-value { white-space: nowrap; }

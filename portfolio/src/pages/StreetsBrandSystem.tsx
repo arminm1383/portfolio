@@ -7,10 +7,10 @@ import TopNavbar from '../components/TopNavbar'
 import { StreetsMark, StreetsLockup } from '../components/StreetsBrandLogo'
 import { useRevealWhenReady } from '../lib/pageReady'
 
-import orgStreets from '../assets/images/org-streets.png'
 // The cloud halftone (Figma image fill), shown at 75% over white everywhere it appears, so the 75% is baked in
 import halftone from '../assets/images/streets-brand-halftone.jpg'
 import browserShot from '../assets/images/streets-brand-browser.jpg'
+import markRoadS from '../assets/images/streets-brand-road-s.svg'
 import markGlobe from '../assets/images/streets-brand-globe.svg'
 import markPeak from '../assets/images/streets-brand-peak.svg'
 import markFirstContours from '../assets/images/streets-brand-first-contours.svg'
@@ -30,9 +30,11 @@ const SPY_LINE = 0.35        // a section is current once its top passes this fr
 const SCROLL_LOCK_MS = 1200  // fallback for browsers without `scrollend`
 
 const CHIPS = ['Brand Identity', 'Logo Design', 'Typography', 'Landing Page']
+const TOOLS = ['Figma', 'Cosign', 'Mobbin', 'Cosmos', 'Pinterest']
 
-// Mark evolution (2418:465): the three retired marks, then the final rings on Ink
+// Mark evolution (2418:465): the four retired marks, then the final rings on Ink
 const EVOLUTION = [
+  { name: 'Road S', src: markRoadS, cls: 'sbs-evo-road' },
   { name: 'Globe', src: markGlobe, cls: 'sbs-evo-globe' },
   { name: 'Peak', src: markPeak, cls: 'sbs-evo-peak' },
   { name: 'First contours', src: markFirstContours, cls: 'sbs-evo-contours' },
@@ -186,7 +188,7 @@ export default function StreetsBrandSystem() {
             <header className="fcs-header">
               <div className="fcs-name-org">
                 <div className="fcs-org-row">
-                  <img src={orgStreets} alt="" className="fcs-org-logo" />
+                  <StreetsMark className="sbs-org-mark" />
                   <span className="fcs-org-name">Streets</span>
                 </div>
                 <h1 className="fcs-title">Streets Brand Identity</h1>
@@ -196,7 +198,9 @@ export default function StreetsBrandSystem() {
               </div>
               <p className="fcs-section-body fcs-section-body--muted">
                 Streets is a location-intelligence tool that reads a place through the people you want to reach. As its
-                founding product designer, I built the identity from the mark up.
+                founding product designer, I wanted to redefine the brand identity of Streets, capturing an aesthetic that
+                firstly was representative of the software itself and secondly matched the tasteful design trends we see
+                leaders in the space taking.
               </p>
               <Tile className="sbs-hero" label="The Streets mark over a halftone sky">
                 <img src={halftone} alt="" className="sbs-halftone" draggable={false} />
@@ -221,8 +225,7 @@ export default function StreetsBrandSystem() {
                 <div className="fcs-tag">
                   <span className="fcs-tag-label">Tools</span>
                   <div className="fcs-tag-values">
-                    <span className="fcs-tag-value">Figma</span>
-                    <span className="fcs-tag-value">Adobe Illustrator</span>
+                    {TOOLS.map(t => <span key={t} className="fcs-tag-value">{t}</span>)}
                   </div>
                 </div>
               </div>
@@ -233,9 +236,10 @@ export default function StreetsBrandSystem() {
               <span className="fcs-section-label">Mark</span>
               <h2 className="fcs-section-heading">Grounding the Design</h2>
               <p className="fcs-section-body">
-                I wanted a mark as simple as the best AI brands. An early globe felt too complex and didn&apos;t reflect
-                the product, so I moved to the ground itself: nested contour rings with variable-width strokes, rising
-                like terrain toward a summit.
+                I wanted a mark as simple as the best AI brands. The original road S read as &ldquo;streets,&rdquo; but it
+                tied the brand to roads instead of the places and people Streets helps you understand, and an early globe
+                felt too complex. So I moved to the ground itself: nested contour rings with variable-width strokes,
+                representing actual terrain.
               </p>
               <div className="sbs-gallery">
                 <div className="sbs-row sbs-evolution">
@@ -313,6 +317,9 @@ export default function StreetsBrandSystem() {
             <section className="fcs-section" id="color">
               <span className="fcs-section-label">Color</span>
               <h2 className="fcs-section-heading">Coloring Outside the Lines</h2>
+              <p className="fcs-section-body">
+                Ink anchors the system. Blood Orange, Sky Blue, Yellow, Pink, and Green give each surface its own energy.
+              </p>
               <div className="sbs-gallery">
                 <ul className="sbs-row sbs-palette">
                   {PALETTE.map(c => (
@@ -337,6 +344,10 @@ export default function StreetsBrandSystem() {
             <section className="fcs-section" id="texture">
               <span className="fcs-section-label">Texture</span>
               <h2 className="fcs-section-heading">Inspired by Topography</h2>
+              <p className="fcs-section-body">
+                Contour lines and a repeating mark pattern inspired by topographical visuals used to showcase geographical
+                information.
+              </p>
               <div className="sbs-gallery">
                 <div className="sbs-row">
                   <Tile className="sbs-scaled sbs-topo" label="The mark as a summit on a contour map">
@@ -372,7 +383,9 @@ export default function StreetsBrandSystem() {
               <span className="fcs-section-label">In Use</span>
               <h2 className="fcs-section-heading">Streets in Use</h2>
               <p className="fcs-section-body">
-                The system carries across the landing page, the browser tab, social profiles, app icons, and print.
+                A professional and intuitive site does not need to rely on complicated interactions to carry its identity,
+                so the landing page mockup leads with the product and carries the same level of professional fidelity seen
+                in leaders in the space. The system extends across the browser tab, social profiles, app icons, and print.
               </p>
               <div className="sbs-gallery">
                 <Tile className="sbs-browser">
