@@ -117,6 +117,11 @@ a.work-card {
   max-width: none;
 }
 
+/* Figma 2426:51869: this card's artwork is 513×307 in the mockup, 10 shorter than the others */
+.work-card--streets-brand .work-card-artwork {
+  aspect-ratio: 513 / 307;
+}
+
 /* Figma Artwork (2373:1133): 513×317 card filled #fafdff, clipping. The phone frame (2373:1134, 311×616,
    absolute) sits 101px from the left and starts 367px above the card, so only its lower part shows. Both clips
    (pixel + real) have the #fafdff fill baked in, so the reveal's tiles blend into the card. */

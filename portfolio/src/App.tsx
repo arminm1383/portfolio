@@ -10,6 +10,7 @@ import FindyCaseStudy from './pages/FindyCaseStudy'
 import AuraCaseStudy from './pages/AuraCaseStudy'
 import RocketLawyerCaseStudy from './pages/RocketLawyerCaseStudy'
 import StreetsCaseStudy from './pages/StreetsCaseStudy'
+import StreetsBrandSystem from './pages/StreetsBrandSystem'
 import CustomCursor from './components/CustomCursor'
 
 // Per-route tab titles (link-preview tags in index.html are shared, since crawlers don't run JS)
@@ -21,6 +22,7 @@ const TITLES: Record<string, string> = {
   '/work/findy': 'Findy',
   '/work/rocket-lawyer': 'Rocket Copilot',
   '/work/aura': 'Aura',
+  '/work/streets-brand': 'Streets Brand System',
 }
 
 function RouteTitle() {
@@ -57,6 +59,7 @@ export default function App() {
         <Route path="/work/aura" element={<AuraCaseStudy />} />
         <Route path="/work/rocket-lawyer" element={<RocketLawyerCaseStudy />} />
         <Route path="/work/streets" element={<StreetsCaseStudy />} />
+        <Route path="/work/streets-brand" element={<StreetsBrandSystem />} />
         <Route path="/work/:slug" element={<CaseStudy />} />
       </Routes>
     </BrowserRouter>

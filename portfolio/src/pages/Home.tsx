@@ -6,12 +6,11 @@ import LoopVideo, { type LoopVideoSource } from '../components/LoopVideo'
 import PixelRevealMedia from '../components/PixelRevealMedia'
 import { registerPageImages } from '../lib/pageAssets'
 
-import {
-  STREETS_VIDEO, STREETS_PIXEL_VIDEO, MEMENTO_VIDEO, MEMENTO_PIXEL_VIDEO,
-  ROCKET_VIDEO, ROCKET_PIXEL_VIDEO, FINDY_VIDEO, FINDY_PIXEL_VIDEO, D4A_VIDEO, D4A_PIXEL_VIDEO, AURA_VIDEO, AURA_PIXEL_VIDEO, ALL_WORK_POSTERS,
-} from '../lib/workMedia'
+import { ALL_WORK_POSTERS } from '../lib/workMedia'
+import { WORKS, LANDING_COLUMNS, cursorFor } from '../lib/works'
+import streetsBrandArtwork from '../assets/images/streets-brand-work.jpg'
 
-registerPageImages('/', ALL_WORK_POSTERS)
+registerPageImages('/', [...ALL_WORK_POSTERS, streetsBrandArtwork])
 
 interface WorkCardProps {
   artwork?: string
@@ -59,7 +58,7 @@ export function WorkCard({ artwork, video, pixelVideo, artworkAlt, title, descri
     return () => observer.disconnect()
   }, [isGif, video])
 
-  const cursorVariant = to ? 'case-study' : href ? 'devpost' : 'coming-soon'
+  const cursorVariant = cursorFor({ to, href })
   const cls = `work-card${className ? ` ${className}` : ''}`
 
   const image = video && pixelVideo ? (
@@ -129,64 +128,14 @@ export default function Home() {
       }
     >
       <section className="landing-works">
-        <div className="landing-works-col">
-          <WorkCard
-            className="work-card--findy"
-            video={FINDY_VIDEO}
-            pixelVideo={FINDY_PIXEL_VIDEO}
-            artworkAlt="Findy"
-            framed
-            title="Findy"
-            description="case-competition winning story built for elders, tested by elders"
-            to="/work/findy"
-          />
-          <WorkCard
-            className="work-card--streets"
-            video={STREETS_VIDEO}
-            pixelVideo={STREETS_PIXEL_VIDEO}
-            artworkAlt="Streets"
-            title="Streets"
-            description="design engineering enterprise B2B software"
-            to="/work/streets"
-          />
-          {/* No `to`/`href`: the card shows the "coming soon" cursor until its case study ships */}
-          <WorkCard
-            className="work-card--aura"
-            video={AURA_VIDEO}
-            pixelVideo={AURA_PIXEL_VIDEO}
-            artworkAlt="Aura"
-            title="Aura"
-            description="delivering a 0→1 skill-learning experience in 10 weeks"
-          />
-        </div>
-        <div className="landing-works-col landing-works-col--right">
-          <WorkCard
-            className="work-card--rocket"
-            video={ROCKET_VIDEO}
-            pixelVideo={ROCKET_PIXEL_VIDEO}
-            artworkAlt="Rocket Copilot"
-            title="Rocket Copilot"
-            description="redefining legal tech software through data-driven research"
-            to="/work/rocket-lawyer"
-          />
-          <WorkCard
-            className="work-card--d4a"
-            video={D4A_VIDEO}
-            pixelVideo={D4A_PIXEL_VIDEO}
-            artworkAlt="Design 4 Access: University of Washington and AccessComputing"
-            title="Design 4 Access"
-            description="uci hci lab redesigning accessibility resources for UW"
-          />
-          <WorkCard
-            className="work-card--memento"
-            video={MEMENTO_VIDEO}
-            pixelVideo={MEMENTO_PIXEL_VIDEO}
-            artworkAlt="Memento"
-            title="Memento"
-            description="connecting memories through emerging interfaces"
-            href="https://devpost.com/software/memento-3p1kjl"
-          />
-        </div>
+        {LANDING_COLUMNS.map((column, i) => (
+          <div key={i} className={`landing-works-col${i ? ' landing-works-col--right' : ''}`}>
+            {column.map(key => {
+              const { title, description, alt, ...w } = WORKS[key]
+              return <WorkCard key={key} className={`work-card--${key}`} artworkAlt={alt} title={title} description={description} {...w} />
+            })}
+          </div>
+        ))}
       </section>
     </SidebarPage>
   )

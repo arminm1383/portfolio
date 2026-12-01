@@ -1,59 +1,47 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import PixelRevealMedia from './PixelRevealMedia'
-import {
-  STREETS_VIDEO, STREETS_PIXEL_VIDEO, ROCKET_VIDEO, ROCKET_PIXEL_VIDEO, FINDY_VIDEO, FINDY_PIXEL_VIDEO,
-} from '../lib/workMedia'
+import { WORKS, upNextAfter, cursorFor, type Work, type WorkKey } from '../lib/works'
 
-// The case studies the "Up Next" section can link to. Artwork and subtext match the landing's work cards, so a card
-// shows the same pixel clip that depixelizes into the real one on hover.
-const WORKS = {
-  streets: {
-    to: '/work/streets', title: 'Streets', desc: 'design engineering enterprise B2B software',
-    pixel: STREETS_PIXEL_VIDEO, actual: STREETS_VIDEO,
-  },
-  findy: {
-    to: '/work/findy', title: 'Findy', desc: 'case-competition winning story built for elders, tested by elders',
-    pixel: FINDY_PIXEL_VIDEO, actual: FINDY_VIDEO, framed: true,
-  },
-  rocket: {
-    to: '/work/rocket-lawyer', title: 'Rocket Copilot', desc: 'redefining legal tech software through data-driven research',
-    pixel: ROCKET_PIXEL_VIDEO, actual: ROCKET_VIDEO,
-  },
-} as const
-
-export type UpNextWork = keyof typeof WORKS
-
-function UpNextCard({ work }: { work: UpNextWork }) {
-  const w = WORKS[work]
+// "Up Next": the two works after this case study in the landing's reading order (lib/works.ts), as the landing shows
+// them: the pixel clip that depixelizes into the real one on hover (or the still), the same title and subtext, and the
+// same link and cursor (case study, devpost, or coming soon).
+function UpNextCard({ work }: { work: WorkKey }) {
+  const w: Work = WORKS[work]
   const [hovered, setHovered] = useState(false)
-  const media = <PixelRevealMedia pixel={w.pixel} actual={w.actual} revealed={hovered} label={w.title} />
+  const media = w.video && w.pixelVideo
+    ? <PixelRevealMedia pixel={w.pixelVideo} actual={w.video} revealed={hovered} label={w.alt} />
+    : <img src={w.artwork} alt={w.alt} decoding="async" draggable={false} />
 
-  return (
-    <Link
-      to={w.to}
-      className={`rl-upnext-card rl-upnext-card--${work}`}
-      data-cursor="case-study"
-      onPointerEnter={() => setHovered(true)}
-      onPointerLeave={() => setHovered(false)}
-    >
+  const props = {
+    className: `rl-upnext-card rl-upnext-card--${work}`,
+    'data-cursor': cursorFor(w),
+    onPointerEnter: () => setHovered(true),
+    onPointerLeave: () => setHovered(false),
+  }
+  const content = (
+    <>
       <div className="rl-upnext-artwork">
-        {'framed' in w ? <div className="rl-upnext-media">{media}</div> : media}
+        {w.framed ? <div className="rl-upnext-media">{media}</div> : media}
       </div>
       <div>
         <p className="rl-upnext-title">{w.title}</p>
-        <p className="rl-upnext-desc">{w.desc}</p>
+        <p className="rl-upnext-desc">{w.description}</p>
       </div>
-    </Link>
+    </>
   )
+
+  if (w.to) return <Link to={w.to} {...props}>{content}</Link>
+  if (w.href) return <a href={w.href} target="_blank" rel="noreferrer" {...props}>{content}</a>
+  return <div {...props}>{content}</div>
 }
 
-export default function UpNext({ works }: { works: [UpNextWork, UpNextWork] }) {
+export default function UpNext({ current }: { current: WorkKey }) {
   return (
     <section className="rl-upnext">
       <h2 className="rl-upnext-heading">Up Next</h2>
       <div className="rl-upnext-row">
-        {works.map(w => <UpNextCard key={w} work={w} />)}
+        {upNextAfter(current).map(w => <UpNextCard key={w} work={w} />)}
       </div>
     </section>
   )

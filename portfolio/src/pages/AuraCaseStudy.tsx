@@ -232,7 +232,7 @@ export default function AuraCaseStudy() {
               </p>
             </section>
 
-            <UpNext works={['streets', 'findy']} />
+            <UpNext current="aura" />
 
           </div>
         </main>

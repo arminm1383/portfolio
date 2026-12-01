@@ -7,6 +7,23 @@
   font-display: swap;
 }
 
+/* Streets' brand face (the Streets Brand System case study): Alte Haas Grotesk, subset to Latin, WOFF */
+@font-face {
+  font-family: 'Alte Haas Grotesk';
+  src: url('./assets/fonts/AlteHaasGrotesk-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alte Haas Grotesk';
+  src: url('./assets/fonts/AlteHaasGrotesk-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @font-face {
   font-family: 'Pokemon Pixel';
   src: url('./assets/fonts/PokemonPixel.ttf') format('truetype');
@@ -21,6 +38,7 @@
   --font-heading: 'Open Sans', system-ui, sans-serif;        /* headings — Open Sans Bold (replaced Peace Sans) */
   --font-body: 'Open Sans', system-ui, sans-serif;
   --font-pixel: 'Pokemon Pixel', 'Courier New', monospace;   /* pixel titles, footer, cursor labels */
+  --font-brand: 'Alte Haas Grotesk', 'Helvetica Neue', Arial, sans-serif; /* Streets brand type (StreetsBrandSystem) */
   --font-pixel-display: 'Pixelify Sans', 'Courier New', monospace; /* sidebar titles, status and nav labels, case-study top navbar */
 
   /* ── Case-study design system — mirrors Figma Portfolio-v4 variables (set by the Findy case study) ── */

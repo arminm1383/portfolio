@@ -483,7 +483,7 @@ export default function FindyCaseStudy() {
 
             <div className="fcs-divider fcs-divider--section" />
 
-            <UpNext works={['streets', 'rocket']} />
+            <UpNext current="findy" />
 
           </div>
         </main>

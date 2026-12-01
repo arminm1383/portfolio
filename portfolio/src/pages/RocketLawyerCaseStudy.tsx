@@ -709,7 +709,7 @@ export default function RocketLawyerCaseStudy() {
               </div>
             </section>
 
-            <UpNext works={['streets', 'findy']} />
+            <UpNext current="rocket" />
 
           </div>
         </main>

@@ -1,0 +1,620 @@
+/* ══════════════════════════════════════════════════════════
+   STREETS BRAND SYSTEM CASE STUDY (Figma Portfolio-v4 "Streets Brand Case Study" 2412:347, Main 2412:365, 900 wide)
+   Shell, sidebar nav, header, typography, chips, tags, divider and Up Next come from the shared case-study base in
+   FindyCaseStudy.css; this file adds the brand galleries. The Figma frame's own sidebar (uppercase tabs) predates the
+   live nav, so the shared numbered nav is used instead.
+   ══════════════════════════════════════════════════════════ */
+.fcs-page--streets-brand {
+  --case-accent: #180f0f;
+  --sbs-ink: #180f0f;
+}
+
+/* Sidebar tabs scroll a section so its label lands level with BACK (y=100): 100 − the section's 56px padding */
+.fcs-page--streets-brand .fcs-section[id] { scroll-margin-top: calc(var(--case-pad-y) - var(--case-section-gap)); }
+
+/* ── Gallery: 16 below the copy (on top of the copy's own 16), tiles 16 apart ── */
+.sbs-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+}
+
+.sbs-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sbs-row > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* ── Tile: every display is a 12-radius container with Elevation/Media (drop shadow, plus the inner shadow drawn on
+   top as an overlay so images and fills don't cover it) ── */
+.sbs-tile {
+  position: relative;
+  box-sizing: border-box;
+  border-radius: var(--radius-md);
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.04);
+}
+
+.sbs-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 4px 4px rgba(0, 0, 0, 0.04);
+  pointer-events: none;
+}
+
+.sbs-tile svg,
+.sbs-tile img {
+  display: block;
+}
+
+/* Tiles whose contents are laid out in Figma pixels: --u is one Figma pixel of a 442-wide tile (900 for full-width
+   ones), so the composition scales with the column like an image would */
+.sbs-scaled {
+  container-type: inline-size;
+  --u: calc(100cqw / 442);
+}
+
+.sbs-ground--ink { background: var(--sbs-ink); }
+
+/* The cloud halftone, as Figma crops it in each frame (a stretched CROP fill, so width and height are set apart) */
+.sbs-halftone {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── Header hero (2412:386): 900×506, the halftone with the white mark (140) centred ── */
+.sbs-hero {
+  width: 100%;
+  aspect-ratio: 900 / 506;
+}
+
+.sbs-hero .sbs-halftone {
+  left: -3.19%;
+  top: -5.56%;
+  width: 106.38%;
+  height: 111.11%;
+}
+
+.sbs-hero-mark {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 0.44px);
+  width: 15.556%; /* 140 of 900 */
+  color: #fff;
+  transform: translate(-50%, -50%);
+}
+
+/* ══ Mark (2413:374) ══ */
+
+/* Evolution (2418:465): four 213×212 tiles; each mark centred (+0.5px, as in Figma) */
+.sbs-evo {
+  aspect-ratio: 213 / 212;
+}
+
+.sbs-evo > img,
+.sbs-evo > svg {
+  position: absolute;
+  left: calc(50% + 0.5px);
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.sbs-evo-globe    { width: 46.95%; } /* 100 of 213 */
+.sbs-evo-peak     { width: 65.73%; } /* 140 */
+.sbs-evo-contours { width: 46.95%; } /* 100 */
+
+.sbs-evo .sbs-evo-rings {
+  left: calc(50% - 0.5px);
+  width: 45.07%; /* 96 */
+  color: #fff;
+}
+
+/* Lockup (2413:379): 900×460, the 560 lockup centred */
+.sbs-lockup-tile {
+  aspect-ratio: 900 / 460;
+}
+
+.sbs-lockup-lg,
+.sbs-lockup-md {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  color: var(--sbs-ink);
+  transform: translate(-50%, -50%);
+}
+
+.sbs-lockup-lg { width: 62.22%; } /* 560 of 900 */
+
+/* Clear space (2413:388): a 818.66×417.28 construction frame, centred, on #e9f0fe */
+.sbs-clearspace {
+  aspect-ratio: 900 / 459;
+  background: #e9f0fe;
+  container-type: inline-size;
+  --u: calc(100cqw / 900);
+}
+
+.sbs-cs-frame {
+  position: absolute;
+  left: 4.52%;
+  top: 50%;
+  width: calc(818.656 * var(--u));
+  height: calc(417.28 * var(--u));
+  transform: translateY(-50%);
+  overflow: hidden;
+}
+
+.sbs-cs-line {
+  position: absolute;
+  background: rgba(31, 36, 56, 0.35);
+}
+
+.sbs-cs-boundary {
+  left: calc(32 * var(--u));
+  top: calc(32 * var(--u));
+  width: calc(754.656 * var(--u));
+  height: calc(353.28 * var(--u));
+  background: none;
+  box-shadow: inset 0 0 0 0.8px rgba(31, 36, 56, 0.35);
+}
+
+.sbs-cs-h {
+  left: calc(32 * var(--u));
+  width: calc(754.656 * var(--u));
+  height: 0.8px;
+}
+
+.sbs-cs-v {
+  top: calc(32 * var(--u));
+  height: calc(353.28 * var(--u));
+  width: 0.8px;
+}
+
+/* The wordmark as live Alte Haas Grotesk Bold (Figma text 2405:10882): 143.36, −8% tracking, a faint 40.96 shadow */
+.sbs-cs-word {
+  position: absolute;
+  left: calc(264.896 * var(--u));
+  top: calc(107.648 * var(--u));
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-size: calc(143.36 * var(--u));
+  line-height: normal;
+  letter-spacing: -0.08em;
+  white-space: nowrap;
+  color: var(--sbs-ink);
+  text-shadow: calc(40.96 * var(--u)) 0 calc(20.48 * var(--u)) rgba(0, 0, 0, 0.02);
+}
+
+/* Rings at 107.47 wide (the 117.76 "Streets Logo" slot's mark); the four guide marks in #ccd8fd */
+.sbs-cs-mark {
+  position: absolute;
+  width: calc(108.025 * var(--u)); /* 107.47 rings ÷ 0.9949, the rings' share of the mark frame */
+  color: #ccd8fd;
+}
+
+.sbs-cs-mark--main { color: #000; }
+
+/* Small sizes (2418:476): 16 → 96, 56 apart, centred in a 200-tall tile */
+.sbs-sizes {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(var(--space-4), 6.22%, 56px);
+}
+
+.sbs-size-mark {
+  flex-shrink: 0;
+  color: var(--sbs-ink);
+}
+
+/* ══ Type (2413:389) ══ */
+
+/* Specimen cards: 900×540, "Aa" bottom-left, the alphabet in each weight from (460, 48), 14 apart */
+.sbs-specimen {
+  aspect-ratio: 900 / 540;
+  container-type: inline-size;
+  --u: calc(100cqw / 900);
+  color: var(--sbs-ink);
+}
+
+.sbs-specimen-aa {
+  position: absolute;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Alte Haas Bold "Aa" (the outlined vector 2415:407, 412.6×261 at (40, 239)) as live text: 360px, −6% tracking.
+   With line-height 1 the cap top sits 59.56 below the line box (hhea 975/−217) and the A's ink starts 1.58 in. */
+.sbs-specimen--alte .sbs-specimen-aa {
+  left: calc(38.42 * var(--u));
+  top: calc(179.44 * var(--u));
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-size: calc(360 * var(--u));
+  letter-spacing: -0.06em;
+}
+
+.sbs-specimen--open .sbs-specimen-aa {
+  left: calc(40 * var(--u));
+  top: calc(176.48 * var(--u));
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: calc(360 * var(--u));
+}
+
+.sbs-weights {
+  position: absolute;
+  left: calc(460 * var(--u));
+  top: calc(48 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(14 * var(--u));
+}
+
+.sbs-weights p { margin: 0; }
+
+/* Alte Haas Grotesk 21.4, −8%, the two lines Figma breaks by hand (52 tall for two) */
+.sbs-alte-line {
+  font-family: var(--font-brand);
+  font-weight: 400;
+  font-size: calc(21.4 * var(--u));
+  line-height: calc(26 * var(--u));
+  letter-spacing: -0.08em;
+  white-space: nowrap;
+}
+
+.sbs-alte-line--bold { font-weight: 700; }
+
+/* Open Sans 18, lh 1.3, in a 400-wide box (wraps after Z) */
+.sbs-open-line {
+  width: calc(400 * var(--u));
+  font-family: var(--font-body);
+  font-size: calc(18 * var(--u));
+  line-height: 1.3;
+}
+
+/* ══ Color (2413:403) ══ */
+
+/* Palette (2418:515): six 150-tall swatches, name (SemiBold 13) over hex (12 at 70%), padding 12/14, bottom-aligned */
+.sbs-swatch {
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  padding: 12px 14px;
+  color: var(--sbs-ink);
+  font-family: var(--font-body);
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.sbs-swatch--ink { color: #fff; }
+
+.sbs-swatch-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sbs-swatch-hex {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* Grounds: the 300 lockup centred on each colour, two 442×200 tiles per row */
+.sbs-grounds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.sbs-ground {
+  aspect-ratio: 442 / 200;
+}
+
+.sbs-ground-fill {
+  position: absolute;
+  inset: 0;
+}
+
+.sbs-lockup-md {
+  top: calc(50% + 0.34px);
+  width: 67.87%; /* 300 of 442 */
+}
+
+.sbs-ground--black .sbs-lockup-md { color: #fff; }
+
+/* ══ Texture (2419:498) ══ */
+
+/* Topography (2429:876): contour lines on #f2f1ee, the mark as the summit (112 wide at (152, 152)), a spot height */
+.sbs-topo {
+  aspect-ratio: 1;
+  background: #f2f1ee;
+}
+
+.sbs-topo-lines {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(444 * var(--u));
+  max-width: none;
+}
+
+.sbs-topo-index {
+  left: calc(-0.53 * var(--u));
+  top: calc(-0.53 * var(--u));
+  width: calc(445.07 * var(--u));
+}
+
+.sbs-topo-summit {
+  position: absolute;
+  left: calc(152 * var(--u));
+  top: calc(152 * var(--u));
+  width: calc(112 * var(--u));
+  color: var(--sbs-ink);
+}
+
+.sbs-spot-height {
+  position: absolute;
+  left: calc(276 * var(--u));
+  top: calc(138 * var(--u));
+  padding: calc(1 * var(--u)) calc(3 * var(--u));
+  background: #f2f1ee;
+  font-family: var(--font-body);
+  font-size: calc(9 * var(--u));
+  line-height: normal;
+  color: rgba(24, 15, 15, 0.75);
+}
+
+/* Contour Pattern (2419:513): 52-wide marks in #ccd8fd on #e9f0fe, the centre one in Ink */
+.sbs-pattern {
+  aspect-ratio: 1;
+  background: #e9f0fe;
+}
+
+.sbs-pattern-mark {
+  position: absolute;
+  width: calc(52 * var(--u));
+  color: #ccd8fd;
+}
+
+.sbs-pattern-mark--focus { color: var(--sbs-ink); }
+
+/* Contour Band (2419:856): 900×220 Ink band, nine white 92-wide marks at y 68, every third at full strength */
+.sbs-band {
+  aspect-ratio: 900 / 220;
+  background: var(--sbs-ink);
+  --u: calc(100cqw / 900);
+}
+
+.sbs-band-mark {
+  position: absolute;
+  top: calc(68 * var(--u));
+  width: calc(92 * var(--u));
+  color: #fff;
+}
+
+.sbs-band-mark--dim { opacity: 0.14; }
+
+/* ══ In Use (2413:465) ══ */
+
+/* Browser (2413:470): the landing page mockup, contained in a white 900×590 tile */
+.sbs-browser {
+  aspect-ratio: 900 / 590;
+}
+
+.sbs-browser img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Social Profile (2419:912), 442×420 */
+.sbs-social {
+  aspect-ratio: 442 / 420;
+  color: var(--sbs-ink);
+  font-family: var(--font-body);
+  line-height: normal;
+}
+
+.sbs-social > * { position: absolute; margin: 0; }
+
+.sbs-social-banner {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: calc(150 * var(--u));
+  overflow: hidden;
+}
+
+.sbs-social-banner .sbs-halftone {
+  left: -33.33%;
+  top: -55.56%;
+  width: 166.67%;
+  height: 222.22%;
+}
+
+/* Avatar (2419:914): a 104 Ink circle ringed 5px in white (the stroke is centred on r 54.5) */
+.sbs-social-avatar {
+  left: calc(28 * var(--u));
+  top: calc(96 * var(--u));
+  width: calc(104 * var(--u));
+  height: calc(104 * var(--u));
+  border-radius: 50%;
+  background: var(--sbs-ink);
+  box-shadow: 0 0 0 calc(5 * var(--u)) #fff;
+}
+
+.sbs-social-mark {
+  left: calc(51 * var(--u));
+  top: calc(121 * var(--u));
+  width: calc(58 * var(--u));
+  color: #fff;
+}
+
+.sbs-social-follow {
+  left: calc(334 * var(--u));
+  top: calc(164 * var(--u));
+  padding: calc(8 * var(--u)) calc(18 * var(--u));
+  border-radius: 999px;
+  background: var(--sbs-ink);
+  font-size: calc(14 * var(--u));
+  font-weight: 600;
+  color: #fff;
+}
+
+.sbs-social-name {
+  left: calc(28 * var(--u));
+  top: calc(216 * var(--u));
+  font-size: calc(22 * var(--u));
+  font-weight: 700;
+}
+
+.sbs-social-handle {
+  left: calc(28 * var(--u));
+  top: calc(248 * var(--u));
+  font-size: calc(14 * var(--u));
+  color: #6b6666;
+}
+
+.sbs-social-bio {
+  left: calc(28 * var(--u));
+  top: calc(284 * var(--u));
+  width: calc(386 * var(--u));
+  font-size: calc(15 * var(--u));
+  line-height: 1.45;
+}
+
+/* App Icons (2419:926): two rows on #f2f1ee, 36 apart: 84 icons (radius 19, 16 apart), then 48 (radius 11, 14 apart) */
+.sbs-icons {
+  aspect-ratio: 442 / 420;
+  background: #f2f1ee;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 36 between the rows (a margin, not the tile's gap: --u only resolves inside the tile) */
+.sbs-icon-row + .sbs-icon-row { margin-top: calc(36 * var(--u)); }
+
+.sbs-icon-row {
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--u));
+}
+
+.sbs-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(84 * var(--u));
+  height: calc(84 * var(--u));
+  border-radius: calc(19 * var(--u));
+  overflow: hidden;
+  color: var(--sbs-ink);
+}
+
+.sbs-icon svg {
+  position: absolute;
+  left: calc(18 * var(--u));
+  top: calc(20 * var(--u));
+  width: calc(47.04 * var(--u));
+}
+
+.sbs-icon-row--sm { gap: calc(14 * var(--u)); }
+
+.sbs-icon-row--sm .sbs-icon {
+  width: calc(48 * var(--u));
+  height: calc(48 * var(--u));
+  border-radius: calc(11 * var(--u));
+}
+
+.sbs-icon-row--sm .sbs-icon svg {
+  left: calc(11 * var(--u));
+  top: calc(12 * var(--u));
+  width: calc(26.88 * var(--u));
+}
+
+.sbs-icon--ink { color: #fff; }
+
+/* Posters (2419:986, 2419:996): 150 lockup at (32, 32), Alte Haas Grotesk Regular headline. Figma has the halftone
+   poster at 584 tall and the yellow one at 590; both kept. */
+.sbs-poster--halftone { aspect-ratio: 442 / 584; }
+.sbs-poster--yellow { aspect-ratio: 442 / 590; background: #fecb2f; color: var(--sbs-ink); }
+
+.sbs-poster .sbs-halftone {
+  left: -71.43%;
+  top: -2.06%;
+  width: 238.1%;
+  height: 103.09%;
+}
+
+.sbs-poster-lockup {
+  position: absolute;
+  left: calc(32 * var(--u));
+  top: calc(32 * var(--u));
+  width: calc(150 * var(--u));
+}
+
+.sbs-poster-text {
+  position: absolute;
+  margin: 0;
+  font-family: var(--font-brand);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+/* White on the halftone, each over a light backdrop blur (4.9 behind the lockup, 2.9 behind the line) */
+.sbs-poster--halftone { color: #fff; }
+
+.sbs-poster--halftone .sbs-poster-lockup {
+  backdrop-filter: blur(calc(4.9 * var(--u)));
+  -webkit-backdrop-filter: blur(calc(4.9 * var(--u)));
+}
+
+.sbs-poster--halftone .sbs-poster-text {
+  left: calc(22 * var(--u));
+  top: calc(454 * var(--u));
+  width: calc(378 * var(--u));
+  padding: calc(10 * var(--u));
+  box-sizing: content-box;
+  font-size: calc(44 * var(--u));
+  backdrop-filter: blur(calc(2.9 * var(--u)));
+  -webkit-backdrop-filter: blur(calc(2.9 * var(--u)));
+}
+
+.sbs-poster-mark {
+  position: absolute;
+  left: calc(81 * var(--u));
+  top: calc(156 * var(--u));
+  width: calc(280 * var(--u));
+}
+
+.sbs-poster--yellow .sbs-poster-text {
+  left: calc(32 * var(--u));
+  top: calc(512 * var(--u));
+  width: calc(378 * var(--u));
+  font-size: calc(42 * var(--u));
+}
+
+/* ── Narrow windows: rows stack; scaled tiles keep their compositions ── */
+@media (max-width: 1100px) {
+  .sbs-row:not(.sbs-evolution):not(.sbs-palette) { flex-direction: column; align-items: stretch; }
+  .sbs-palette { flex-wrap: wrap; }
+  .sbs-palette > * { flex-basis: calc((100% - 2 * var(--space-4)) / 3); }
+  .sbs-grounds { grid-template-columns: 1fr; }
+}

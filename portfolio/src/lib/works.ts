@@ -1,0 +1,74 @@
+// The landing's work cards (Figma Landing 2217:57984, Main 2426:51974), shared by the landing and every case study's
+// Up Next so both always list the same works, in the same order, with the same link and cursor.
+import { type LoopVideoSource } from '../components/LoopVideo'
+import {
+  STREETS_VIDEO, STREETS_PIXEL_VIDEO, MEMENTO_VIDEO, MEMENTO_PIXEL_VIDEO, ROCKET_VIDEO, ROCKET_PIXEL_VIDEO,
+  FINDY_VIDEO, FINDY_PIXEL_VIDEO, D4A_VIDEO, D4A_PIXEL_VIDEO, AURA_VIDEO, AURA_PIXEL_VIDEO,
+} from './workMedia'
+import streetsBrandArtwork from '../assets/images/streets-brand-work.jpg'
+
+export interface Work {
+  title: string
+  description: string
+  alt: string
+  video?: LoopVideoSource      // the real clip, revealed on hover
+  pixelVideo?: LoopVideoSource // its pixel-art cut, shown by default
+  artwork?: string             // a still, for works without a clip yet
+  framed?: boolean             // artwork sits in an inner frame (Findy's phone)
+  to?: string                  // case study route
+  href?: string                // external page (devpost)
+  // Neither `to` nor `href`: the card shows the "coming soon" cursor until its case study ships
+}
+
+export const WORKS = {
+  findy: {
+    title: 'Findy', description: 'case-competition winning story built for elders, tested by elders', alt: 'Findy',
+    video: FINDY_VIDEO, pixelVideo: FINDY_PIXEL_VIDEO, framed: true, to: '/work/findy',
+  },
+  streets: {
+    title: 'Streets Enterprise System', description: 'design engineering enterprise B2B software', alt: 'Streets Enterprise System',
+    video: STREETS_VIDEO, pixelVideo: STREETS_PIXEL_VIDEO, to: '/work/streets',
+  },
+  d4a: {
+    title: 'Design 4 Access', description: 'uci hci lab redesigning accessibility resources for UW',
+    alt: 'Design 4 Access: University of Washington and AccessComputing',
+    video: D4A_VIDEO, pixelVideo: D4A_PIXEL_VIDEO,
+  },
+  aura: {
+    title: 'Aura', description: 'delivering a 0→1 skill-learning experience in 10 weeks', alt: 'Aura',
+    video: AURA_VIDEO, pixelVideo: AURA_PIXEL_VIDEO,
+  },
+  rocket: {
+    title: 'Rocket Copilot', description: 'redefining legal tech software through data-driven research', alt: 'Rocket Copilot',
+    video: ROCKET_VIDEO, pixelVideo: ROCKET_PIXEL_VIDEO, to: '/work/rocket-lawyer',
+  },
+  'streets-brand': {
+    title: 'Streets Brand System', description: 'building a brand system for the next gen of data analytics',
+    alt: 'Streets Brand System', artwork: streetsBrandArtwork, to: '/work/streets-brand',
+  },
+  memento: {
+    title: 'Memento', description: 'connecting memories through emerging interfaces', alt: 'Memento',
+    video: MEMENTO_VIDEO, pixelVideo: MEMENTO_PIXEL_VIDEO, href: 'https://devpost.com/software/memento-3p1kjl',
+  },
+} satisfies Record<string, Work>
+
+export type WorkKey = keyof typeof WORKS
+
+// The landing's two columns, top to bottom
+export const LANDING_COLUMNS: [WorkKey[], WorkKey[]] = [
+  ['findy', 'streets', 'd4a', 'aura'],
+  ['rocket', 'streets-brand', 'memento'],
+]
+
+// Reading order: across each row, left then right
+export const LANDING_ORDER: WorkKey[] = LANDING_COLUMNS[0].flatMap((key, row) =>
+  LANDING_COLUMNS[1][row] ? [key, LANDING_COLUMNS[1][row]] : [key])
+
+// The two works after `current` in reading order, wrapping from the last card back to the first
+export function upNextAfter(current: WorkKey): [WorkKey, WorkKey] {
+  const i = LANDING_ORDER.indexOf(current)
+  const at = (n: number) => LANDING_ORDER[(i + n) % LANDING_ORDER.length]
+  return [at(1), at(2)]
+}
+
+export const cursorFor = ({ to, href }: Pick<Work, 'to' | 'href'>) => (to ? 'case-study' : href ? 'devpost' : 'coming-soon')

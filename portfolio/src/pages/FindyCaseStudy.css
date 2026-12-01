@@ -1944,7 +1944,7 @@
 }
 
 /* The clips cover the 373×217 box like the landing cards (pixel cut by default, real clip on hover) */
-.rl-upnext-artwork video { object-position: top center; }
+.rl-upnext-artwork video { object-fit: cover; object-position: top center; }
 
 /* Findy: the landing's phone frame (311×616 in a 513-wide card, 367 above the top) scaled to this 373×217 box */
 .rl-upnext-card--findy .rl-upnext-artwork { background: #fafdff; }
@@ -2470,4 +2470,12 @@
   .findy-pain-point { flex-basis: auto; }
   .findy-media-frame { width: 100%; }
   .fcs-media-card.findy-phone-figure { align-items: center; }
+}
+
+/* Up Next cards without a clip yet (Streets Brand System) show their still, covering the box like the clips */
+.rl-upnext-artwork > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }

@@ -501,7 +501,7 @@ export default function StreetsCaseStudy() {
 
             <div className="fcs-divider fcs-divider--section" />
 
-            <UpNext works={['rocket', 'findy']} />
+            <UpNext current="streets" />
 
           </div>
         </main>
