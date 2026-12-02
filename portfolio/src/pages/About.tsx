@@ -52,7 +52,7 @@ export default function About() {
       mainTop={116}
       bio={
         <p className="sidebar-tagline">
-          From the stories 6-year-old me used to doodle in my journal to the design stories I now inspire my audience to connect with, I’ve always been a storyteller; I carry that with me in every conversation, moment, and thoughts that define my story.
+          from the stories 6-year-old me used to doodle in my journal to the design stories i now inspire my audience to connect with, i’ve always been a storyteller; i carry that with me in every conversation, moment, and thoughts that define my story.
         </p>
       }
     >

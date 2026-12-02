@@ -39,7 +39,7 @@ export const WORKS = {
     video: D4A_VIDEO, pixelVideo: D4A_PIXEL_VIDEO, to: '/work/design-4-access',
   },
   aura: {
-    title: 'Aura', categories: ['uiux'], description: 'delivering a 0→1 skill-learning experience in 10 weeks', alt: 'Aura',
+    title: 'Aura', categories: ['uiux'], description: 'delivering a 0→1 skill-learning experience in 12 weeks', alt: 'Aura',
     video: AURA_VIDEO, pixelVideo: AURA_PIXEL_VIDEO,
   },
   rocket: {

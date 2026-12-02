@@ -27,7 +27,7 @@ export default function Art() {
       mainTop={116}
       bio={
         <p className="sidebar-tagline">
-          I’ve always felt a deep connection to art across all mediums. Whether it’s the food I eat, movies I watch, or scenarios I come across, every piece of art inspires my creativity.
+          i’ve always felt a deep connection to art across all mediums. whether it’s the food i eat, movies i watch, or scenarios i come across, every piece of art inspires my creativity.
         </p>
       }
     >
