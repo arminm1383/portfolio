@@ -7,12 +7,12 @@ import {
   STREETS_BRAND_VIDEO, STREETS_BRAND_PIXEL_VIDEO,
 } from './workMedia'
 
-// Landing filter categories
-export type WorkCategory = 'brand' | 'uiux'
+// Landing filter categories; a work can sit in several (Rocket and Design 4 Access are ui/ux and ux research)
+export type WorkCategory = 'brand' | 'uiux' | 'research'
 
 export interface Work {
   title: string
-  category: WorkCategory
+  categories: WorkCategory[]
   description: string
   alt: string
   video?: LoopVideoSource      // the real clip, revealed on hover
@@ -26,42 +26,42 @@ export interface Work {
 
 export const WORKS = {
   findy: {
-    title: 'Findy', category: 'uiux', description: 'case-competition winning story built for elders, tested by elders', alt: 'Findy',
+    title: 'Findy', categories: ['uiux'], description: 'case-competition winning story built for elders, tested by elders', alt: 'Findy',
     video: FINDY_VIDEO, pixelVideo: FINDY_PIXEL_VIDEO, framed: true, to: '/work/findy',
   },
   streets: {
-    title: 'Streets Enterprise System', category: 'uiux', description: 'design engineering enterprise B2B software', alt: 'Streets Enterprise System',
+    title: 'Streets Enterprise System', categories: ['uiux'], description: 'design engineering enterprise B2B software', alt: 'Streets Enterprise System',
     video: STREETS_VIDEO, pixelVideo: STREETS_PIXEL_VIDEO, to: '/work/streets',
   },
   d4a: {
-    title: 'Design 4 Access', category: 'uiux', description: 'uci hci lab redesigning accessibility resources for UW',
+    title: 'Design 4 Access', categories: ['uiux', 'research'], description: 'uci hci lab redesigning accessibility resources for UW',
     alt: 'Design 4 Access: University of Washington and AccessComputing',
     video: D4A_VIDEO, pixelVideo: D4A_PIXEL_VIDEO,
   },
   aura: {
-    title: 'Aura', category: 'uiux', description: 'delivering a 0→1 skill-learning experience in 10 weeks', alt: 'Aura',
+    title: 'Aura', categories: ['uiux'], description: 'delivering a 0→1 skill-learning experience in 10 weeks', alt: 'Aura',
     video: AURA_VIDEO, pixelVideo: AURA_PIXEL_VIDEO,
   },
   rocket: {
-    title: 'Rocket Copilot', category: 'uiux', description: 'redefining legal tech software through data-driven research', alt: 'Rocket Copilot',
+    title: 'Rocket Copilot', categories: ['uiux', 'research'], description: 'redefining legal tech software through data-driven research', alt: 'Rocket Copilot',
     video: ROCKET_VIDEO, pixelVideo: ROCKET_PIXEL_VIDEO, to: '/work/rocket-lawyer',
   },
   'streets-brand': {
-    title: 'Streets Brand System', category: 'brand', description: 'building a brand system for the next gen of data analytics',
+    title: 'Streets Brand System', categories: ['brand'], description: 'building a brand system for the next gen of data analytics',
     alt: 'Streets Brand System', video: STREETS_BRAND_VIDEO, pixelVideo: STREETS_BRAND_PIXEL_VIDEO, to: '/work/streets-brand',
   },
   memento: {
-    title: 'Memento', category: 'uiux', description: 'connecting memories through emerging interfaces', alt: 'Memento',
+    title: 'Memento', categories: ['uiux'], description: 'connecting memories through emerging interfaces', alt: 'Memento',
     video: MEMENTO_VIDEO, pixelVideo: MEMENTO_PIXEL_VIDEO, href: 'https://devpost.com/software/memento-3p1kjl',
   },
 } satisfies Record<string, Work>
 
 export type WorkKey = keyof typeof WORKS
 
-// The landing's two columns, top to bottom
+// The landing's two columns, top to bottom (Figma works 2451:29375)
 export const LANDING_COLUMNS: [WorkKey[], WorkKey[]] = [
-  ['findy', 'streets', 'd4a', 'aura'],
-  ['rocket', 'streets-brand', 'memento'],
+  ['rocket', 'streets', 'streets-brand', 'aura'],
+  ['findy', 'd4a', 'memento'],
 ]
 
 // Reading order: across each row, left then right
@@ -71,7 +71,7 @@ export const LANDING_ORDER: WorkKey[] = LANDING_COLUMNS[0].flatMap((key, row) =>
 // The landing's columns for a filter: the matching works in reading order, dealt left, right, left… so "all" is
 // exactly LANDING_COLUMNS and a filtered set stays balanced
 export function landingColumns(category?: WorkCategory): [WorkKey[], WorkKey[]] {
-  const keys = LANDING_ORDER.filter(key => !category || WORKS[key].category === category)
+  const keys = LANDING_ORDER.filter(key => !category || (WORKS[key] as Work).categories.includes(category))
   return [keys.filter((_, i) => i % 2 === 0), keys.filter((_, i) => i % 2 === 1)]
 }
 

@@ -106,8 +106,9 @@ export function WorkCard({ artwork, video, pixelVideo, artworkAlt, title, descri
 
 const FILTERS: { id: WorkCategory | 'all'; label: string }[] = [
   { id: 'all', label: 'all' },
-  { id: 'brand', label: 'brand' },
   { id: 'uiux', label: 'ui/ux' },
+  { id: 'research', label: 'ux research' },
+  { id: 'brand', label: 'brand' },
 ]
 
 export default function Home() {
