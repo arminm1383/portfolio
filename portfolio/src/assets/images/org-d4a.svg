@@ -1,0 +1,22 @@
+<svg width="569" height="291.5" viewBox="-1 0 569 291.5" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g>
+<path d="M72.0001 57.5L85.5001 48.5L122 26.5L157.5 66.5M85.5001 48.5L127.5 101L109 106M72.0001 57.5L57.5001 66.5L95.5001 115.5L109 106M72.0001 57.5L109 106" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M324.5 267.5V87.5L219 205H380.5" stroke-width="24" stroke-linecap="round" stroke-linejoin="bevel" stroke="black"/>
+<g>
+<use xlink:href="#stroke0_0_4" fill="white"/>
+<mask id="stroke1_0_4" maskUnits="userSpaceOnUse" x="46.0001" y="95" width="155" height="155" fill="black">
+<rect fill="white" x="46.0001" y="95" width="155" height="155"/>
+<use xlink:href="#stroke0_0_4"/>
+</mask>
+<path d="M123.5 96C165.75 96 200 130.25 200 172.5C200 214.75 165.75 249 123.5 249C81.2503 249 47.0001 214.75 47.0001 172.5C47.0001 130.25 81.2503 96 123.5 96ZM123.5 120C94.5051 120 71.0001 143.505 71.0001 172.5C71.0001 201.495 94.5051 225 123.5 225C152.495 225 176 201.495 176 172.5C176 143.505 152.495 120 123.5 120Z" stroke-width="2" stroke="black" mask="url(#stroke1_0_4)"/>
+</g>
+<path d="M20.5001 200.5L14.0001 120L93.5001 126" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M554 236L554 109" stroke-width="26" stroke-linecap="round" stroke="black"/>
+<circle cx="38.5001" cy="24.5" r="24.5" fill="black"/>
+<circle cx="124" cy="172" r="65" fill="white" stroke-width="24" stroke="black"/>
+<circle cx="479" cy="172" r="65" fill="white" stroke-width="24" stroke="black"/>
+</g>
+<defs>
+<path id="stroke0_0_4" d="M123.5 96C165.75 96 200 130.25 200 172.5C200 214.75 165.75 249 123.5 249C81.2503 249 47.0001 214.75 47.0001 172.5C47.0001 130.25 81.2503 96 123.5 96ZM123.5 120C94.5051 120 71.0001 143.505 71.0001 172.5C71.0001 201.495 94.5051 225 123.5 225C152.495 225 176 201.495 176 172.5C176 143.505 152.495 120 123.5 120Z"/>
+</defs>
+</svg>

@@ -1,0 +1,711 @@
+/* ══════════════════════════════════════════════════════════
+   DESIGN 4 ACCESS / ACCESSCOMPUTING CASE STUDY (Figma Portfolio-v4 "D4A Case Study" 2448:4, Main 2448:22, 900 wide)
+   Shell, sidebar nav, header, typography, chips, tags, figures, cards, role list, stats, divider and Up Next come from
+   the shared case-study base in FindyCaseStudy.css; this file adds what is unique to this page. The Figma frame's own
+   sidebar (uppercase tabs) predates the live nav, so the shared numbered nav is used instead.
+   ══════════════════════════════════════════════════════════ */
+.fcs-page--d4a {
+  --case-accent: #4b2e83; /* color/accent/accesscomputing-purple */
+  --d4a-purple: #4b2e83;
+}
+
+/* Sidebar tabs scroll a section so its label lands level with BACK (y=100): 100 − the section's 56px padding */
+.fcs-page--d4a .fcs-section[id] { scroll-margin-top: calc(var(--case-pad-y) - var(--case-section-gap)); }
+
+/* Org row: two logos at the shared 24px logo height (Streets, Aura, Rocket), split by a 1×16 divider in the
+   design system's divider grey, 8 each side; then the usual 4 to the org name */
+.d4a-org-logos {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.d4a-org-d4a,
+.d4a-org-nsf {
+  display: block;
+  height: 24px;
+}
+
+.d4a-org-d4a { width: auto; aspect-ratio: 569 / 291.5; }
+.d4a-org-nsf { width: 24px; }
+
+.d4a-org-divider {
+  width: 1px;
+  height: 16px;
+  border-radius: var(--radius-pill);
+  background: var(--color-divider);
+}
+
+/* Figma wraps the role at 174 ("Design Research / Assistant") */
+.d4a-role-value { max-width: 174px; }
+
+/* Figma's stats row is 8 round, like Streets' (the shared bar is 20); its labels are longer than the other pages',
+   so they wrap in narrow cells instead of running out of them */
+.fcs-page--d4a .fcs-stats { border-radius: var(--radius-sm); }
+.fcs-page--d4a .fcs-stat { white-space: normal; }
+
+/* Figures whose contents fill the width (the shared figure centres its children) */
+.fcs-media-card--padded.d4a-figure--start { align-items: stretch; }
+.fcs-media-card--padded.d4a-figure--flush { padding-bottom: 0; }
+
+/* Shared card type: Heading/Card over Body/Stat */
+.d4a-card-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: normal;
+  color: var(--color-text-primary);
+}
+
+.d4a-card-text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: var(--leading-md);
+  color: var(--color-text-muted);
+}
+
+ul.d4a-gaps, ul.d4a-survey, ul.d4a-principles, ul.d4a-swatches, ul.d4a-rules, ol.d4a-steps,
+.d4a-ia ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ── Hero (2466:1757): 779×450 on UW purple, filled by the landing card's real clip (cover) ── */
+.d4a-hero {
+  width: 779px;
+  max-width: 100%;
+  aspect-ratio: 779 / 450;
+  background: #502c88;
+  overflow: hidden;
+}
+
+.d4a-hero-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── Problem (2456:1612) ── */
+.d4a-lead-in {
+  /* Label/Eyebrow in SemiBold Italic, subtle */
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.32px;
+  color: var(--color-text-subtle);
+}
+
+/* Gap cards: three 288 columns, 16 apart; each a stat card over its copy */
+.d4a-gaps {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.d4a-gap {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.d4a-gap-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-6) var(--space-4);
+  border-radius: var(--radius-xs);
+  background: #fdfdfd;
+  box-shadow: var(--shadow-media);
+}
+
+.d4a-pill {
+  align-self: flex-start;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-xs);
+  background: var(--d4a-purple);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.32px;
+  color: #fdfdfd;
+}
+
+.d4a-gap-stat {
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.d4a-gap-num {
+  /* Display/Stat Large */
+  font-family: var(--font-heading);
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--d4a-purple);
+}
+
+.d4a-gap-caption {
+  /* Body/Small, subtle */
+  max-width: 200px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: normal;
+  color: var(--color-text-subtle);
+}
+
+.d4a-gap-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.d4a-gap-copy p { margin: 0; }
+
+.d4a-gap-title {
+  /* Body/Strong */
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: normal;
+  color: var(--color-text-primary);
+}
+
+.d4a-gap-text {
+  /* Body/Reading */
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: var(--leading-lg);
+  color: var(--color-text-primary);
+}
+
+/* ── Research / Listening to Members (2456:1649) ── */
+.d4a-survey {
+  display: flex;
+  gap: var(--space-12);
+}
+
+.d4a-survey-stat {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.d4a-survey-num {
+  /* Display/Stat */
+  font-family: var(--font-heading);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--d4a-purple);
+}
+
+.d4a-survey-text {
+  /* Body/Small, muted */
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: normal;
+  color: var(--color-text-muted);
+}
+
+/* "In their own words": the role list's layout, quotes top-aligned with their icon */
+.d4a-quote {
+  margin: 0;
+  align-items: flex-start;
+}
+
+.d4a-quote-text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-style: italic;
+  line-height: var(--leading-lg);
+  color: var(--color-text-primary);
+}
+
+.d4a-quote-who {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: var(--leading-lg);
+  color: var(--color-text-subtle);
+}
+
+/* ── Research / Interviews (2456:1662): the current site with four callouts, on Figma's 850×430 stage.
+   --u is one Figma pixel of the stage, so the callouts and leaders stay pinned to the screenshot at any width. ── */
+.d4a-annotated { container-type: inline-size; }
+
+.d4a-annotated-stage {
+  --u: calc(100cqw / 850);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 850 / 430;
+  overflow: hidden;
+}
+
+.d4a-annotated-site {
+  position: absolute;
+  left: calc(255 * var(--u));
+  top: calc(24 * var(--u));
+  width: calc(340 * var(--u));
+  height: calc(406 * var(--u));
+  box-sizing: border-box;
+  border: 1px solid var(--color-border-figure);
+  border-radius: calc(8 * var(--u));
+  background: #fff;
+  overflow: hidden;
+}
+
+.d4a-annotated-site img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.d4a-callout {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(176 * var(--u));
+  margin: 0;
+  padding: calc(8 * var(--u)) calc(12 * var(--u));
+  border-radius: calc(4 * var(--u));
+  background: #fff;
+  font-family: var(--font-body);
+  font-size: calc(12 * var(--u));
+  line-height: normal;
+  color: var(--d4a-purple);
+}
+
+.d4a-leader {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: 1px;
+  background: var(--d4a-purple);
+}
+
+.d4a-leader--drop {
+  width: 1px;
+  height: calc(var(--h) * var(--u));
+}
+
+.d4a-leader-dot {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(7 * var(--u));
+  height: calc(7 * var(--u));
+  border-radius: 50%;
+  background: var(--d4a-purple);
+}
+
+/* Too narrow to read the callouts at scale: the screenshot on its own, the callouts listed under it */
+@container (max-width: 600px) {
+  .d4a-annotated-stage {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    padding-bottom: var(--space-6);
+  }
+  .d4a-annotated-site {
+    position: static;
+    width: min(340px, 100%);
+    height: auto;
+    aspect-ratio: 340 / 406;
+    border-radius: var(--radius-sm);
+  }
+  .d4a-callout {
+    position: static;
+    box-sizing: border-box;
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-xs);
+    font-size: 12px;
+  }
+  .d4a-leader, .d4a-leader-dot { display: none; }
+}
+
+/* ── Research / Reframing (2456:1667): the current IA as a tree, Home over five menus ── */
+.d4a-ia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.d4a-ia-home,
+.d4a-ia-node {
+  box-sizing: border-box;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-figure);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.d4a-ia-home {
+  position: relative;
+  background: var(--d4a-purple);
+  color: #fff;
+}
+
+.d4a-ia-node {
+  display: block;
+  width: 100%;
+  background: #fff;
+  color: #000;
+}
+
+/* Connectors (2491:1221–1227): Home's stem, a rail across the menu centres, a stem into each menu, 25% black */
+.d4a-ia-home::after,
+.d4a-ia-menus::before,
+.d4a-ia-menu::before {
+  content: '';
+  position: absolute;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.d4a-ia-home::after {
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: var(--space-4);
+}
+
+.d4a-ia ul.d4a-ia-menus {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  gap: var(--space-4);
+}
+
+/* Each menu is (100% − 4 gaps) / 5 wide, so the rail runs from the first menu's centre to the last's */
+.d4a-ia-menus::before {
+  top: calc(-1 * var(--space-4));
+  left: calc((100% - 4 * var(--space-4)) / 10);
+  right: calc((100% - 4 * var(--space-4)) / 10);
+  height: 1px;
+}
+
+.d4a-ia-menu {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.d4a-ia-menu::before {
+  top: calc(-1 * var(--space-4));
+  left: 50%;
+  width: 1px;
+  height: var(--space-4);
+}
+
+.d4a-ia ul.d4a-ia-pages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-left: var(--space-1);
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: normal;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.d4a-ia-hit {
+  font-weight: 600;
+  color: var(--d4a-purple);
+}
+
+.d4a-ia-indent { padding-left: 1em; }
+
+.d4a-ia-legend {
+  align-self: stretch;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: normal;
+  color: var(--d4a-purple);
+}
+
+.d4a-emphasis {
+  font-weight: 700;
+  color: var(--d4a-purple);
+}
+
+/* Design principles: three white cards, 16 apart, equal height */
+.d4a-principles {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.d4a-principle {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.d4a-principle .fcs-icon { margin-bottom: var(--space-1); } /* Figma 4px spacer */
+
+/* ── Design System (2487:1221) ── */
+.d4a-swatches {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.d4a-swatch {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border-figure);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.d4a-swatch-sample {
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.d4a-swatch-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.d4a-swatch-copy p { margin: 0; }
+
+.d4a-swatch-name,
+.d4a-swatch-ratio {
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.28px;
+}
+
+.d4a-swatch-name {
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+.d4a-swatch-use {
+  line-height: normal;
+  white-space: pre-wrap;
+  color: var(--color-text-muted);
+}
+
+.d4a-swatch-ratio {
+  white-space: pre-wrap;
+  color: var(--d4a-purple);
+}
+
+.d4a-swatch-ratio--fail { color: #b3261e; }
+
+/* Rules: full-width white cards, icon beside the copy */
+.d4a-rules {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.d4a-rule {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-5) var(--space-6);
+}
+
+.d4a-rule-copy {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* ── Solution (2456:1682) ── */
+
+/* Figma "Browser Window": white, 1px figure border, 8 round, Elevation/Media (its inner shadow sits over the shot) */
+.d4a-browser {
+  position: relative;
+  box-sizing: border-box;
+  border: 1px solid var(--color-border-figure);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.d4a-browser::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 4px 4px rgba(0, 0, 0, 0.04);
+  pointer-events: none;
+}
+
+/* "CS/Browser Chrome" (2482:1213): a 24 tall wash with the three window dots (8 round, 16 apart from x=12) */
+.d4a-browser-chrome {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 24px;
+  padding-left: var(--space-3);
+  background: var(--color-surface-figure);
+}
+
+.d4a-browser-chrome span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.d4a-browser-chrome span:nth-child(2) { background: #febc2e; }
+.d4a-browser-chrome span:nth-child(3) { background: #28c840; }
+
+.fcs-media-card--padded .d4a-browser-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
+/* Modules: a 500 browser window beside its copy, 32 apart; modules 32 apart */
+.d4a-modules {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.d4a-module {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.d4a-module-window { flex: 0 0 500px; }
+
+.d4a-module-copy {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.d4a-module-copy p { margin: 0; }
+
+.d4a-module-text {
+  /* Body/Small, muted */
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: normal;
+  color: var(--color-text-muted);
+}
+
+/* Homepage evolution: four steps, 16 apart, each a 118 tall window over its label and note */
+.d4a-steps {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.d4a-step {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.fcs-media-card--padded .d4a-step-window .d4a-browser-shot {
+  aspect-ratio: 198.5 / 118;
+  object-fit: cover;
+}
+
+.d4a-step-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.d4a-step-copy p { margin: 0; }
+
+.d4a-step-label {
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.28px;
+  text-transform: uppercase;
+  color: var(--d4a-purple);
+}
+
+.d4a-step-text {
+  line-height: normal;
+  color: var(--color-text-muted);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .d4a-gaps,
+  .d4a-principles,
+  .d4a-module { flex-direction: column; align-items: stretch; }
+  .d4a-gap-stat { max-width: none; aspect-ratio: auto; padding: var(--space-6) 0; }
+  .d4a-module-window { flex: none; }
+  .d4a-swatches,
+  .d4a-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .d4a-survey { flex-direction: column; gap: var(--space-6); }
+  .d4a-steps,
+  .d4a-swatches { grid-template-columns: minmax(0, 1fr); }
+  /* The tree reads as a list of menus: no rail or stems */
+  .d4a-ia ul.d4a-ia-menus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-6); }
+  .d4a-ia-home::after,
+  .d4a-ia-menus::before,
+  .d4a-ia-menu::before { display: none; }
+}

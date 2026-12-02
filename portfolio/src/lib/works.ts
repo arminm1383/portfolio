@@ -36,7 +36,7 @@ export const WORKS = {
   d4a: {
     title: 'Design 4 Access', categories: ['uiux', 'research'], description: 'uci hci lab redesigning accessibility resources for UW',
     alt: 'Design 4 Access: University of Washington and AccessComputing',
-    video: D4A_VIDEO, pixelVideo: D4A_PIXEL_VIDEO,
+    video: D4A_VIDEO, pixelVideo: D4A_PIXEL_VIDEO, to: '/work/design-4-access',
   },
   aura: {
     title: 'Aura', categories: ['uiux'], description: 'delivering a 0→1 skill-learning experience in 10 weeks', alt: 'Aura',
