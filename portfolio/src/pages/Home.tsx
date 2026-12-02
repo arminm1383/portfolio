@@ -8,9 +8,8 @@ import { registerPageImages } from '../lib/pageAssets'
 
 import { ALL_WORK_POSTERS } from '../lib/workMedia'
 import { WORKS, LANDING_COLUMNS, cursorFor } from '../lib/works'
-import streetsBrandArtwork from '../assets/images/streets-brand-work.jpg'
 
-registerPageImages('/', [...ALL_WORK_POSTERS, streetsBrandArtwork])
+registerPageImages('/', ALL_WORK_POSTERS)
 
 interface WorkCardProps {
   artwork?: string

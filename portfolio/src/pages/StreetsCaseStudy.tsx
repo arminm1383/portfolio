@@ -48,7 +48,7 @@ const ROLE_ITEMS = [
   { icon: iconExplore, text: 'Owned the design direction and vision for the entire team, from first concept to production.' },
   { icon: iconPalette, text: 'Created the brand identity and design system that Streets is built on.' },
   { icon: iconForum,   text: 'Partnered with our engineers from research through production, connecting Figma to our codebase through MCP.' },
-  { icon: iconSchool,  text: 'Shipped the enterprise GIS interface to 3 clients and presented it in investor showcases.' },
+  { icon: iconSchool,  text: 'Shipped the enterprise GIS interface to 5 beta clients and presented it in investor showcases.' },
 ]
 
 const FEATURES = [

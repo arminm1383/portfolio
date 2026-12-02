@@ -46,6 +46,15 @@ import auraPoster        from '../assets/images/aura-work-poster.jpg'
 import auraPixelMp4      from '../assets/images/aura-work-pixel.mp4'
 import auraPixelWebm     from '../assets/images/aura-work-pixel.webm'
 import auraPixelPoster   from '../assets/images/aura-work-pixel-poster.jpg'
+// Streets Brand System: the halftone sky scrolling slowly, and its soft pixel cut. Both 1100×614 (2x the 513×307 box
+// after cover), 30fps, 60s, cropped 8px a side to drop the white corners baked into the 1800×1012 sources. The
+// sources were untagged BT.601 renders, converted through RGB to tagged BT.709 like Design 4 Access
+import streetsBrandMp4         from '../assets/images/streets-brand-work.mp4'
+import streetsBrandWebm        from '../assets/images/streets-brand-work.webm'
+import streetsBrandPoster      from '../assets/images/streets-brand-work-poster.jpg'
+import streetsBrandPixelMp4    from '../assets/images/streets-brand-work-pixel.mp4'
+import streetsBrandPixelWebm   from '../assets/images/streets-brand-work-pixel.webm'
+import streetsBrandPixelPoster from '../assets/images/streets-brand-work-pixel-poster.jpg'
 
 export const STREETS_VIDEO: LoopVideoSource = { webm: streetsWebm, mp4: streetsMp4, poster: streetsPoster }
 export const STREETS_PIXEL_VIDEO: LoopVideoSource = { webm: streetsPixelWebm, mp4: streetsPixelMp4, poster: streetsPixelPoster }
@@ -59,9 +68,11 @@ export const D4A_VIDEO: LoopVideoSource = { webm: d4aWebm, mp4: d4aMp4, poster: 
 export const D4A_PIXEL_VIDEO: LoopVideoSource = { webm: d4aPixelWebm, mp4: d4aPixelMp4, poster: d4aPixelPoster }
 export const AURA_VIDEO: LoopVideoSource = { webm: auraWebm, mp4: auraMp4, poster: auraPoster }
 export const AURA_PIXEL_VIDEO: LoopVideoSource = { webm: auraPixelWebm, mp4: auraPixelMp4, poster: auraPixelPoster }
+export const STREETS_BRAND_VIDEO: LoopVideoSource = { webm: streetsBrandWebm, mp4: streetsBrandMp4, poster: streetsBrandPoster }
+export const STREETS_BRAND_PIXEL_VIDEO: LoopVideoSource = { webm: streetsBrandPixelWebm, mp4: streetsBrandPixelMp4, poster: streetsBrandPixelPoster }
 
 
 export const ALL_WORK_POSTERS = [
-  streetsPixelPoster, rocketPixelPoster, mementoPixelPoster, findyPixelPoster, d4aPixelPoster, auraPixelPoster,
-  streetsPoster, mementoPoster, rocketPoster, findyPoster, d4aPoster, auraPoster,
+  streetsPixelPoster, rocketPixelPoster, mementoPixelPoster, findyPixelPoster, d4aPixelPoster, auraPixelPoster, streetsBrandPixelPoster,
+  streetsPoster, mementoPoster, rocketPoster, findyPoster, d4aPoster, auraPoster, streetsBrandPoster,
 ]

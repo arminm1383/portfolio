@@ -84,26 +84,19 @@
   color: #000;
 }
 
-/* ── Header hero (2412:386): 900×506, the halftone with the white mark (140) centred ── */
+/* ── Header hero (2412:386): 900×506, the slowly scrolling halftone sky (and its mark) at Figma's 75% over white ── */
 .sbs-hero {
   width: 100%;
   aspect-ratio: 900 / 506;
 }
 
-.sbs-hero .sbs-halftone {
-  left: -3.19%;
-  top: -5.56%;
-  width: 106.38%;
-  height: 111.11%;
-}
-
-.sbs-hero-mark {
+.sbs-hero-video {
   position: absolute;
-  left: 50%;
-  top: calc(50% - 0.44px);
-  width: 15.556%; /* 140 of 900 */
-  color: #fff;
-  transform: translate(-50%, -50%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.75;
 }
 
 /* ══ Mark (2413:374) ══ */

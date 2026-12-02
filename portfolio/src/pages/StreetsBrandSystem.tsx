@@ -5,10 +5,17 @@ import './FindyCaseStudy.css'
 import './StreetsBrandSystem.css'
 import TopNavbar from '../components/TopNavbar'
 import { StreetsMark, StreetsLockup } from '../components/StreetsBrandLogo'
+import LoopVideo, { type LoopVideoSource } from '../components/LoopVideo'
 import { useRevealWhenReady } from '../lib/pageReady'
 
 // The cloud halftone (Figma image fill), shown at 75% over white everywhere it appears, so the 75% is baked in
 import halftone from '../assets/images/streets-brand-halftone.jpg'
+// The hero's sky is the landing clip's clean cut at full size (1800×1012 = 2x the 900×506 hero), uncropped: the
+// tile's 12px radius covers the 16px corners baked into the source. The clip carries the white mark (140, centred,
+// fading in and out around the loop), so the hero draws none of its own
+import heroMp4 from '../assets/images/streets-brand-hero.mp4'
+import heroWebm from '../assets/images/streets-brand-hero.webm'
+import heroPoster from '../assets/images/streets-brand-hero-poster.jpg'
 import browserShot from '../assets/images/streets-brand-browser.jpg'
 import markRoadS from '../assets/images/streets-brand-road-s.svg'
 import markGlobe from '../assets/images/streets-brand-globe.svg'
@@ -16,6 +23,8 @@ import markPeak from '../assets/images/streets-brand-peak.svg'
 import markFirstContours from '../assets/images/streets-brand-first-contours.svg'
 import contours from '../assets/images/streets-brand-contours.svg'
 import indexContours from '../assets/images/streets-brand-index-contours.svg'
+
+const HERO_VIDEO: LoopVideoSource = { webm: heroWebm, mp4: heroMp4, poster: heroPoster }
 
 // Sidebar tabs, one per labelled section of the Figma Core (2412:407), in page order
 const NAV_ITEMS = [
@@ -203,8 +212,7 @@ export default function StreetsBrandSystem() {
                 leaders in the space taking.
               </p>
               <Tile className="sbs-hero" label="The Streets mark over a halftone sky">
-                <img src={halftone} alt="" className="sbs-halftone" draggable={false} />
-                <StreetsMark className="sbs-hero-mark" />
+                <LoopVideo src={HERO_VIDEO} className="sbs-hero-video" />
               </Tile>
               <div className="fcs-tags">
                 <div className="fcs-tag">

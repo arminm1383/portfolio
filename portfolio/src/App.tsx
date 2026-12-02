@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import Home from './pages/Home'
 import About from './pages/About'
@@ -55,6 +55,8 @@ export default function App() {
         <Route path="/art" element={<Art />} />
         <Route path="/play" element={<Play />} />
         <Route path="/alt" element={<HomeAlt />} />
+        {/* No works index page: /work goes back to the landing, where the works are */}
+        <Route path="/work" element={<Navigate to="/" replace />} />
         <Route path="/work/findy" element={<FindyCaseStudy />} />
         <Route path="/work/aura" element={<AuraCaseStudy />} />
         <Route path="/work/rocket-lawyer" element={<RocketLawyerCaseStudy />} />

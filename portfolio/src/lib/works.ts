@@ -4,8 +4,8 @@ import { type LoopVideoSource } from '../components/LoopVideo'
 import {
   STREETS_VIDEO, STREETS_PIXEL_VIDEO, MEMENTO_VIDEO, MEMENTO_PIXEL_VIDEO, ROCKET_VIDEO, ROCKET_PIXEL_VIDEO,
   FINDY_VIDEO, FINDY_PIXEL_VIDEO, D4A_VIDEO, D4A_PIXEL_VIDEO, AURA_VIDEO, AURA_PIXEL_VIDEO,
+  STREETS_BRAND_VIDEO, STREETS_BRAND_PIXEL_VIDEO,
 } from './workMedia'
-import streetsBrandArtwork from '../assets/images/streets-brand-work.jpg'
 
 export interface Work {
   title: string
@@ -44,7 +44,7 @@ export const WORKS = {
   },
   'streets-brand': {
     title: 'Streets Brand System', description: 'building a brand system for the next gen of data analytics',
-    alt: 'Streets Brand System', artwork: streetsBrandArtwork, to: '/work/streets-brand',
+    alt: 'Streets Brand System', video: STREETS_BRAND_VIDEO, pixelVideo: STREETS_BRAND_PIXEL_VIDEO, to: '/work/streets-brand',
   },
   memento: {
     title: 'Memento', description: 'connecting memories through emerging interfaces', alt: 'Memento',
