@@ -7,7 +7,7 @@ import PixelRevealMedia from '../components/PixelRevealMedia'
 import { registerPageImages } from '../lib/pageAssets'
 
 import { ALL_WORK_POSTERS } from '../lib/workMedia'
-import { WORKS, LANDING_COLUMNS, cursorFor } from '../lib/works'
+import { WORKS, landingColumns, cursorFor, type WorkCategory } from '../lib/works'
 
 registerPageImages('/', ALL_WORK_POSTERS)
 
@@ -104,7 +104,16 @@ export function WorkCard({ artwork, video, pixelVideo, artworkAlt, title, descri
   return <div className={cls} data-cursor={cursorVariant} {...hover}>{content}</div>
 }
 
+const FILTERS: { id: WorkCategory | 'all'; label: string }[] = [
+  { id: 'all', label: 'all' },
+  { id: 'brand', label: 'brand' },
+  { id: 'uiux', label: 'ui/ux' },
+]
+
 export default function Home() {
+  const [filter, setFilter] = useState<WorkCategory | 'all'>('all')
+  const columns = landingColumns(filter === 'all' ? undefined : filter)
+
   return (
     <SidebarPage
       title={'armin\nmohammadi'}
@@ -126,8 +135,22 @@ export default function Home() {
         </>
       }
     >
+      {/* Filters: the sidebar nav's interactive rows (Pixelify Sans; 50% at rest, 80% on hover, 100% when active) */}
+      <div className="landing-filters" role="group" aria-label="Filter works">
+        {FILTERS.map(({ id, label }) => (
+          <button
+            key={id}
+            type="button"
+            className={`landing-filter${filter === id ? ' landing-filter--active' : ''}`}
+            aria-pressed={filter === id}
+            onClick={() => setFilter(id)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
       <section className="landing-works">
-        {LANDING_COLUMNS.map((column, i) => (
+        {columns.map((column, i) => (
           <div key={i} className={`landing-works-col${i ? ' landing-works-col--right' : ''}`}>
             {column.map(key => {
               const { title, description, alt, ...w } = WORKS[key]

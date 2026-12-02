@@ -4,9 +4,9 @@ import './PixelRevealMedia.css'
 import LoopVideo, { type LoopVideoSource } from './LoopVideo'
 
 interface PixelRevealMediaProps {
-  pixel: LoopVideoSource   // default state: the pixel-art cut of the clip
-  actual: LoopVideoSource  // revealed state: the real clip (same length and frame rate, so the two stay in sync)
-  revealed: boolean        // driven by the parent (e.g. hovering the work card)
+  pixel: LoopVideoSource   // hover state: the pixel-art cut of the clip
+  actual: LoopVideoSource  // default state: the real clip (same length and frame rate, so the two stay in sync)
+  revealed: boolean        // driven by the parent (e.g. hovering the work card): true pixelates into the pixel cut
   label?: string
   cols?: number            // grid columns; rows follow from the box so tiles stay square
 }
@@ -49,9 +49,10 @@ function watchFrames(video: HTMLVideoElement, onFrame: () => void): () => void {
   return () => video.cancelVideoFrameCallback(id)
 }
 
-// Two-state work artwork: the pixel clip by default, the real clip once revealed. The change is a depixelization:
-// a square grid ripples out from the bottom-left corner and each tile resolves from one solid block through finer
-// and finer mosaics of the live real clip until it's crisp (and back again, re-pixelating, when unrevealed).
+// Two-state work artwork: the real clip by default, the pixel clip while revealed (hovered). The change is a
+// pixelization: a square grid ripples out from the bottom-left corner and each tile breaks the live real clip down
+// through coarser and coarser mosaics to one solid block, then the pixel cut (and back again, depixelizing from the
+// top-right corner, when unrevealed).
 //
 // Performance: everything is allocated once (on mount/resize), the real clip is read into the mosaics once per
 // new video frame (coarser levels are downsampled from that small canvas, not from the video), only tiles whose
@@ -63,7 +64,7 @@ export default function PixelRevealMedia({ pixel, actual, revealed, label, cols 
   const actualRef = useRef<HTMLVideoElement>(null)
   const tweenRef = useRef<gsap.core.Tween | null>(null)
   const drawRef = useRef<(() => void) | null>(null)
-  const [phase, setPhase] = useState<Phase>('pixel')
+  const [phase, setPhase] = useState<Phase>('actual')
 
   // Everything the per-frame draw needs, built once and rebuilt only on resize
   const stateRef = useRef({
@@ -87,7 +88,7 @@ export default function PixelRevealMedia({ pixel, actual, revealed, label, cols 
       if (!w || !h) return
       const rows = Math.max(1, Math.round((h / w) * cols))
       if (rows !== s.rows || s.tiles.length !== rows * cols) {
-        const settled = s.tiles[0]?.p ?? 0
+        const settled = s.tiles[0]?.p ?? 1 // starts on the real clip
         s.rows = rows
         s.tiles = Array.from({ length: rows * cols }, () => ({ p: settled }))
         s.drawn = new Uint8Array(rows * cols)
@@ -161,7 +162,8 @@ export default function PixelRevealMedia({ pixel, actual, revealed, label, cols 
     if (!canvas || !pixelVideo || !actualVideo) return
     const s = stateRef.current
     const { tiles } = s
-    const target = revealed ? 1 : 0
+    // Hover pixelizes (tiles to 0, the pixel cut); leaving resolves back to the real clip (1)
+    const target = revealed ? 0 : 1
     if (tiles.every(t => t.p === target) && !tweenRef.current) return
 
     tweenRef.current?.kill()
@@ -174,8 +176,8 @@ export default function PixelRevealMedia({ pixel, actual, revealed, label, cols 
     if (!ready || reduceMotion || !ctx) {
       tiles.forEach(t => { t.p = target })
       tweenRef.current = null
-      syncPlayback(revealed ? pixelVideo : actualVideo)
-      setPhase(revealed ? 'actual' : 'pixel')
+      syncPlayback(revealed ? actualVideo : pixelVideo)
+      setPhase(revealed ? 'pixel' : 'actual')
       return
     }
 
@@ -250,22 +252,22 @@ export default function PixelRevealMedia({ pixel, actual, revealed, label, cols 
     drawRef.current = draw
     tweenRef.current = gsap.to(tiles, {
       p: target,
-      duration: revealed ? TILE_RESOLVE : TILE_PIXELATE,
+      duration: revealed ? TILE_PIXELATE : TILE_RESOLVE,
       ease: 'none', // the mosaic levels already step; a linear ride gives each level equal time
       // GSAP grid stagger: delay grows with each tile's distance from `from` ([x, y] ratios; [0, 1] = bottom-left).
-      // Re-pixelating runs the ripple in reverse, from the top-right corner home.
-      stagger: { grid: [s.rows, cols], from: revealed ? [0, 1] : [1, 0], amount: revealed ? RIPPLE_IN : RIPPLE_OUT },
+      // Hover ripples out from the bottom-left; depixelizing on leave runs it in reverse, from the top-right corner home.
+      stagger: { grid: [s.rows, cols], from: revealed ? [0, 1] : [1, 0], amount: revealed ? RIPPLE_OUT : RIPPLE_IN },
       overwrite: true,
       onComplete: () => {
         gsap.ticker.remove(draw)
         drawRef.current = null
         tweenRef.current = null
         syncPlayback()
-        setPhase(revealed ? 'actual' : 'pixel')
+        setPhase(revealed ? 'pixel' : 'actual')
       },
     })
     // Both clips play during the change; the one waking up is lined up with the one already showing
-    syncPlayback(revealed ? pixelVideo : actualVideo)
+    syncPlayback(revealed ? actualVideo : pixelVideo)
     draw()
     gsap.ticker.add(draw)
     setPhase('revealing')
@@ -282,8 +284,8 @@ export default function PixelRevealMedia({ pixel, actual, revealed, label, cols 
 
   return (
     <div ref={boxRef} className="pixel-reveal" data-phase={phase}>
-      <LoopVideo ref={pixelRef} src={pixel} label={label} className="pixel-reveal-video pixel-reveal-video--pixel" />
-      <LoopVideo ref={actualRef} src={actual} className="pixel-reveal-video pixel-reveal-video--actual" />
+      <LoopVideo ref={pixelRef} src={pixel} className="pixel-reveal-video pixel-reveal-video--pixel" />
+      <LoopVideo ref={actualRef} src={actual} label={label} className="pixel-reveal-video pixel-reveal-video--actual" />
       <canvas ref={canvasRef} className="pixel-reveal-canvas" aria-hidden />
     </div>
   )

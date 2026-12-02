@@ -1,5 +1,5 @@
 /* Two-state work artwork (components/PixelRevealMedia.tsx): both clips stay stacked and playing; `data-phase` picks
-   which one is visible. The canvas only shows while the depixelization runs. */
+   which one is visible (the real clip at rest, the pixel cut on hover). The canvas only shows mid-change. */
 .pixel-reveal {
   position: relative;
   width: 100%;

@@ -1,6 +1,45 @@
 /* ── Landing page content (Figma Landing 2217:57984). The sidebar and page shell live in components/Sidebar.css and
    components/SidebarPage.css. ── */
 
+/* ── Filters: "all · brand · ui/ux" above the works, left-aligned with the left column, 32 above the cards (the
+   works' own gap). They follow the sidebar nav's interactive rows (components/SidebarNav.css): Pixelify Sans, black,
+   50% at rest, 80% on hover, 100% for the active filter, a 0.2s opacity fade, no fills or borders. 16px, the cards'
+   caption size. ── */
+.landing-filters {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.landing-filter {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-pixel-display);
+  font-size: 16px;
+  line-height: normal;
+  color: #000;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+.landing-filter:hover {
+  opacity: 0.8;
+}
+
+.landing-filter--active,
+.landing-filter--active:hover {
+  opacity: 1;
+}
+
+.landing-filter:focus-visible {
+  outline: 1px dashed currentColor;
+  outline-offset: 2px;
+}
+
 /* ── Works (2373:1130) — two 513 columns, 32 apart, centred in Main (filling the 1058 body), 32 between cards. The
    left column's cards align left and the right column's align right. ── */
 .landing-works {
