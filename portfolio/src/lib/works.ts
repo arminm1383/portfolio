@@ -60,7 +60,7 @@ export type WorkKey = keyof typeof WORKS
 
 // The landing's two columns, top to bottom (Figma works 2451:29375)
 export const LANDING_COLUMNS: [WorkKey[], WorkKey[]] = [
-  ['rocket', 'streets', 'streets-brand', 'aura'],
+  ['rocket', 'streets-brand', 'streets', 'aura'],
   ['findy', 'd4a', 'memento'],
 ]
 
