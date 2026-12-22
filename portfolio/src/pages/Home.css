@@ -41,9 +41,9 @@ html.landing-scroll-lock body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--font-body); /* Figma 2509:1392: Open Sans Regular 28 (was Inter 25.92) */
   font-weight: 400;
-  font-size: calc(25.92 * var(--lu));
+  font-size: calc(28 * var(--lu));
   line-height: normal;
   color: #000;
 }
@@ -61,6 +61,7 @@ html.landing-scroll-lock body {
 
 .landing-intro-text {
   white-space: nowrap;
+  min-width: calc(var(--text-w, 0) * var(--lu)); /* Figma's rounded text box width, from Home.tsx */
 }
 
 /* Icon chip (2509:1395): white, radius 11.079, padding 6 around a 36-tall image whose width and crop vary per chip */
@@ -77,18 +78,49 @@ html.landing-scroll-lock body {
 }
 
 /* Hover: a slight lift and tilt, the old work-card logic (±1°, alternating in reading order: chips 1 and 3 lean
-   left, 2 and 4 lean right). The chips are decorative, so clicking does nothing. */
-.landing-intro-phrase:nth-child(odd) .landing-chip:hover {
+   left, 2 and 4 lean right). Only the bull chip (3) does anything on click: it opens its card (ArtifactCard.tsx) and
+   stays lifted while the card is open. */
+.landing-intro-phrase:nth-child(odd) .landing-chip:hover,
+.landing-intro-phrase:nth-child(odd) .landing-chip[aria-expanded='true'] {
   transform: translateY(calc(-3 * var(--lu))) rotate(-1deg);
 }
 
-.landing-intro-phrase:nth-child(even) .landing-chip:hover {
+.landing-intro-phrase:nth-child(even) .landing-chip:hover,
+.landing-intro-phrase:nth-child(even) .landing-chip[aria-expanded='true'] {
   transform: translateY(calc(-3 * var(--lu))) rotate(1deg);
+}
+
+/* The bull chip is a <button>: drop the UA button look, squash a touch while pressed */
+.landing-chip--button {
+  margin: 0;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.landing-intro-phrase:nth-child(odd) .landing-chip--button:active {
+  transform: translateY(calc(-3 * var(--lu))) rotate(-1deg) scale(0.95);
+  transition-duration: 0.12s;
+}
+
+.landing-intro-phrase:nth-child(even) .landing-chip--button:active {
+  transform: translateY(calc(-3 * var(--lu))) rotate(1deg) scale(0.95);
+  transition-duration: 0.12s;
+}
+
+.landing-chip--button:focus-visible {
+  outline: calc(2 * var(--lu)) solid #4f7cde;
+  outline-offset: calc(2 * var(--lu));
 }
 
 @media (prefers-reduced-motion: reduce) {
   .landing-chip { transition: none; }
-  .landing-intro-phrase .landing-chip:hover { transform: none; }
+  .landing-intro-phrase .landing-chip:hover,
+  .landing-intro-phrase .landing-chip[aria-expanded='true'],
+  .landing-intro-phrase .landing-chip--button:active { transform: none; }
 }
 
 .landing-chip-image {
@@ -171,12 +203,12 @@ html.landing-scroll-lock body {
 }
 
 /* Design 4 Access (2510:1518): Figma's lockup is 290 wide and centred; the clip's is 252 at cover and sits 7.6 left
-   of centre, so the media is scaled up 1.15 and nudged right (the purple is baked into the clip edge to edge) */
+   of centre, so the clip is scaled up 1.15 and nudged right (the purple is baked into the clip edge to edge) */
 .landing-slide.work-card--d4a .work-card-artwork {
   background: #502c88;
 }
 
-.landing-slide.work-card--d4a .pixel-reveal {
+.landing-slide.work-card--d4a .work-card-artwork > video {
   transform: translateX(2.2%) scale(1.15);
 }
 

@@ -1,16 +1,19 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { Link } from 'react-router-dom'
 import './Home.css'
 import HorizontalCarousel from '../components/HorizontalCarousel'
 import LandingNavbar from '../components/LandingNavbar'
+import LandingTabs from '../components/LandingTab'
+import ArtifactCard from '../components/ArtifactCard'
+import { preloadTabImages, type TabKey } from '../lib/landingTabs'
 import LoopVideo, { type LoopVideoSource } from '../components/LoopVideo'
-import PixelRevealMedia from '../components/PixelRevealMedia'
 import { registerPageImages } from '../lib/pageAssets'
 import { useStagedReveal } from '../lib/pageReady'
 import introChip1 from '../assets/images/landing-intro-chip-1.png'
 import introChip2 from '../assets/images/landing-intro-chip-2.png'
 import introChip3 from '../assets/images/landing-intro-chip-3.png'
 import introChip4 from '../assets/images/landing-intro-chip-4.png'
+import bullViews from '../assets/images/landing-bull-views.webp'
 
 import { ALL_WORK_POSTERS } from '../lib/workMedia'
 import { WORKS, LANDING_ORDER, cursorFor, type WorkKey } from '../lib/works'
@@ -20,7 +23,6 @@ registerPageImages('/', [...ALL_WORK_POSTERS, introChip1, introChip2, introChip3
 interface WorkCardProps {
   artwork?: string
   video?: LoopVideoSource // looping clip instead of `artwork`
-  pixelVideo?: LoopVideoSource // pixel-art cut of `video`: shown by default, depixelizes into `video` on hover
   artworkAlt?: string
   title: string
   description?: string
@@ -33,20 +35,19 @@ interface WorkCardProps {
   overlay?: ReactNode // drawn over the artwork (e.g. a logo lockup)
 }
 
-export function WorkCard({ artwork, video, pixelVideo, artworkAlt, title, description, isGif, to, href, objectPosition, className, hideCaption, overlay }: WorkCardProps) {
+export function WorkCard({ artwork, video, artworkAlt, title, description, isGif, to, href, objectPosition, className, hideCaption, overlay }: WorkCardProps) {
   const imgRef = useRef<HTMLImageElement>(null)
   const artworkRef = useRef<HTMLDivElement>(null)
-  const [hovered, setHovered] = useState(false)
 
   // Restart the animation from its first frame each time the card scrolls into view; clips pause while it's off
-  // screen so they don't keep decoding. A pixel/actual pair manages its own two clips (PixelRevealMedia).
+  // screen so they don't keep decoding.
   useEffect(() => {
     const el = video ? artworkRef.current : isGif ? imgRef.current : null
     if (!el) return
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!(el instanceof HTMLImageElement)) {
-          el.querySelectorAll<HTMLVideoElement>('video:not(.pixel-reveal-video)').forEach(v => {
+          el.querySelectorAll<HTMLVideoElement>('video').forEach(v => {
             if (!entry.isIntersecting) return v.pause()
             v.currentTime = 0
             v.play().catch(() => {})
@@ -67,9 +68,7 @@ export function WorkCard({ artwork, video, pixelVideo, artworkAlt, title, descri
   const cursorVariant = cursorFor({ to, href })
   const cls = `work-card${className ? ` ${className}` : ''}`
 
-  const image = video && pixelVideo ? (
-    <PixelRevealMedia pixel={pixelVideo} actual={video} revealed={hovered} label={artworkAlt} />
-  ) : video ? (
+  const image = video ? (
     <LoopVideo src={video} label={artworkAlt} style={objectPosition ? { objectPosition } : undefined} />
   ) : artwork && (
     <img
@@ -101,12 +100,7 @@ export function WorkCard({ artwork, video, pixelVideo, artworkAlt, title, descri
     </>
   )
 
-  // Hovering anywhere on the card (artwork or caption) reveals a pixel/actual pair
-  const hover = {
-    ...(hideCaption && { 'aria-label': description ? `${title}: ${description}` : title }),
-    onPointerEnter: () => setHovered(true),
-    onPointerLeave: () => setHovered(false),
-  }
+  const hover = hideCaption ? { 'aria-label': description ? `${title}: ${description}` : title } : {}
 
   if (to) {
     return <Link to={to} className={cls} data-cursor={cursorVariant} {...hover}>{content}</Link>
@@ -127,16 +121,20 @@ const CAROUSEL_WORKS: WorkKey[] = [...CAROUSEL_LEAD, ...LANDING_ORDER.filter(key
 // Figma intro (2509:1392): two lines of text, each phrase followed by an icon chip. `variant` picks the chip's image
 // box and crop (Home.css), as each Figma image has its own size
 type ChipVariant = 'seal' | 'bull' | 'capital' | 'horse'
-const INTRO_LINES: { text: string; chip: string; variant: ChipVariant }[][] = [
+// `width` is Figma's text box (auto-width rounds up to whole px, and the next chip is placed from that edge), so the
+// chips land exactly where Figma puts them rather than up to 1px left
+const INTRO_LINES: { text: string; chip: string; variant: ChipVariant; width: number }[][] = [
   [
-    { text: 'hi, i’m armin', chip: introChip1, variant: 'seal' },
-    { text: 'a designer building with taste', chip: introChip2, variant: 'bull' },
+    { text: 'hi, i’m armin', chip: introChip1, variant: 'seal', width: 161 },
+    { text: 'a designer building with taste', chip: introChip2, variant: 'bull', width: 384 },
   ],
   [
-    { text: 'engineering with intuition', chip: introChip3, variant: 'capital' },
-    { text: 'and creating with craft', chip: introChip4, variant: 'horse' },
+    { text: 'engineering with intuition', chip: introChip3, variant: 'capital', width: 335 },
+    { text: 'and shipping with craft', chip: introChip4, variant: 'horse', width: 294 },
   ],
 ]
+
+const BULL_CARD_ID = 'landing-artifact-bull'
 
 function IntroChip({ src, variant }: { src: string; variant: ChipVariant }) {
   return (
@@ -148,7 +146,41 @@ function IntroChip({ src, variant }: { src: string; variant: ChipVariant }) {
   )
 }
 
+// The two-headed bull chip (2510:1485) opens its card (2550:1307); the other chips stay decorative
+function BullChip({ src, open, onToggle, chipRef }: {
+  src: string
+  open: boolean
+  onToggle: () => void
+  chipRef: RefObject<HTMLButtonElement | null>
+}) {
+  return (
+    <button
+      ref={chipRef}
+      type="button"
+      className="landing-chip landing-chip--capital landing-chip--button"
+      aria-label="Two-headed bull, Persepolis"
+      aria-expanded={open}
+      aria-controls={open ? BULL_CARD_ID : undefined}
+      onClick={onToggle}
+    >
+      <span className="landing-chip-image">
+        <img src={src} alt="" decoding="async" />
+      </span>
+    </button>
+  )
+}
+
 export default function Home() {
+  // The navbar's About / Play tab (components/LandingTab.tsx); its icon again, Home, a press outside or Escape closes it
+  const [tab, setTab] = useState<TabKey | null>(null)
+  // The bull chip's card (components/ArtifactCard.tsx); opening a tab closes it
+  const [bullOpen, setBullOpen] = useState(false)
+  const bullChip = useRef<HTMLButtonElement>(null)
+  const selectTab = (next: TabKey | null) => {
+    setTab(next)
+    if (next) setBullOpen(false)
+  }
+
   // Entrance: once everything has loaded, the intro fades up first, then the carousel and navbar follow just after
   useStagedReveal([
     { selector: '.landing-intro', at: 0, duration: 0.55, rise: 8 },
@@ -161,7 +193,17 @@ export default function Home() {
     const root = document.documentElement
     window.scrollTo(0, 0)
     root.classList.add('landing-scroll-lock')
-    return () => root.classList.remove('landing-scroll-lock')
+    // Warm the tabs' photos and the bull card's views once the landing is idle, so neither pops in when opened
+    const preload = () => {
+      preloadTabImages()
+      new Image().src = bullViews
+    }
+    const idle = window.requestIdleCallback?.(preload) ?? window.setTimeout(preload, 1500)
+    return () => {
+      root.classList.remove('landing-scroll-lock')
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle)
+      else window.clearTimeout(idle)
+    }
   }, [])
 
   return (
@@ -170,16 +212,22 @@ export default function Home() {
         <h1 className="landing-intro">
           {INTRO_LINES.map((line, i) => (
             <span key={i} className="landing-intro-line">
-              {line.map(({ text, chip, variant }) => (
+              {line.map(({ text, chip, variant, width }) => (
                 <span key={text} className="landing-intro-phrase">
-                  <span className="landing-intro-text">{text}</span>
-                  <IntroChip src={chip} variant={variant} />
+                  <span className="landing-intro-text" style={{ '--text-w': width } as CSSProperties}>{text}</span>
+                  {variant === 'capital' ? (
+                    <BullChip src={chip} open={bullOpen} onToggle={() => setBullOpen(o => !o)} chipRef={bullChip} />
+                  ) : (
+                    <IntroChip src={chip} variant={variant} />
+                  )}
                 </span>
               ))}
             </span>
           ))}
         </h1>
-        <HorizontalCarousel className="landing-carousel" label="Selected work" captureScroll>
+        {/* Fixed to the viewport, but placed right after the intro so Tab goes from the bull chip into its card */}
+        <ArtifactCard id={BULL_CARD_ID} open={bullOpen} anchor={bullChip} onDismiss={() => setBullOpen(false)} />
+        <HorizontalCarousel className="landing-carousel" label="Selected work" captureScroll paused={tab !== null}>
           {CAROUSEL_WORKS.map(key => {
             const { title, description, alt, ...w } = WORKS[key]
             return (
@@ -196,7 +244,8 @@ export default function Home() {
           })}
         </HorizontalCarousel>
       </main>
-      <LandingNavbar />
+      <LandingTabs open={tab} onDismiss={() => setTab(null)} />
+      <LandingNavbar openTab={tab} onSelect={selectTab} />
     </>
   )
 }

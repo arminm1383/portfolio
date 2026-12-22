@@ -1,0 +1,124 @@
+/* ── Intro artifact card (Figma 2550:1307, components/ArtifactCard.tsx): 339 wide, padding 32/24, the intro chips' white
+   card, radius and shadow. Placed by JS 54 above its chip (2510:1485), 16.14 right of the chip's left edge; z 8, under
+   the navbar tabs (9) and the navbar (10). Sizes are Figma px × --lu, the landing's width-based unit. ── */
+.artifact-card {
+  --lu: max(100vw / 1648, 0.546px);
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 8;
+  box-sizing: border-box;
+  width: calc(339 * var(--lu));
+  display: flex;
+  align-items: center;
+  gap: calc(15 * var(--lu));
+  padding: calc(32 * var(--lu)) calc(24 * var(--lu));
+  border-radius: calc(11.079 * var(--lu));
+  background: #fff;
+  box-shadow: 0 calc(1.108 * var(--lu)) calc(2.216 * var(--lu)) rgba(40, 40, 40, 0.08),
+    0 0 0 calc(1.108 * var(--lu)) rgba(237, 237, 237, 0.1);
+  will-change: transform, opacity, filter;
+  font-family: var(--font-body);
+  color: #000;
+}
+
+/* 2550:1309: the statue, 133×82. A turntable (ArtifactCard.tsx): 4 stacked views from one sprite (4 × 266×164,
+   Figma's crop baked in), one shown at a time. A step cuts straight to the new view while the old one fades out under
+   it in 0.14s, so the turn reads as discrete positions with only a trace of motion between them. */
+.artifact-card-media {
+  position: relative;
+  flex: none;
+  width: calc(133 * var(--lu));
+  height: calc(82 * var(--lu));
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.artifact-card-media.is-dragging {
+  cursor: grabbing;
+}
+
+.artifact-card-media:focus-visible {
+  outline: calc(2 * var(--lu)) solid #4f7cde;
+  outline-offset: calc(4 * var(--lu));
+  border-radius: calc(4 * var(--lu));
+}
+
+.artifact-card-view {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: 400% 100%;
+  background-position: calc(var(--frame) * 100% / 3) 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.artifact-card-view.is-current {
+  z-index: 2;
+  opacity: 1;
+}
+
+.artifact-card-view.is-leaving {
+  z-index: 1;
+  animation: artifact-view-out 0.14s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes artifact-view-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .artifact-card-view.is-leaving { animation: none; }
+}
+
+/* 2550:1310: the label column, 4 between the heading and the note */
+.artifact-card-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--lu));
+}
+
+.artifact-card-heading {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+}
+
+.artifact-card-meta,
+.artifact-card-title,
+.artifact-card-place,
+.artifact-card-note {
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.artifact-card-meta,
+.artifact-card-place {
+  font-size: calc(10 * var(--lu));
+  line-height: calc(14 * var(--lu)); /* Figma's auto-height boxes: Open Sans "normal" (13.6) rounded up */
+}
+
+.artifact-card-meta em {
+  font-style: italic;
+}
+
+.artifact-card-title {
+  font-size: calc(16 * var(--lu));
+  font-weight: 700;
+  line-height: calc(22 * var(--lu));
+}
+
+.artifact-card-note {
+  font-size: calc(10 * var(--lu));
+  line-height: calc(15 * var(--lu));
+  color: #6b6b6b;
+}

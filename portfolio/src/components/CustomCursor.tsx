@@ -12,7 +12,7 @@ const FINE_POINTER = '(hover: hover) and (pointer: fine)'
 // Clicks on these do something, so they don't spin the cursor. React handlers leave no trace in the DOM, so
 // anything clickable without a native role must carry one of these (or data-cursor).
 const INTERACTIVE = 'a[href], button, input, select, textarea, label, summary, video[controls], audio[controls], ' +
-  '[role="button"], [role="link"], [role="tab"], [role="menuitem"], [role="checkbox"], [role="switch"], ' +
+  '[role="button"], [role="link"], [role="tab"], [role="menuitem"], [role="checkbox"], [role="switch"], [role="slider"], ' +
   '[contenteditable=""], [contenteditable="true"], [data-cursor]'
 
 // The click spin is a damped spring (Figma Cursor 2526:79480 turning a full 360): ζ ≈ 0.72, so it overshoots

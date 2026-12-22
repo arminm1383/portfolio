@@ -7,6 +7,7 @@ interface HorizontalCarouselProps {
   className?: string
   label: string         // accessible name of the scroll region
   captureScroll?: boolean // every scroll input on the page (wheel, swipe, scroll keys) drives the carousel
+  paused?: boolean        // holds the row still and ignores scroll input (e.g. while a landing tab is open)
 }
 
 // Velocity (px/ms) is projected this far ahead when a drag is released, for the throw
@@ -17,9 +18,21 @@ const DRAG_THRESHOLD = 5
 // A row of slides that scrolls sideways. The row is a native overflow-x scroller, so touch and trackpad swipes work
 // as is; Lenis (horizontal) smooths it and maps the vertical mouse wheel to sideways motion. With a mouse the row can
 // also be dragged and thrown, and the arrow keys step one slide at a time once it has focus.
-export default function HorizontalCarousel({ children, className, label, captureScroll = false }: HorizontalCarouselProps) {
+export default function HorizontalCarousel({ children, className, label, captureScroll = false, paused = false }: HorizontalCarouselProps) {
   const wrapperRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
+  const lenisRef = useRef<Lenis | null>(null)
+  const pausedRef = useRef(paused)
+
+  // Paused: Lenis stops (it swallows wheel/touch input, except inside a [data-lenis-prevent] scroller such as a tab's
+  // photo column), and drags and scroll keys are ignored
+  useEffect(() => {
+    pausedRef.current = paused
+    const lenis = lenisRef.current
+    if (!lenis) return
+    if (paused) lenis.stop()
+    else lenis.start()
+  }, [paused])
 
   useEffect(() => {
     const wrapper = wrapperRef.current
@@ -35,6 +48,8 @@ export default function HorizontalCarousel({ children, className, label, capture
       autoRaf: true,
       ...(captureScroll && { eventsTarget: window, syncTouch: true }),
     })
+    lenisRef.current = lenis
+    if (pausedRef.current) lenis.stop()
 
     // ── Mouse drag + throw ──
     let pressX = 0
@@ -77,7 +92,7 @@ export default function HorizontalCarousel({ children, className, label, capture
     }
 
     const onDown = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return
+      if (e.pointerType !== 'mouse' || e.button !== 0 || pausedRef.current) return
       pressX = lastX = e.clientX
       lastT = performance.now()
       pressScroll = lenis.animatedScroll
@@ -104,7 +119,7 @@ export default function HorizontalCarousel({ children, className, label, capture
     const FORWARD = ['ArrowRight', 'ArrowDown', 'PageDown', ' ']
     const BACK = ['ArrowLeft', 'ArrowUp', 'PageUp']
     const onKey = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return
+      if (pausedRef.current || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return
       const t = e.target as HTMLElement | null
       if (t?.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]')) return
       if (e.key === ' ' && t?.closest('button, a, [role="button"]')) return // Space activates controls
@@ -131,6 +146,7 @@ export default function HorizontalCarousel({ children, className, label, capture
       wrapper.removeEventListener('dragstart', onDragStart)
       keyTarget.removeEventListener('keydown', onKey as EventListener)
       lenis.destroy()
+      lenisRef.current = null
     }
   }, [captureScroll])
 

@@ -4,13 +4,14 @@ import houseIcon from '../assets/images/nav-icon-house.svg'
 import userStarIcon from '../assets/images/nav-icon-user-star.svg'
 import dicesIcon from '../assets/images/nav-icon-dices.svg'
 import divider from '../assets/images/landing-nav-divider.svg'
+import type { TabKey } from '../lib/landingTabs'
 
-// Figma Navbar (2506:1264): three Lucide icons (house, user-star, dices) split by dividers. Destinations get wired up
-// with the new routing; until then the buttons do nothing.
-const NAV_ITEMS = [
-  { icon: houseIcon, label: 'Home', key: 'house', tag: 'home' },
-  { icon: userStarIcon, label: 'About', key: 'user-star', tag: 'about' },
-  { icon: dicesIcon, label: 'Play', key: 'dices', tag: 'play' },
+// Figma Navbar (2506:1264): three Lucide icons (house, user-star, dices) split by dividers. About and Play open their
+// tab (components/LandingTab.tsx) out of the icon; pressing the open tab's icon again, or Home, closes it.
+const NAV_ITEMS: { icon: string; label: string; key: string; tag: string; tab: TabKey | null }[] = [
+  { icon: houseIcon, label: 'Home', key: 'house', tag: 'home', tab: null },
+  { icon: userStarIcon, label: 'About', key: 'user-star', tag: 'about', tab: 'about' },
+  { icon: dicesIcon, label: 'Play', key: 'dices', tag: 'play', tab: 'play' },
 ]
 
 type Indicator = { left: number; right: number; dir: 'left' | 'right' | 'none'; shown: boolean }
@@ -18,7 +19,7 @@ type Indicator = { left: number; right: number; dir: 'left' | 'right' | 'none'; 
 // Hover (after the Marked "Motion" collection: the stretchy dock and the springy state buttons): the hovered tile
 // springs up and its glyph pops in the accent blue, and a blue bar under the row follows the pointer between tiles,
 // its leading edge springing ahead of the trailing one so it stretches across the gap and snaps back.
-export default function LandingNavbar() {
+export default function LandingNavbar({ openTab, onSelect }: { openTab: TabKey | null; onSelect: (tab: TabKey | null) => void }) {
   const navRef = useRef<HTMLElement>(null)
   const [ind, setInd] = useState<Indicator>({ left: 0, right: 0, dir: 'none', shown: false })
 
@@ -49,7 +50,7 @@ export default function LandingNavbar() {
       onPointerLeave={() => setInd(prev => ({ ...prev, shown: false }))}
     >
       <div className="landing-navbar-row">
-        {NAV_ITEMS.map(({ icon, label, key, tag }, i) => (
+        {NAV_ITEMS.map(({ icon, label, key, tag, tab }, i) => (
           <span key={label} className="landing-navbar-item">
             {i > 0 && (
               <span className="landing-navbar-divider" aria-hidden>
@@ -61,6 +62,8 @@ export default function LandingNavbar() {
                 type="button"
                 className={`landing-navbar-icon landing-navbar-icon--${key}`}
                 aria-label={label}
+                aria-pressed={tab ? openTab === tab : undefined}
+                onClick={() => onSelect(tab && openTab === tab ? null : tab)}
                 onPointerEnter={e => moveTo(e.currentTarget)}
                 onFocus={e => moveTo(e.currentTarget)}
                 onBlur={() => setInd(prev => ({ ...prev, shown: false }))}

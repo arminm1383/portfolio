@@ -2,9 +2,7 @@
 // Up Next so both always list the same works, in the same order, with the same link and cursor.
 import { type LoopVideoSource } from '../components/LoopVideo'
 import {
-  STREETS_VIDEO, STREETS_PIXEL_VIDEO, MEMENTO_VIDEO, MEMENTO_PIXEL_VIDEO, ROCKET_SUMMARY_VIDEO,
-  FINDY_LOOP_VIDEO, D4A_VIDEO, D4A_PIXEL_VIDEO, AURA_VIDEO, AURA_PIXEL_VIDEO,
-  STREETS_BRAND_VIDEO, STREETS_BRAND_PIXEL_VIDEO,
+  STREETS_VIDEO, MEMENTO_VIDEO, ROCKET_SUMMARY_VIDEO, FINDY_LOOP_VIDEO, D4A_VIDEO, AURA_VIDEO, STREETS_BRAND_VIDEO,
 } from './workMedia'
 
 // Landing filter categories; a work can sit in several (Rocket and Design 4 Access are ui/ux and ux research)
@@ -15,8 +13,7 @@ export interface Work {
   categories: WorkCategory[]
   description: string
   alt: string
-  video?: LoopVideoSource      // the real clip, revealed on hover
-  pixelVideo?: LoopVideoSource // its pixel-art cut, shown by default
+  video?: LoopVideoSource      // the card's looping clip
   artwork?: string             // a still, for works without a clip yet
   to?: string                  // case study route
   href?: string                // external page (devpost)
@@ -30,16 +27,16 @@ export const WORKS = {
   },
   streets: {
     title: 'Streets Enterprise System', categories: ['uiux'], description: 'design engineering enterprise B2B software', alt: 'Streets Enterprise System',
-    video: STREETS_VIDEO, pixelVideo: STREETS_PIXEL_VIDEO, to: '/work/streets',
+    video: STREETS_VIDEO, to: '/work/streets',
   },
   d4a: {
     title: 'Design 4 Access', categories: ['uiux', 'research'], description: 'uci hci lab redesigning accessibility resources for UW',
     alt: 'Design 4 Access: University of Washington and AccessComputing',
-    video: D4A_VIDEO, pixelVideo: D4A_PIXEL_VIDEO, to: '/work/design-4-access',
+    video: D4A_VIDEO, to: '/work/design-4-access',
   },
   aura: {
     title: 'Aura', categories: ['uiux'], description: 'delivering a 0→1 skill-learning experience in 12 weeks', alt: 'Aura',
-    video: AURA_VIDEO, pixelVideo: AURA_PIXEL_VIDEO,
+    video: AURA_VIDEO,
   },
   rocket: {
     title: 'Rocket Copilot', categories: ['uiux', 'research'], description: 'redefining legal tech software through data-driven research', alt: 'Rocket Copilot',
@@ -47,11 +44,11 @@ export const WORKS = {
   },
   'streets-brand': {
     title: 'Streets Brand System', categories: ['brand'], description: 'building a brand system for the next gen of data analytics',
-    alt: 'Streets Brand System', video: STREETS_BRAND_VIDEO, pixelVideo: STREETS_BRAND_PIXEL_VIDEO, to: '/work/streets-brand',
+    alt: 'Streets Brand System', video: STREETS_BRAND_VIDEO, to: '/work/streets-brand',
   },
   memento: {
     title: 'Memento', categories: ['uiux'], description: 'connecting memories through emerging interfaces', alt: 'Memento',
-    video: MEMENTO_VIDEO, pixelVideo: MEMENTO_PIXEL_VIDEO, href: 'https://devpost.com/software/memento-3p1kjl',
+    video: MEMENTO_VIDEO, href: 'https://devpost.com/software/memento-3p1kjl',
   },
 } satisfies Record<string, Work>
 

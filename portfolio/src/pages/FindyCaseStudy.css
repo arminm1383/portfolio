@@ -1943,16 +1943,14 @@
   position: relative;
 }
 
-/* The clips cover the 373×217 box like the landing cards (pixel cut by default, real clip on hover) */
-.rl-upnext-artwork video { object-fit: cover; object-position: top center; }
-
-/* Single-clip cards (Findy, Rocket Copilot) fill the box themselves; pixel/reveal pairs are sized by PixelRevealMedia */
+/* Each work's clip covers the 373×217 box, like the landing cards */
 .rl-upnext-artwork > video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
+  object-fit: cover;
   object-position: center;
 }
 

@@ -119,23 +119,20 @@
   display: flex;
 }
 
-/* Tag (Figma "Navbar Tag" 2531:79647): #fcfcfc, 0.8 #ededed edge (inset, as on the bar), radius 4, padding 4 / 10,
-   Inter 12 in the accent, the bar's soft shadow; 23 tall (52 / 53 / 44 wide). Centred over its tile, 8 above the bar (24 above the tile,
-   past the bar's 16 top padding) */
+/* Tag (Figma "Navbar Home Alt" 2535:363, Navbar Tag/Variant4): just the page name, Open Sans 12 in #aaa (the
+   icons' grey), with no fill, stroke or shadow; padded 4 / 10 (24 tall) as in Figma. Centred over its tile, 7 above the
+   bar (23 above the tile, past the bar's 16 top padding) */
 .landing-navbar-tag {
   position: absolute;
   left: 50%;
-  bottom: calc(100% + 24 * var(--lu));
+  bottom: calc(100% + 23 * var(--lu));
   box-sizing: border-box;
   padding: calc(4 * var(--lu)) calc(10 * var(--lu));
-  border-radius: calc(4 * var(--lu));
-  background: #fcfcfc;
-  box-shadow: inset 0 0 0 calc(0.8 * var(--lu)) #ededed, 0 calc(1.28 * var(--lu)) calc(5.12 * var(--lu)) rgba(0, 0, 0, 0.02);
-  font-family: 'Inter', var(--font-body);
+  font-family: var(--font-body);
   font-size: calc(12 * var(--lu));
   font-weight: 400;
-  line-height: normal;
-  color: var(--nav-accent);
+  line-height: calc(16 * var(--lu)); /* Figma's auto height for Open Sans 12 (Chrome's normal gives 17) */
+  color: #aaa;
   white-space: nowrap;
   pointer-events: none;
   /* Rest: tucked 4 lower, a touch small and soft, from its bottom edge (the tile it belongs to) */
