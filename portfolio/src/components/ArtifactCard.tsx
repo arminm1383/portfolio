@@ -1,11 +1,19 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type RefObject } from 'react'
 import './ArtifactCard.css'
 import bullViews from '../assets/images/landing-bull-views.webp'
+import smarthistoryIcon from '../assets/images/artifact-source-smarthistory.png'
+import metIcon from '../assets/images/artifact-source-met.svg'
 import { EASE_IN, EASE_OUT, SPRING, SPRING_MS, luPx, reducedMotion } from '../lib/springs'
 
-// Figma 2550:1307 sits 16.14 right of its chip's left edge (2510:1485) and ends 54 above the chip's top
-const DX = 16.14
-const GAP = 54
+// Source placards (Figma 2561:99032), each opening its page in a new tab
+const SOURCES = [
+  { key: 'smarthistory', label: 'smarthistory', icon: smarthistoryIcon, href: 'https://smarthistory.org/persepolis-the-audience-hall-of-darius-and-xerxes/' },
+  { key: 'met', label: 'the met', icon: metIcon, href: 'https://www.metmuseum.org/essays/ernst-emil-herzfeld-1879-1948-in-persepolis' },
+]
+
+// Figma 2550:1307 sits just under its chip (2510:1485): 38.14 right of the chip's left edge, 10 below its bottom
+const DX = 38.14
+const GAP = 10
 
 // ── Motion (the Marked "Motion" refs again: the search field folding into its icon, the stretchy dock's soft content
 // swap), kept to the scale of the navbar tabs:
@@ -23,13 +31,14 @@ function place(el: HTMLElement, chip: HTMLElement) {
   const x = h.left + chip.offsetLeft, y = h.top + chip.offsetTop
   const left = x + DX * u
   el.style.left = `${left}px`
-  el.style.top = `${y - GAP * u - el.offsetHeight}px`
-  el.style.transformOrigin = `${x + chip.offsetWidth / 2 - left}px ${GAP * u + el.offsetHeight + chip.offsetHeight / 2}px`
+  el.style.top = `${y + chip.offsetHeight + GAP * u}px`
+  // Grow out of the chip's centre (above the card, so the origin's y is negative)
+  el.style.transformOrigin = `${x + chip.offsetWidth / 2 - left}px ${-(GAP * u + chip.offsetHeight / 2)}px`
 }
 
 // ── Turntable: the capital in 8 views, 45° apart around its vertical axis, shown one at a time (a stepped turn, not a
 // spin). Only 4 views are distinct: the capital is two-fold symmetric (the bulls sit back to back, so θ + 180° looks
-// like θ) and mirror-symmetric, so the sprite (landing-bull-views.webp, 4 × 133×82 at 2x) holds 0°, 45°, 90° and 135°
+// like θ) and mirror-symmetric, so the sprite (landing-bull-views.webp, 4 × 155×96 at 2x) holds 0°, 45°, 90° and 135°
 // and the second half of the turn repeats them. Each view holds for VIEW_MS, then steps on; pressing and holding the
 // statue (or focusing it) keeps it in place; dragging left or right steps through the views, one per DRAG_STEP.
 const VIEWS = 8
@@ -206,14 +215,28 @@ function Panel({ id, anchor, closing, onClosed }: PanelProps) {
     >
       <Turntable />
       <div className="artifact-card-text">
-        <div className="artifact-card-heading">
-          <p className="artifact-card-meta"><em>artist unknown</em> · c. 515–465 bce</p>
-          <h2 className="artifact-card-title">two-headed bull</h2>
-          <p className="artifact-card-place">persepolis, iran</p>
+        <div className="artifact-card-copy">
+          <div className="artifact-card-heading">
+            <p className="artifact-card-meta"><em>artist unknown</em> · c. 515–465 bce</p>
+            <h2 className="artifact-card-title">two-headed bull</h2>
+            <p className="artifact-card-place">persepolis, iran</p>
+          </div>
+          <p className="artifact-card-note">
+            crowned the columns of apadana hall, representing strength and stability
+          </p>
         </div>
-        <p className="artifact-card-note">
-          One of the twin-bull capitals that crowned the columns of Darius I’s audience hall.
-        </p>
+        <ul className="artifact-card-sources" aria-label="Sources">
+          {SOURCES.map(s => (
+            <li key={s.key}>
+              <a className="artifact-card-source" href={s.href} target="_blank" rel="noopener noreferrer">
+                <span className={`artifact-card-source-icon artifact-card-source-icon--${s.key}`} aria-hidden>
+                  <img src={s.icon} alt="" draggable={false} />
+                </span>
+                <span className="artifact-card-source-label">{s.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
@@ -226,7 +249,7 @@ interface ArtifactCardProps {
   onDismiss: () => void
 }
 
-// The intro chip's card (Figma 2550:1307). Stays mounted while it closes, so it can fade back into the chip. While it's
+// The intro chip's card (Figma 2550:1307, updated by 2561:99032). Stays mounted while it closes, so it can fade back into the chip. While it's
 // open, a press anywhere outside it (other than its chip, which toggles it itself) or Escape closes it.
 export default function ArtifactCard({ id, open, anchor, onDismiss }: ArtifactCardProps) {
   const [shown, setShown] = useState(open)

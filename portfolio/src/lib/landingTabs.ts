@@ -8,6 +8,31 @@ import photoJapan       from '../assets/images/about-photo-japan.jpg'
 import photoDesignathon from '../assets/images/about-photo-designathon.jpg'
 import photoFruit       from '../assets/images/about-photo-fruit.jpg'
 import photoMonet       from '../assets/images/about-photo-monet.jpg'
+import sprites          from '../assets/images/landing-sprites.gif'
+import starChip         from '../assets/images/landing-tab-star.png'
+import sealChip         from '../assets/images/landing-tab-seal.png'
+import type { LoopVideoSource } from '../components/LoopVideo'
+import ipodWebm         from '../assets/images/play-ipod-widget.webm'
+import ipodMp4          from '../assets/images/play-ipod-widget.mp4'
+import ipodPoster       from '../assets/images/play-ipod-widget-poster.jpg'
+import archivedWebm     from '../assets/images/play-archived-intro.webm'
+import archivedMp4      from '../assets/images/play-archived-intro.mp4'
+import archivedPoster   from '../assets/images/play-archived-intro-poster.jpg'
+import deslopWebm       from '../assets/images/play-streets-deslop.webm'
+import deslopMp4        from '../assets/images/play-streets-deslop.mp4'
+import deslopPoster     from '../assets/images/play-streets-deslop-poster.jpg'
+import internWebm       from '../assets/images/play-intern-insider.webm'
+import internMp4        from '../assets/images/play-intern-insider.mp4'
+import internPoster     from '../assets/images/play-intern-insider-poster.jpg'
+import pitchWebm        from '../assets/images/play-civic-pitch.webm'
+import pitchMp4         from '../assets/images/play-civic-pitch.mp4'
+import pitchPoster      from '../assets/images/play-civic-pitch-poster.jpg'
+import auraWebm         from '../assets/images/play-aura-radar.webm'
+import auraMp4          from '../assets/images/play-aura-radar.mp4'
+import auraPoster       from '../assets/images/play-aura-radar-poster.jpg'
+import findyWebm        from '../assets/images/play-findy-animation.webm'
+import findyMp4         from '../assets/images/play-findy-animation.mp4'
+import findyPoster      from '../assets/images/play-findy-animation-poster.jpg'
 
 
 export type TabKey = 'about' | 'play'
@@ -15,13 +40,22 @@ export type TabKey = 'about' | 'play'
 // The navbar icon each tab opens from and closes back into (LandingNavbar's `landing-navbar-icon--<key>`)
 export const ICON_FOR: Record<TabKey, string> = { about: 'user-star', play: 'dices' }
 
-// Figma About (2542:962) and Play (2542:1107): a breadcrumb, a short bio and (About) three photo columns
-export const TABS: Record<TabKey, { label: string; bio: string }> = {
+// Figma About (2542:962) and Play (2542:1144): a breadcrumb, a short bio and three columns of photos / clips
+// Breadcrumb chip icon (2542:1035 / 2542:1152): About shows the blue evil-eye star (cover-cropped), Play the stone
+// relief seal (Figma crops it 106.67% tall, 6.67% above, hence its bottom-anchored focus)
+export const TABS: Record<TabKey, { label: string; bio: string; icon: string; iconFocus: string }> = {
   about: {
     label: 'About Me',
-    bio: 'From the stories 6-year-old me used to doodle in my journal to the design stories I now inspire my audience to connect with, I’ve always been a storyteller; I carry that with me in every conversation, moment, and thoughts that define my story.',
+    bio: 'from the stories 6-year-old me used to doodle in my journal to the design stories i now inspire my audience to connect with, i’ve always been a storyteller; i carry that with me in every conversation, moment, and thoughts that define my story.',
+    icon: starChip,
+    iconFocus: '50% 50%',
   },
-  play: { label: 'Play', bio: 'just some of the little sparks of curiosity i’ve been imagining and building' },
+  play: {
+    label: 'Play',
+    bio: 'just some of the little sparks of curiosity i’ve been imagining and building',
+    icon: sealChip,
+    iconFocus: '50% 100%',
+  },
 }
 
 // `h`: the photo's Figma height (columns are 228 / 326 / 264 wide); `gap`: photo to caption; `focus`: the Figma crop
@@ -44,7 +78,32 @@ export const ABOUT_COLUMNS: { w: number; photos: TabPhoto[] }[] = [
   ] },
 ]
 
-// Warm the photos once the landing is idle, so the About tab never opens onto half-loaded images
+// Play (2542:1144, photos 2554:1398): the same grid with the columns reversed (264 / 326 / 228), every tile a looping
+// clip (WebM + MP4 + poster at 2x its box, Figma's crop baked in), plus the old landing sprite gif in a white card on
+// #f7f7f5 (2560:99021, no caption). `square`: the clip has no corner radius (Figma's 0-radius "Gif Container")
+export type PlayItem =
+  | { kind: 'video'; video: LoopVideoSource; caption: string; date: string; h: number; gap: number; square?: boolean }
+  | { kind: 'sprite'; src: string; alt: string }
+export const PLAY_COLUMNS: { w: number; items: PlayItem[] }[] = [
+  { w: 264, items: [
+    { kind: 'video', video: { webm: ipodWebm, mp4: ipodMp4, poster: ipodPoster }, caption: 'ipod widget', date: '12.2026', h: 202, gap: 10 },
+    { kind: 'sprite', src: sprites, alt: 'pixel-art me running beside a growlithe' },
+    { kind: 'video', video: { webm: archivedWebm, mp4: archivedMp4, poster: archivedPoster }, caption: 'archived portfolio intro', date: '08.2026', h: 114, gap: 11 },
+  ] },
+  { w: 326, items: [
+    { kind: 'video', video: { webm: deslopWebm, mp4: deslopMp4, poster: deslopPoster }, caption: 'streets composer “deslop”', date: '12.2026', h: 226, gap: 11 },
+    { kind: 'video', video: { webm: internWebm, mp4: internMp4, poster: internPoster }, caption: 'intern insider content', date: '11.2026', h: 226, gap: 11 },
+  ] },
+  { w: 228, items: [
+    { kind: 'video', video: { webm: pitchWebm, mp4: pitchMp4, poster: pitchPoster }, caption: 'civic by design designathon', date: '10.2026', h: 128, gap: 10 },
+    { kind: 'video', video: { webm: auraWebm, mp4: auraMp4, poster: auraPoster }, caption: 'aura radar chart', date: '04.2026', h: 169, gap: 10, square: true },
+    { kind: 'video', video: { webm: findyWebm, mp4: findyMp4, poster: findyPoster }, caption: 'findy animation', date: '10.2026', h: 128, gap: 10 },
+  ] },
+]
+
+// Warm the photos (and the Play clips' posters) once the landing is idle, so a tab never opens onto half-loaded images
 export function preloadTabImages() {
+  for (const t of Object.values(TABS)) new Image().src = t.icon
   for (const col of ABOUT_COLUMNS) for (const p of col.photos) new Image().src = p.src
+  for (const col of PLAY_COLUMNS) for (const it of col.items) new Image().src = it.kind === 'video' ? it.video.poster : it.src
 }

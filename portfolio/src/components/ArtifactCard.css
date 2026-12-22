@@ -1,5 +1,6 @@
-/* ── Intro artifact card (Figma 2550:1307, components/ArtifactCard.tsx): 339 wide, padding 32/24, the intro chips' white
-   card, radius and shadow. Placed by JS 54 above its chip (2510:1485), 16.14 right of the chip's left edge; z 8, under
+/* ── Intro artifact card (Figma 2550:1307, resized by 2561:99032; components/ArtifactCard.tsx): 361 wide, padding 28/24, the intro chips'
+   radius and shadow on a 98% white fill with a 10 background blur (CSS blur is half Figma's radius). Placed by JS 10
+   under its chip (2510:1485), 38.14 right of the chip's left edge, so it sits over the top of the carousel; z 8, under
    the navbar tabs (9) and the navbar (10). Sizes are Figma px × --lu, the landing's width-based unit. ── */
 .artifact-card {
   --lu: max(100vw / 1648, 0.546px);
@@ -8,13 +9,15 @@
   top: 0;
   z-index: 8;
   box-sizing: border-box;
-  width: calc(339 * var(--lu));
+  width: calc(361 * var(--lu));
   display: flex;
   align-items: center;
   gap: calc(15 * var(--lu));
-  padding: calc(32 * var(--lu)) calc(24 * var(--lu));
+  padding: calc(28 * var(--lu)) calc(24 * var(--lu));
   border-radius: calc(11.079 * var(--lu));
-  background: #fff;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(calc(5 * var(--lu)));
+  -webkit-backdrop-filter: blur(calc(5 * var(--lu)));
   box-shadow: 0 calc(1.108 * var(--lu)) calc(2.216 * var(--lu)) rgba(40, 40, 40, 0.08),
     0 0 0 calc(1.108 * var(--lu)) rgba(237, 237, 237, 0.1);
   will-change: transform, opacity, filter;
@@ -22,14 +25,14 @@
   color: #000;
 }
 
-/* 2550:1309: the statue, 133×82. A turntable (ArtifactCard.tsx): 4 stacked views from one sprite (4 × 266×164,
+/* 2561:99035: the statue, 155×96, centred against the label column. A turntable (ArtifactCard.tsx): 4 stacked views from one sprite (4 × 310×192,
    Figma's crop baked in), one shown at a time. A step cuts straight to the new view while the old one fades out under
    it in 0.14s, so the turn reads as discrete positions with only a trace of motion between them. */
 .artifact-card-media {
   position: relative;
   flex: none;
-  width: calc(133 * var(--lu));
-  height: calc(82 * var(--lu));
+  width: calc(155 * var(--lu));
+  height: calc(96 * var(--lu));
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -77,10 +80,17 @@
   .artifact-card-view.is-leaving { animation: none; }
 }
 
-/* 2550:1310: the label column, 4 between the heading and the note */
+/* 2561:99036: the label column (143): the copy, then 8 below it the source placards */
 .artifact-card-text {
   flex: 1;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--lu));
+}
+
+/* 2564:99103: 4 between the heading and the note */
+.artifact-card-copy {
   display: flex;
   flex-direction: column;
   gap: calc(4 * var(--lu));
@@ -121,4 +131,92 @@
   font-size: calc(10 * var(--lu));
   line-height: calc(15 * var(--lu));
   color: #6b6b6b;
+}
+
+/* 2564:99082: source placards, 4 apart. Each (2561:99060): #e1e1e1 pill 14 tall, padding 0 8, radius 20, a 2 #ededed
+   ring and a 0/−2/4 shadow at 8%; a 10 round icon (centred in a 10×14 box) 4 before Open Sans 8. Links open in a new tab */
+.artifact-card-sources {
+  display: flex;
+  gap: calc(4 * var(--lu));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.artifact-card-source {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(4 * var(--lu));
+  height: calc(14 * var(--lu));
+  padding: 0 calc(8 * var(--lu));
+  border-radius: calc(20 * var(--lu));
+  background: #e1e1e1;
+  box-shadow: 0 0 0 calc(2 * var(--lu)) #ededed, 0 calc(-2 * var(--lu)) calc(4 * var(--lu)) rgba(40, 40, 40, 0.08);
+  color: #000;
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.artifact-card-source:hover {
+  background: #d8d8d8;
+  transform: translateY(calc(-1 * var(--lu)));
+}
+
+.artifact-card-source:active {
+  transform: scale(0.96);
+}
+
+.artifact-card-source:focus-visible {
+  outline: 2px solid #4f7cde;
+  outline-offset: 2px;
+}
+
+.artifact-card-source-icon {
+  flex: none;
+  align-self: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(10 * var(--lu));
+  height: calc(10 * var(--lu));
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* The smarthistory mark on white: a 7.5×8.23 box, the logo overscanned as in Figma (111.94% × 105.29%) */
+.artifact-card-source-icon--smarthistory {
+  background: #fff;
+}
+
+.artifact-card-source-icon--smarthistory::before {
+  content: '';
+  display: block;
+  width: calc(7.5 * var(--lu));
+  height: calc(8.226 * var(--lu));
+}
+
+.artifact-card-source-icon--smarthistory img {
+  position: absolute;
+  left: calc(1.25 * var(--lu) - 7.5 * var(--lu) * 0.0677);
+  top: calc(0.887 * var(--lu) - 8.226 * var(--lu) * 0.0324);
+  width: calc(7.5 * var(--lu) * 1.1194);
+  height: calc(8.226 * var(--lu) * 1.0529);
+}
+
+/* The Met's mark (vector), 6.07×6 on its red */
+.artifact-card-source-icon--met {
+  background: #ea0028;
+}
+
+.artifact-card-source-icon--met img {
+  display: block;
+  width: calc(6.0703 * var(--lu));
+  height: calc(6 * var(--lu));
+}
+
+.artifact-card-source-label {
+  font-size: calc(8 * var(--lu));
+  line-height: calc(11 * var(--lu));
+  white-space: nowrap;
 }

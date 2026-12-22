@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import './LandingTab.css'
 import chevron from '../assets/images/landing-tab-chevron.svg'
-import sealChip from '../assets/images/landing-intro-chip-1.png'
-import { ABOUT_COLUMNS, ICON_FOR, TABS, type TabKey } from '../lib/landingTabs'
+import LoopVideo from './LoopVideo'
+import { ABOUT_COLUMNS, ICON_FOR, PLAY_COLUMNS, TABS, type TabKey } from '../lib/landingTabs'
 import { EASE_IN, EASE_OUT, SPRING, SPRING_MS, luPx, reducedMotion } from '../lib/springs'
 
 const lu = (n: number) => `calc(${n} * var(--lu))`
@@ -85,7 +85,7 @@ function TabPanel({ tab, closing, onClosed }: { tab: TabKey; closing: boolean; o
 
   useEffect(() => () => running.current.forEach(a => a.cancel()), [])
 
-  const { label, bio } = TABS[tab]
+  const { label, bio, icon, iconFocus } = TABS[tab]
   return (
     <section
       ref={ref}
@@ -100,14 +100,43 @@ function TabPanel({ tab, closing, onClosed }: { tab: TabKey; closing: boolean; o
           <span className="landing-tab-crumb-root">Home</span>
           <span className="landing-tab-crumb-sep" aria-hidden><img src={chevron} alt="" /></span>
           <span className="landing-tab-crumb">
-            <span className="landing-tab-crumb-icon" aria-hidden><img src={sealChip} alt="" /></span>
+            <span className="landing-tab-crumb-icon" aria-hidden><img src={icon} alt="" style={{ objectPosition: iconFocus }} /></span>
             <span className="landing-tab-crumb-label">{label}</span>
           </span>
         </div>
         <p className="landing-tab-bio">{bio}</p>
       </div>
+      {/* Scrolls on its own: data-lenis-prevent keeps the carousel's page-wide Lenis from taking the wheel/swipe */}
+      {tab === 'play' && (
+        <div className="landing-tab-photos" data-lenis-prevent tabIndex={0} aria-label="Projects">
+          <div className="landing-tab-photo-columns">
+            {PLAY_COLUMNS.map(col => (
+              <div key={col.w} className="landing-tab-photo-column" style={{ width: lu(col.w) }}>
+                {col.items.map(it => it.kind === 'sprite' ? (
+                  <div key={it.src} className="landing-tab-sprite">
+                    <div className="landing-tab-sprite-card">
+                      <img src={it.src} alt={it.alt} decoding="async" draggable={false} />
+                    </div>
+                  </div>
+                ) : (
+                  <figure key={it.caption} className="landing-tab-photo" style={{ gap: lu(it.gap) }}>
+                    <LoopVideo
+                      src={it.video}
+                      className={`landing-tab-video${it.square ? ' landing-tab-video--square' : ''}`}
+                      style={{ height: lu(it.h) }}
+                    />
+                    <figcaption>
+                      <span>{it.caption}</span>
+                      <span className="landing-tab-photo-date">{it.date}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
       {tab === 'about' && (
-        // Scrolls on its own: data-lenis-prevent keeps the carousel's page-wide Lenis from taking the wheel/swipe
         <div className="landing-tab-photos" data-lenis-prevent tabIndex={0} aria-label="Photos">
           <div className="landing-tab-photo-columns">
             {ABOUT_COLUMNS.map(col => (

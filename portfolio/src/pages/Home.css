@@ -139,12 +139,9 @@ html.landing-scroll-lock body {
   object-fit: cover;
 }
 
-/* 2509:1396: 36×36, image overflowing the box as cropped in Figma */
-.landing-chip--seal .landing-chip-image img {
-  left: -0.51%;
-  top: -6.67%;
-  width: 101.03%;
-  height: 106.67%;
+/* 2545:1243 (relief): 43×36, Figma's crop (the lower 62% of the photo) baked into the 2x file */
+.landing-chip--relief .landing-chip-image {
+  width: calc(43 * var(--lu));
 }
 
 /* 2510:1489: 68×36, cover */
@@ -162,7 +159,10 @@ html.landing-scroll-lock body {
   width: 104.85%;
 }
 
-/* 2510:1483 (horse): 36×36, cover — the base rule */
+/* 2546:1253 (vase): 27×36, cover (baked into the 2x file) */
+.landing-chip--vase .landing-chip-image {
+  width: calc(27 * var(--lu));
+}
 
 /* ── Carousel (2509:1407): 393×292 slides, 51 apart, starting at x=87 and running off the right edge. The block
    padding leaves room for the cards' hover lift inside the clipping scroller. ── */

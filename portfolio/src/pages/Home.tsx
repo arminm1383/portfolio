@@ -120,17 +120,17 @@ const CAROUSEL_WORKS: WorkKey[] = [...CAROUSEL_LEAD, ...LANDING_ORDER.filter(key
 
 // Figma intro (2509:1392): two lines of text, each phrase followed by an icon chip. `variant` picks the chip's image
 // box and crop (Home.css), as each Figma image has its own size
-type ChipVariant = 'seal' | 'bull' | 'capital' | 'horse'
+type ChipVariant = 'relief' | 'bull' | 'capital' | 'vase'
 // `width` is Figma's text box (auto-width rounds up to whole px, and the next chip is placed from that edge), so the
 // chips land exactly where Figma puts them rather than up to 1px left
 const INTRO_LINES: { text: string; chip: string; variant: ChipVariant; width: number }[][] = [
   [
-    { text: 'hi, i’m armin', chip: introChip1, variant: 'seal', width: 161 },
+    { text: 'hi, i’m armin', chip: introChip1, variant: 'relief', width: 161 },
     { text: 'a designer building with taste', chip: introChip2, variant: 'bull', width: 384 },
   ],
   [
     { text: 'engineering with intuition', chip: introChip3, variant: 'capital', width: 335 },
-    { text: 'and shipping with craft', chip: introChip4, variant: 'horse', width: 294 },
+    { text: 'and shipping with craft', chip: introChip4, variant: 'vase', width: 299 },
   ],
 ]
 
