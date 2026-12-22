@@ -30,7 +30,7 @@
   align-items: flex-end;
   gap: 24px;
   margin: 0;
-  font-family: var(--font-pixel);
+  font-family: var(--font-body);
   font-size: 100px;
   font-weight: 400;
   line-height: normal;

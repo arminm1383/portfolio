@@ -10,7 +10,7 @@ import FindyCaseStudy from './pages/FindyCaseStudy'
 import AuraCaseStudy from './pages/AuraCaseStudy'
 import RocketLawyerCaseStudy from './pages/RocketLawyerCaseStudy'
 import StreetsCaseStudy from './pages/StreetsCaseStudy'
-import StreetsBrandSystem from './pages/StreetsBrandSystem'
+// Streets Brand System is disabled (no card, no route); pages/StreetsBrandSystem.tsx is kept for later
 import D4A from './pages/D4A'
 import CustomCursor from './components/CustomCursor'
 
@@ -23,7 +23,6 @@ const TITLES: Record<string, string> = {
   '/work/findy': 'Findy',
   '/work/rocket-lawyer': 'Rocket Copilot',
   '/work/aura': 'Aura',
-  '/work/streets-brand': 'Streets Brand System',
   '/work/design-4-access': 'Design 4 Access',
 }
 
@@ -63,7 +62,8 @@ export default function App() {
         <Route path="/work/aura" element={<AuraCaseStudy />} />
         <Route path="/work/rocket-lawyer" element={<RocketLawyerCaseStudy />} />
         <Route path="/work/streets" element={<StreetsCaseStudy />} />
-        <Route path="/work/streets-brand" element={<StreetsBrandSystem />} />
+        {/* Disabled case study: send its old link to the landing instead of the generic /work/:slug page */}
+        <Route path="/work/streets-brand" element={<Navigate to="/" replace />} />
         <Route path="/work/design-4-access" element={<D4A />} />
         <Route path="/work/:slug" element={<CaseStudy />} />
       </Routes>

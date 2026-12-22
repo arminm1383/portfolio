@@ -103,7 +103,7 @@
 .fcs-sidebar-sticky { display: contents; }
 
 /* ── Case-study nav, in the landing sidebar navbar's system (components/SidebarNav.css, Figma "navbar" 2373:4100),
-   adapted per case study: a "< back" row in Pixelify Sans 12 (the pixel type of the landing's headings), then the
+   adapted per case study: a "< back" row in Open Sans 12 (the pixel type of the landing's headings), then the
    page's sections, each row a number + label in Open Sans 12 (lowercase, 8 apart, rows 4 apart, 17 tall). Rows sit at
    50%, 80% on hover, 100% for the active section; no effects. The numbers and the arrow are CSS (a counter and
    ::before), so each page's NAV_ITEMS and click / scroll-spy wiring stay exactly as they are. ── */
@@ -170,14 +170,14 @@
 }
 
 /* Back: in the slot the old "contents" heading had, 43 below the sidebar's top padding (the old 17px back row + its
-   26 gap), 14 tall and 4 above the sections, so the section rows keep their position. Pixelify Sans throughout: its
+   26 gap), 14 tall and 4 above the sections, so the section rows keep their position. Open Sans throughout: its
    "<" is the arrow (the font has no "←" glyph), sitting in the 14px number column so "back" lines up with the
    section labels. */
 .fcs-nav-back {
   min-height: 14px;
   margin: 43px 0 4px;
   padding: 0 4px;
-  font-family: var(--font-pixel-display);
+  font-family: var(--font-body);
 }
 
 .fcs-nav-back::before {
@@ -1946,17 +1946,16 @@
 /* The clips cover the 373×217 box like the landing cards (pixel cut by default, real clip on hover) */
 .rl-upnext-artwork video { object-fit: cover; object-position: top center; }
 
-/* Findy: the landing's phone frame (311×616 in a 513-wide card, 367 above the top) scaled to this 373×217 box */
-.rl-upnext-card--findy .rl-upnext-artwork { background: #fafdff; }
-
-.rl-upnext-media {
+/* Single-clip cards (Findy, Rocket Copilot) fill the box themselves; pixel/reveal pairs are sized by PixelRevealMedia */
+.rl-upnext-artwork > video {
   position: absolute;
-  left: 19.69%;
-  top: -123%;
-  width: 60.62%;
-  aspect-ratio: 311 / 616;
-  overflow: hidden;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-position: center;
 }
+
 
 .rl-upnext-title {
   /* Heading/Card */
@@ -2164,23 +2163,16 @@
   max-width: 100%;
   aspect-ratio: 779 / 450;
   border-radius: var(--radius-md);
-  background: #fafdff;
   overflow: hidden;
 }
 
-.findy-hero-phone {
+.findy-hero video {
   position: absolute;
-  left: 50%;
-  top: -234px; /* landing leaves 68px of card below the phone; the same 68px here puts its bottom at 382 of 450 */
-  width: 311px;
-  aspect-ratio: 311 / 616;
-  transform: translateX(-50%);
-}
-
-.findy-hero-phone video {
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
 /* ── Problem ── */

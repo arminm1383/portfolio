@@ -2,8 +2,8 @@
 // Up Next so both always list the same works, in the same order, with the same link and cursor.
 import { type LoopVideoSource } from '../components/LoopVideo'
 import {
-  STREETS_VIDEO, STREETS_PIXEL_VIDEO, MEMENTO_VIDEO, MEMENTO_PIXEL_VIDEO, ROCKET_VIDEO, ROCKET_PIXEL_VIDEO,
-  FINDY_VIDEO, FINDY_PIXEL_VIDEO, D4A_VIDEO, D4A_PIXEL_VIDEO, AURA_VIDEO, AURA_PIXEL_VIDEO,
+  STREETS_VIDEO, STREETS_PIXEL_VIDEO, MEMENTO_VIDEO, MEMENTO_PIXEL_VIDEO, ROCKET_SUMMARY_VIDEO,
+  FINDY_LOOP_VIDEO, D4A_VIDEO, D4A_PIXEL_VIDEO, AURA_VIDEO, AURA_PIXEL_VIDEO,
   STREETS_BRAND_VIDEO, STREETS_BRAND_PIXEL_VIDEO,
 } from './workMedia'
 
@@ -18,7 +18,6 @@ export interface Work {
   video?: LoopVideoSource      // the real clip, revealed on hover
   pixelVideo?: LoopVideoSource // its pixel-art cut, shown by default
   artwork?: string             // a still, for works without a clip yet
-  framed?: boolean             // artwork sits in an inner frame (Findy's phone)
   to?: string                  // case study route
   href?: string                // external page (devpost)
   // Neither `to` nor `href`: the card shows the "coming soon" cursor until its case study ships
@@ -27,7 +26,7 @@ export interface Work {
 export const WORKS = {
   findy: {
     title: 'Findy', categories: ['uiux'], description: 'case-competition winning story built for elders, tested by elders', alt: 'Findy',
-    video: FINDY_VIDEO, pixelVideo: FINDY_PIXEL_VIDEO, framed: true, to: '/work/findy',
+    video: FINDY_LOOP_VIDEO, to: '/work/findy',
   },
   streets: {
     title: 'Streets Enterprise System', categories: ['uiux'], description: 'design engineering enterprise B2B software', alt: 'Streets Enterprise System',
@@ -44,7 +43,7 @@ export const WORKS = {
   },
   rocket: {
     title: 'Rocket Copilot', categories: ['uiux', 'research'], description: 'redefining legal tech software through data-driven research', alt: 'Rocket Copilot',
-    video: ROCKET_VIDEO, pixelVideo: ROCKET_PIXEL_VIDEO, to: '/work/rocket-lawyer',
+    video: ROCKET_SUMMARY_VIDEO, to: '/work/rocket-lawyer',
   },
   'streets-brand': {
     title: 'Streets Brand System', categories: ['brand'], description: 'building a brand system for the next gen of data analytics',
@@ -59,9 +58,11 @@ export const WORKS = {
 export type WorkKey = keyof typeof WORKS
 
 // The landing's two columns, top to bottom (Figma works 2451:29375)
+// Streets Brand System is disabled: its WORKS entry stays (its page still compiles) but it is in no column, so it
+// shows in neither the carousel nor any Up Next. Memento and Aura swapped columns to keep Figma's reading order
 export const LANDING_COLUMNS: [WorkKey[], WorkKey[]] = [
-  ['rocket', 'streets', 'streets-brand', 'aura'],
-  ['findy', 'd4a', 'memento'],
+  ['rocket', 'streets', 'memento'],
+  ['findy', 'd4a', 'aura'],
 ]
 
 // Reading order: across each row, left then right

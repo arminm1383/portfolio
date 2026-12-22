@@ -1,5 +1,5 @@
 /* ── Top navbar (Figma "Top Navbar" component 2042:155940; instance x=24 y=24, 1586×56, no side padding). Just
-   "armin mohammadi" in Pixelify Sans 24, left-aligned (Figma dropped the Poké Ball). No fill, stroke or shadow; a
+   "armin mohammadi" in Open Sans 24, left-aligned (Figma dropped the Poké Ball). No fill, stroke or shadow; a
    6.25px background blur behind it. ── */
 .top-navbar {
   position: fixed;
@@ -27,7 +27,7 @@
 }
 
 .top-navbar-name {
-  font-family: var(--font-pixel-display);
+  font-family: var(--font-body);
   font-size: 24px;
   line-height: normal;
   color: #000;

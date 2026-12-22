@@ -76,7 +76,7 @@
   border: 0;
   outline: 0;
   background: transparent;
-  font-family: var(--font-pixel);
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1;
   color: #000;

@@ -5,59 +5,81 @@
 
 @media (hover: hover) and (pointer: fine) {
 
-/* Centered on the 20px circle — same offset for all states since height never changes */
+/* Centred on the 26×26 badge (Figma Cursor 2526:79480); the card pills grow from the same centre */
 .custom-cursor {
   display: block;
   visibility: hidden; /* until the first mousemove, so it never sits at (0,0) */
   position: fixed;
-  top: -10px;
-  left: -10px;
+  top: -13px;
+  left: -13px;
+  width: 26px;
+  height: 26px;
   pointer-events: none;
   z-index: 99999;
   will-change: transform;
 }
 
-/* Single pill (Figma "Cursor" component set, node 2042:155868) — a 20×20 square that expands
-   into a labelled pill when hovering a work card */
+/* At rest: the #4F7CDE badge (Figma Cursor 2526:79480); its click spin is a Web Animation from CustomCursor.tsx.
+   Over a work card it shrinks away and the rectangle pill takes its place */
+.cursor-badge {
+  position: absolute;
+  inset: 0;
+  width: 26px;
+  height: 26px;
+  display: block;
+  opacity: 1;
+  scale: 1;
+  transition:
+    scale   0.32s cubic-bezier(0.34, 1.4, 0.64, 1),
+    opacity 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.custom-cursor:not([data-variant="default"]) .cursor-badge {
+  scale: 0.4;
+  opacity: 0;
+  transition:
+    scale   0.24s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Work-card pill: the original rectangle (Figma "Cursor" set 2042:155868: 20×20 square, radius 4, opening to a
+   24-tall labelled pill), now #4F7CDE and standalone. Hidden under the badge at rest */
 .cursor-pill {
-  position: relative;
+  position: absolute;
+  top: 3px;
+  left: 3px;
   height: 20px;
   width: 20px;
-  background: #fe8a09;
+  background: #4f7cde;
   border-radius: 4px;
   overflow: hidden;
+  opacity: 0;
   transform: translateY(0);
   transition:
     width     0.4s cubic-bezier(0.4, 0, 0.2, 1),
     height    0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity   0.16s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.custom-cursor[data-variant="case-study"] .cursor-pill {
-  width: 155px;
+/* Open width = the active label's own width (icon + label + padding), measured in CustomCursor.tsx, since the
+   labels are now set in the body font rather than the fixed-width pixel font the old 155/135 widths fitted */
+.custom-cursor:not([data-variant="default"]) .cursor-pill {
+  width: var(--cursor-pill-w, 155px);
   height: 24px;
+  opacity: 1;
   transform: translateY(-2px); /* re-center the taller pill on mouse Y */
 }
 
-.custom-cursor[data-variant="coming-soon"] .cursor-pill {
-  width: 135px;
-  height: 24px;
-  transform: translateY(-2px);
-}
-
-.custom-cursor[data-variant="devpost"] .cursor-pill {
-  width: 135px;
-  height: 24px;
-  transform: translateY(-2px);
-}
-
-/* Content layers — absolutely stacked, clipped until pill expands */
+/* Content layers — stacked at their natural width (measured for the pill), clipped until it expands */
 .cursor-layer {
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: max-content;
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 4px;
   padding: 0 8px;
   opacity: 0;
@@ -89,9 +111,9 @@
 }
 
 .cursor-label {
-  font-family: var(--font-pixel);
-  font-size: 16px;
-  font-weight: 400;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
   line-height: normal;
   color: rgba(255, 255, 255, 0.98);
 }
@@ -99,5 +121,6 @@
 .custom-cursor--active {
   visibility: visible;
 }
+
 
 }

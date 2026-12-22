@@ -4,8 +4,7 @@ import { gsap } from 'gsap'
 // Faces used across the site. Loading them explicitly (rather than waiting for layout to discover them)
 // starts the downloads as early as possible; main.tsx kicks this off before React renders.
 const CORE_FONTS = [
-  "400 24px 'Pokemon Pixel'",
-  "400 48px 'Pixelify Sans'",
+  "400 26px 'Inter'",
   "400 16px 'Open Sans'",
   "600 16px 'Open Sans'",
   "700 16px 'Open Sans'",
@@ -88,6 +87,35 @@ export function useRevealWhenReady(selectors: string[] = ['.top-navbar', '.fcs-p
       gsap.set(targets, { clearProps: 'opacity' })
     }
   // selectors is a static list per page
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+}
+
+// Like useRevealWhenReady, but in steps: each group fades (and rises `rise` px) in at its own delay once the page is
+// ready, e.g. the landing's intro first, then the carousel and navbar just after. Reduced motion: a plain fade.
+export function useStagedReveal(steps: { selector: string; at: number; duration?: number; rise?: number }[]) {
+  useLayoutEffect(() => {
+    const all = steps.map(step => step.selector).join(',')
+    gsap.set(all, { opacity: 0 })
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let tl: gsap.core.Timeline | undefined
+    let cancelled = false
+    waitForPage().then(() => {
+      if (cancelled) return
+      tl = gsap.timeline()
+      for (const { selector, at, duration = 0.5, rise = 0 } of steps) {
+        tl.fromTo(selector,
+          { opacity: 0, y: reduce ? 0 : rise },
+          { opacity: 1, y: 0, duration, ease: 'power2.out', clearProps: 'opacity,transform' },
+          at)
+      }
+    })
+    return () => {
+      cancelled = true
+      tl?.kill()
+      gsap.set(all, { clearProps: 'opacity,transform' })
+    }
+  // steps is a static list per page
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 }

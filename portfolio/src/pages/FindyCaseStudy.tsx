@@ -2,7 +2,9 @@ import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import UpNext from '../components/UpNext'
 import LoopVideo, { type LoopVideoSource } from '../components/LoopVideo'
-import { FINDY_VIDEO } from '../lib/workMedia'
+import findyHeroMp4    from '../assets/images/findy-cs-hero.mp4'
+import findyHeroWebm   from '../assets/images/findy-cs-hero.webm'
+import findyHeroPoster from '../assets/images/findy-cs-hero-poster.jpg'
 import './FindyCaseStudy.css'
 import TopNavbar from '../components/TopNavbar'
 import { useRevealWhenReady } from '../lib/pageReady'
@@ -46,6 +48,10 @@ import iconSchool       from '../assets/images/cs-icon-school.svg'
 import iconAllInclusive from '../assets/images/cs-icon-all-inclusive.svg'
 import iconPhoneIphone  from '../assets/images/cs-icon-phone-iphone.svg'
 import iconSupportAgent from '../assets/images/cs-icon-support-agent.svg'
+
+// The landing card's Findy loop (findy-work-loop) re-cut for the 779×450 hero: the 1280×720 source cropped 17px a
+// side to 1246×720 (the frame's 779:450), never upscaled. That is 1.6x the box; the source is the ceiling
+const FINDY_HERO_VIDEO: LoopVideoSource = { webm: findyHeroWebm, mp4: findyHeroMp4, poster: findyHeroPoster }
 
 // Figma sidebar tabs (1657:189080), one per labelled section, in page order. Research covers the
 // unlabelled competitor and usability-testing sections that follow it.
@@ -229,11 +235,10 @@ export default function FindyCaseStudy() {
                 takes on an innovative approach towards addressing elderly care through its AI-powered native
                 integration into local interfaces.
               </p>
-              {/* Figma hero frame (779×450, radius 12) holding the landing's Findy clip (the default, not the pixel cut) */}
+              {/* Figma hero frame (779×450, radius 12) playing the landing card's clip: the cyan/periwinkle loop with the
+                  Apple | accessibility lockup, cover-cropped to the frame (only gradient is trimmed at the sides) */}
               <div className="findy-hero">
-                <div className="findy-hero-phone">
-                  <LoopVideo src={FINDY_VIDEO} label="Findy guiding a senior through their iPhone" />
-                </div>
+                <LoopVideo src={FINDY_HERO_VIDEO} label="Findy: Apple and accessibility lockup on a cyan and periwinkle gradient" />
               </div>
               <div className="fcs-tags">
                 <div className="fcs-tag">

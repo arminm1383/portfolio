@@ -1,0 +1,244 @@
+/* ── Landing navbar (Figma Navbar 2506:1264, components/LandingNavbar.tsx). Sizes are Figma px × --lu, the landing's
+   width-based unit (pages/Home.css), so the bar scales with the page. ── */
+
+/* Fixed, 35 above the bottom (y 913, 76 tall, in the 1024 frame). Figma has it at x 715, but it grew 5.28 wider to
+   the right when the icons went to 44; it's kept centred, as it was before (715 + 218.88 / 2 = the frame's centre).
+   #fcfcfc, radius 25.6, 0.8 #ededed stroke (inset shadow so it adds no size), 224.16×76, padding 16 / 20.48
+   around the 44-tall row. */
+.landing-navbar {
+  --lu: max(100vw / 1648, 0.546px);
+  /* Springs sampled from a damped oscillator (stiffness/damping): snappy 500/30 peaks 5.5% over, bouncy 420/22
+     peaks 13% over */
+  --spring-snappy: linear(0, 0.001, 0.044, 0.130, 0.240, 0.362, 0.484, 0.599, 0.703, 0.793, 0.868, 0.928, 0.974, 1.008, 1.031, 1.045, 1.052, 1.055, 1.053, 1.049, 1.043, 1.036, 1.029, 1.023, 1.017, 1.012, 1.008, 1.005, 1.002, 1.000, 0.999, 0.998, 0.997, 0.997, 0.997, 0.997, 0.998, 0.998, 0.998, 0.999, 0.999, 0.999, 1.000, 1.000, 1.000, 1);
+  --spring-bouncy: linear(0, 0.001, 0.067, 0.205, 0.377, 0.557, 0.725, 0.867, 0.978, 1.056, 1.105, 1.128, 1.131, 1.121, 1.102, 1.078, 1.055, 1.033, 1.015, 1.001, 0.991, 0.985, 0.983, 0.983, 0.984, 0.987, 0.990, 0.993, 0.996, 0.998, 1.000, 1.001, 1.002, 1.002, 1.002, 1.002, 1.002, 1.001, 1.001, 1.000, 1.000, 1.000, 1);
+  --nav-accent: #4f7cde;
+  position: fixed;
+  left: 50%;
+  bottom: calc(35 * var(--lu));
+  transform: translateX(-50%);
+  z-index: 10;
+  box-sizing: border-box;
+  height: calc(76 * var(--lu));
+  padding: calc(16 * var(--lu)) calc(20.48 * var(--lu));
+  border-radius: calc(25.6 * var(--lu));
+  background: #fcfcfc;
+  overflow: visible; /* the tags sit above the bar; nothing inside overflows it */
+  box-shadow: inset 0 0 0 calc(0.8 * var(--lu)) #ededed, 0 calc(1.28 * var(--lu)) calc(5.12 * var(--lu)) rgba(0, 0, 0, 0.02);
+}
+
+.landing-navbar-row {
+  display: flex;
+  align-items: center;
+  gap: calc(12.8 * var(--lu));
+}
+
+.landing-navbar-item {
+  display: contents;
+}
+
+/* Divider (2506:1270): a 0-wide node whose 1.28×17.92 stroke straddles its centre */
+.landing-navbar-divider {
+  position: relative;
+  width: 0;
+  height: calc(17.92 * var(--lu));
+}
+
+.landing-navbar-divider img {
+  position: absolute;
+  top: 0;
+  left: calc(-0.64 * var(--lu));
+  width: calc(1.28 * var(--lu));
+  height: 100%;
+}
+
+/* Icon container (2506:1267): 44×44 — white, radius 14.08, padding 12 around a 20×20 Lucide frame */
+.landing-navbar-icon {
+  appearance: none;
+  flex: none;
+  display: flex;
+  padding: calc(12 * var(--lu));
+  border: 0;
+  border-radius: calc(14.08 * var(--lu));
+  background: #fff;
+  overflow: hidden;
+  cursor: pointer;
+  color: #aaa;
+  box-shadow: 0 calc(1.408 * var(--lu)) calc(2.816 * var(--lu)) rgba(40, 40, 40, 0.08),
+    0 0 0 calc(1.408 * var(--lu)) #ededed;
+  transition:
+    transform        0.51s var(--spring-snappy),
+    color            0.2s ease-out,
+    background-color 0.2s ease-out,
+    box-shadow       0.3s ease-out;
+}
+
+.landing-navbar-glyph {
+  display: block;
+  width: calc(20 * var(--lu));
+  height: calc(20 * var(--lu));
+  background-color: currentColor;
+  -webkit-mask: var(--glyph) center / 100% 100% no-repeat;
+  mask: var(--glyph) center / 100% 100% no-repeat;
+  transition: transform 0.67s var(--spring-bouncy);
+}
+
+/* Hover/focus: the tile springs up 3 with a slight swell and fills #ECF2FE (Figma Navbar 2530:165 hover variants),
+   the ring and glyph take the accent, the glyph pops with
+   its own small gesture (house rises, user-star turns, dices roll) on a bouncier spring */
+.landing-navbar-icon:hover,
+.landing-navbar-icon:focus-visible {
+  color: var(--nav-accent);
+  background-color: #ecf2fe;
+  transform: translateY(calc(-3 * var(--lu))) scale(1.06);
+  box-shadow: 0 calc(4 * var(--lu)) calc(10 * var(--lu)) rgba(79, 124, 222, 0.16),
+    0 0 0 calc(1.408 * var(--lu)) rgba(79, 124, 222, 0.35);
+}
+
+.landing-navbar-icon--house:hover .landing-navbar-glyph,
+.landing-navbar-icon--house:focus-visible .landing-navbar-glyph { transform: translateY(calc(-1.5 * var(--lu))) scale(1.1); }
+.landing-navbar-icon--user-star:hover .landing-navbar-glyph,
+.landing-navbar-icon--user-star:focus-visible .landing-navbar-glyph { transform: rotate(-10deg) scale(1.1); }
+.landing-navbar-icon--dices:hover .landing-navbar-glyph,
+.landing-navbar-icon--dices:focus-visible .landing-navbar-glyph { transform: rotate(18deg) scale(1.1); }
+
+/* Press: a quick squash, released on the snappy spring */
+.landing-navbar-icon:active {
+  transform: translateY(calc(-1 * var(--lu))) scale(0.94);
+  transition: transform 0.1s ease-out, color 0.2s ease-out, background-color 0.2s ease-out, box-shadow 0.3s ease-out;
+}
+
+.landing-navbar-icon:focus-visible {
+  outline: 1px dashed #000;
+  outline-offset: 2px;
+}
+
+/* Each tile and its tag */
+.landing-navbar-slot {
+  position: relative;
+  flex: none;
+  display: flex;
+}
+
+/* Tag (Figma "Navbar Tag" 2531:79647): #fcfcfc, 0.8 #ededed edge (inset, as on the bar), radius 4, padding 4 / 10,
+   Inter 12 in the accent, the bar's soft shadow; 23 tall (52 / 53 / 44 wide). Centred over its tile, 8 above the bar (24 above the tile,
+   past the bar's 16 top padding) */
+.landing-navbar-tag {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 24 * var(--lu));
+  box-sizing: border-box;
+  padding: calc(4 * var(--lu)) calc(10 * var(--lu));
+  border-radius: calc(4 * var(--lu));
+  background: #fcfcfc;
+  box-shadow: inset 0 0 0 calc(0.8 * var(--lu)) #ededed, 0 calc(1.28 * var(--lu)) calc(5.12 * var(--lu)) rgba(0, 0, 0, 0.02);
+  font-family: 'Inter', var(--font-body);
+  font-size: calc(12 * var(--lu));
+  font-weight: 400;
+  line-height: normal;
+  color: var(--nav-accent);
+  white-space: nowrap;
+  pointer-events: none;
+  /* Rest: tucked 4 lower, a touch small and soft, from its bottom edge (the tile it belongs to) */
+  transform-origin: 50% 100%;
+  translate: -50% calc(4 * var(--lu));
+  scale: 0.92;
+  opacity: 0;
+  filter: blur(calc(2 * var(--lu)));
+  /* Leaving: a quick fade back down (no spring, so it never lingers) */
+  transition:
+    translate 0.16s cubic-bezier(0.4, 0, 1, 1),
+    scale     0.16s cubic-bezier(0.4, 0, 1, 1),
+    opacity   0.12s ease-in,
+    filter    0.12s ease-in;
+}
+
+/* Shown with the tile's hover: it pops up 4 on the snappy spring (a hint of overshoot) as it fades and sharpens,
+   0.04s behind the tile's lift so the two read as one gesture */
+.landing-navbar-icon:hover + .landing-navbar-tag,
+.landing-navbar-icon:focus-visible + .landing-navbar-tag {
+  translate: -50% 0;
+  scale: 1;
+  opacity: 1;
+  filter: blur(0);
+  transition:
+    translate 0.51s var(--spring-snappy) 0.04s,
+    scale     0.51s var(--spring-snappy) 0.04s,
+    opacity   0.18s ease-out 0.04s,
+    filter    0.22s ease-out 0.04s;
+}
+
+/* The stretchy bar: 4 tall, 6 below the tiles (inside the 16 bottom padding), --ind-left / --ind-right from
+   LandingNavbar.tsx. Moving right, the right edge leads on the snappy spring and the left edge follows later on a
+   slower one (and the reverse moving left), so it stretches across the gap, then closes up with a small overshoot */
+.landing-navbar-indicator {
+  position: absolute;
+  top: calc(66 * var(--lu));
+  left: var(--ind-left);
+  right: var(--ind-right);
+  height: calc(4 * var(--lu));
+  border-radius: calc(2 * var(--lu));
+  background: var(--nav-accent);
+  opacity: 0;
+  scale: 0 1;
+  pointer-events: none;
+  transition:
+    left    0.51s var(--spring-snappy),
+    right   0.51s var(--spring-snappy),
+    opacity 0.18s ease-out,
+    scale   0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.landing-navbar[data-indicator="shown"] .landing-navbar-indicator {
+  opacity: 1;
+  scale: 1 1;
+  transition:
+    left    0.51s var(--spring-snappy),
+    right   0.51s var(--spring-snappy),
+    opacity 0.12s ease-out,
+    scale   0.67s var(--spring-bouncy);
+}
+
+/* First appearance: no slide, it grows in place */
+.landing-navbar[data-dir="none"] .landing-navbar-indicator {
+  transition-property: opacity, scale;
+}
+
+.landing-navbar[data-indicator="shown"][data-dir="right"] .landing-navbar-indicator {
+  transition:
+    right   0.42s var(--spring-snappy),
+    left    0.67s var(--spring-bouncy) 0.07s,
+    opacity 0.12s ease-out,
+    scale   0.67s var(--spring-bouncy);
+}
+
+.landing-navbar[data-indicator="shown"][data-dir="left"] .landing-navbar-indicator {
+  transition:
+    left    0.42s var(--spring-snappy),
+    right   0.67s var(--spring-bouncy) 0.07s,
+    opacity 0.12s ease-out,
+    scale   0.67s var(--spring-bouncy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-navbar-icon,
+  .landing-navbar-glyph,
+  .landing-navbar-indicator {
+    transition-property: color, background-color, box-shadow, opacity;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out;
+  }
+  .landing-navbar-icon:hover,
+  .landing-navbar-icon:focus-visible,
+  .landing-navbar-icon:active,
+  .landing-navbar-icon .landing-navbar-glyph { transform: none !important; }
+  .landing-navbar-indicator,
+  .landing-navbar[data-indicator="shown"] .landing-navbar-indicator { scale: 1 1; }
+  .landing-navbar-tag,
+  .landing-navbar-icon:hover + .landing-navbar-tag,
+  .landing-navbar-icon:focus-visible + .landing-navbar-tag {
+    translate: -50% 0;
+    scale: 1;
+    filter: none;
+    transition: opacity 0.15s ease-out;
+  }
+}

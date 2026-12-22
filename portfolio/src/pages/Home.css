@@ -1,66 +1,183 @@
-/* ── Landing page content (Figma Landing 2217:57984). The sidebar and page shell live in components/Sidebar.css and
-   components/SidebarPage.css. ── */
+/* ── Landing (Figma Portfolio-v4 "Landing" 2506:971, 1648×1024; Main 2509:1391). Every size is a Figma pixel × --lu,
+   one 1648th of the window width (uncapped), so the carousel always shows what the frame does: three whole cards and
+   229 of the fourth's 393. Floored at a 900px-wide window's scale, since narrow layouts aren't designed yet. ── */
+.landing {
+  --lu: max(100vw / 1648, 0.546px);
+}
 
-/* ── Filters: "all · brand · ui/ux" above the works, left-aligned with the left column, 32 above the cards (the
-   works' own gap). They follow the sidebar nav's interactive rows (components/SidebarNav.css): Pixelify Sans, black,
-   50% at rest, 80% on hover, 100% for the active filter, a 0.2s opacity fade, no fills or borders. 16px, the cards'
-   caption size. ── */
-.landing-filters {
+.landing {
+  box-sizing: border-box;
+  height: 100vh;
+  height: 100dvh;
   display: flex;
-  gap: 16px;
-  margin-bottom: 32px;
-}
-
-.landing-filter {
-  appearance: none;
-  padding: 0;
-  border: 0;
-  background: none;
-  font-family: var(--font-pixel-display);
-  font-size: 16px;
-  line-height: normal;
-  color: #000;
-  white-space: nowrap;
-  cursor: pointer;
-  opacity: 0.5;
-  transition: opacity 0.2s ease;
-}
-
-.landing-filter:hover {
-  opacity: 0.8;
-}
-
-.landing-filter--active,
-.landing-filter--active:hover {
-  opacity: 1;
-}
-
-.landing-filter:focus-visible {
-  outline: 1px dashed currentColor;
-  outline-offset: 2px;
-}
-
-/* ── Works (2373:1130) — two 513 columns, 32 apart, centred in Main (filling the 1058 body), 32 between cards. The
-   left column's cards align left and the right column's align right. ── */
-.landing-works {
-  width: 100%;
-  display: flex;
-  align-items: flex-start;
+  flex-direction: column;
   justify-content: center;
-  gap: 32px;
+  gap: calc(61 * var(--lu)); /* carousel y 151 − intro height 90 */
+  /* Main (443 tall) sits at y 243, 95 above centred in the 1024 frame: a 95 bottom pad lifts the centred block there */
+  padding-bottom: calc(95 * var(--lu));
+  overflow: hidden;
 }
 
-.landing-works-col {
-  flex: 0 1 513px;
-  min-width: 0;
+/* While the landing is mounted the document never scrolls, in either direction: every scroll input drives the
+   carousel instead (HorizontalCarousel `captureScroll`). Set on <html> by Home. */
+html.landing-scroll-lock,
+html.landing-scroll-lock body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html.landing-scroll-lock body {
+  touch-action: none; /* swipes are handled by the carousel's Lenis (syncTouch), not the browser */
+}
+
+/* ── Intro (2509:1392): Inter Regular 25.92, phrases and chips 4.86 apart, starting at x 87. The second row starts
+   40 below the first though each row is 48 tall, so rows overlap by 8 (a negative margin, since CSS gap can't go
+   below 0). ── */
+.landing-intro {
+  margin: 0;
+  padding-left: calc(87 * var(--lu));
+  min-height: calc(90 * var(--lu)); /* Figma's frame is 90 tall; its overlapping rows only fill 88 */
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 32px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: calc(25.92 * var(--lu));
+  line-height: normal;
+  color: #000;
 }
 
-.landing-works-col--right {
-  align-items: flex-end;
+.landing-intro-line,
+.landing-intro-phrase {
+  display: flex;
+  align-items: center;
+  gap: calc(4.86 * var(--lu));
+}
+
+.landing-intro-line + .landing-intro-line {
+  margin-top: calc(-8 * var(--lu));
+}
+
+.landing-intro-text {
+  white-space: nowrap;
+}
+
+/* Icon chip (2509:1395): white, radius 11.079, padding 6 around a 36-tall image whose width and crop vary per chip */
+.landing-chip {
+  flex: none;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  padding: calc(6 * var(--lu));
+  border-radius: calc(11.079 * var(--lu));
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 calc(1.108 * var(--lu)) calc(2.216 * var(--lu)) rgba(40, 40, 40, 0.08),
+    0 0 0 calc(1.108 * var(--lu)) rgba(237, 237, 237, 0.1);
+}
+
+/* Hover: a slight lift and tilt, the old work-card logic (±1°, alternating in reading order: chips 1 and 3 lean
+   left, 2 and 4 lean right). The chips are decorative, so clicking does nothing. */
+.landing-intro-phrase:nth-child(odd) .landing-chip:hover {
+  transform: translateY(calc(-3 * var(--lu))) rotate(-1deg);
+}
+
+.landing-intro-phrase:nth-child(even) .landing-chip:hover {
+  transform: translateY(calc(-3 * var(--lu))) rotate(1deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-chip { transition: none; }
+  .landing-intro-phrase .landing-chip:hover { transform: none; }
+}
+
+.landing-chip-image {
+  position: relative;
+  width: calc(36 * var(--lu));
+  height: calc(36 * var(--lu));
+  overflow: hidden;
+}
+
+.landing-chip-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* 2509:1396: 36×36, image overflowing the box as cropped in Figma */
+.landing-chip--seal .landing-chip-image img {
+  left: -0.51%;
+  top: -6.67%;
+  width: 101.03%;
+  height: 106.67%;
+}
+
+/* 2510:1489: 68×36, cover */
+.landing-chip--bull .landing-chip-image {
+  width: calc(68 * var(--lu));
+}
+
+/* 2510:1486: 51×36, image 104.85% wide, 2.31% off the left */
+.landing-chip--capital .landing-chip-image {
+  width: calc(51 * var(--lu));
+}
+
+.landing-chip--capital .landing-chip-image img {
+  left: -2.31%;
+  width: 104.85%;
+}
+
+/* 2510:1483 (horse): 36×36, cover — the base rule */
+
+/* ── Carousel (2509:1407): 393×292 slides, 51 apart, starting at x=87 and running off the right edge. The block
+   padding leaves room for the cards' hover lift inside the clipping scroller. ── */
+.landing-carousel {
+  --carousel-gap: calc(51 * var(--lu));
+  --carousel-inset: calc(87 * var(--lu));
+  /* Room inside the clipping scroller for the hover lift (above) and the name that slides out below the cards;
+     the negative margins keep the cards where Figma puts them */
+  padding-block: calc(24 * var(--lu)) calc(56 * var(--lu));
+  margin-block: calc(-24 * var(--lu)) calc(-56 * var(--lu));
+}
+
+.landing-slide.work-card {
+  --work-card-lift: calc(-8 * var(--lu));
+  --work-card-title-gap: calc(12 * var(--lu));
+  --work-card-title-size: calc(18 * var(--lu));
+}
+
+.landing-slide.work-card {
+  width: calc(393 * var(--lu));
+}
+
+/* Rocket Copilot (2522:77657) is the one wider slide: 473×292 */
+.landing-slide.work-card--rocket {
+  width: calc(473 * var(--lu));
+}
+
+/* Every slide is Figma's 393×292 (Rocket 473×292, below), overriding per-work boxes from the old two-column landing (e.g. Streets Brand
+   System's 513:307), hence the extra class for specificity */
+.landing-slide.work-card .work-card-artwork {
+  aspect-ratio: 393 / 292;
+  border-radius: calc(1.532 * var(--lu));
+  box-shadow: 0 calc(3.064 * var(--lu)) calc(3.064 * var(--lu)) rgba(0, 0, 0, 0.02);
+}
+
+.landing-slide.work-card--rocket .work-card-artwork {
+  aspect-ratio: 473 / 292;
+}
+
+/* Design 4 Access (2510:1518): Figma's lockup is 290 wide and centred; the clip's is 252 at cover and sits 7.6 left
+   of centre, so the media is scaled up 1.15 and nudged right (the purple is baked into the clip edge to edge) */
+.landing-slide.work-card--d4a .work-card-artwork {
+  background: #502c88;
+}
+
+.landing-slide.work-card--d4a .pixel-reveal {
+  transform: translateX(2.2%) scale(1.15);
 }
 
 /* ── Work Card ── */
@@ -77,21 +194,68 @@ a.work-card {
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.work-card:nth-child(odd):hover {
-  transform: translateY(-10px) rotate(-1deg);
+/* Hover (all work cards): the card lifts a little and its case study name slides down from underneath its bottom
+   edge, starting a beat after the lift. Retracting is quicker and has no delay. */
+.work-card {
+  --work-card-lift: -6px;
+  position: relative;
 }
 
-.work-card:nth-child(even):hover {
-  transform: translateY(-10px) rotate(1deg);
+.work-card:hover,
+.work-card:focus-visible {
+  transform: translateY(var(--work-card-lift));
 }
 
-/* Right column mirrors the tilt so diagonal neighbours lean the same way */
-.landing-works-col--right .work-card:nth-child(odd):hover {
-  transform: translateY(-10px) rotate(1deg);
+.work-card-hover-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  padding-top: var(--work-card-title-gap, 10px);
+  overflow: hidden; /* the clip line is the card's bottom edge, so the name appears to come from under the card */
+  pointer-events: none;
 }
 
-.landing-works-col--right .work-card:nth-child(even):hover {
-  transform: translateY(-10px) rotate(-1deg);
+.work-card-hover-title-text {
+  display: block;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: var(--work-card-title-size, 16px);
+  line-height: normal;
+  color: #000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translateY(calc(-100% - var(--work-card-title-gap, 10px)));
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.work-card:hover .work-card-hover-title-text,
+.work-card:focus-visible .work-card-hover-title-text {
+  opacity: 1;
+  transform: translateY(0);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.06s, opacity 0.35s ease 0.06s;
+}
+
+/* The landing's cards keep the old caption visible under the card (two-column layout and /alt), so the hover name
+   only shows where the caption is hidden */
+.work-card:has(.work-card-content) .work-card-hover-title {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-card,
+  .work-card-hover-title-text {
+    transition: opacity 0.2s ease !important;
+  }
+  .work-card:hover,
+  .work-card:focus-visible {
+    transform: none;
+  }
+  .work-card-hover-title-text {
+    transform: none !important;
+  }
 }
 
 /* Every thumbnail is Figma's 513×317, with a faint drop shadow (0/4/4 at 2%) and no inner shadow */
@@ -146,39 +310,9 @@ a.work-card {
   margin: 0;
 }
 
-/* Figma crop (single-clip cards only; a pixel/reveal pair fills the box with cover so its canvas lines up): 113.91% × 106.59%, −6% left, top-anchored */
-.work-card--rocket .work-card-artwork video:not(.pixel-reveal-video) {
-  position: absolute;
-  top: 0;
-  left: -6%;
-  width: 113.91%;
-  height: 106.59%;
-  max-width: none;
-}
-
 /* Figma 2426:51869: this card's artwork is 513×307 in the mockup, 10 shorter than the others */
 .work-card--streets-brand .work-card-artwork {
   aspect-ratio: 513 / 307;
 }
 
-/* Figma Artwork (2373:1133): 513×317 card filled #fafdff, clipping. The phone frame (2373:1134, 311×616,
-   absolute) sits 101px from the left and starts 367px above the card, so only its lower part shows. Both clips
-   (pixel + real) have the #fafdff fill baked in, so the reveal's tiles blend into the card. */
-.work-card--findy .work-card-artwork {
-  background: #fafdff;
-}
 
-.work-card--findy .work-card-media {
-  position: absolute;
-  left: 19.69%;   /* 101 of 513 */
-  top: -115.77%;  /* −367 of 317 */
-  width: 60.62%;  /* 311 of 513 */
-  aspect-ratio: 311 / 616;
-  overflow: hidden;
-}
-
-/* ── Responsive ── */
-@media (max-width: 900px) {
-  .landing-works { flex-direction: column; gap: 32px; }
-  .landing-works-col { width: 100%; flex: none; }
-}

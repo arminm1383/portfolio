@@ -97,6 +97,9 @@ function cubicBezierEase(t: number, x1: number, y1: number, x2: number, y2: numb
 const EASE_X1 = 0.76, EASE_Y1 = 0, EASE_X2 = 0.24, EASE_Y2 = 1
 const SCROLL_DURATION = 650
 
+// Hero: the landing card's Rocket summary clip (rocket-work-summary-v4) re-cut for the 900×450 hero (2:1): 1540×952
+// cropped 91px top and bottom to 1540×770 (only the scrolling contract runs past the edges; the icon, button and answer
+// card stay whole), never upscaled, so 1.71x the box: the 1540-wide source is the ceiling
 const HERO_CLIP: LoopVideoSource = { webm: rocketHeroWebm, mp4: rocketHeroMp4, poster: rocketHeroPoster }
 const CHART_CLIP: LoopVideoSource = { webm: rocketChartWebm, mp4: rocketChartMp4, poster: rocketChartPoster }
 const VERSION_HISTORY_CLIP: LoopVideoSource = { webm: rocketVersionHistoryWebm, mp4: rocketVersionHistoryMp4, poster: rocketVersionHistoryPoster }

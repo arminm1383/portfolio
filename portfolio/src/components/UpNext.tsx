@@ -1,17 +1,20 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import LoopVideo from './LoopVideo'
 import PixelRevealMedia from './PixelRevealMedia'
 import { WORKS, upNextAfter, cursorFor, type Work, type WorkKey } from '../lib/works'
 
 // "Up Next": the two works after this case study in the landing's reading order (lib/works.ts), as the landing shows
-// them: the pixel clip that depixelizes into the real one on hover (or the still), the same title and subtext, and the
+// them: the pixel clip that depixelizes into the real one on hover (or a single clip, or the still), the same title and subtext, and the
 // same link and cursor (case study, devpost, or coming soon).
 function UpNextCard({ work }: { work: WorkKey }) {
   const w: Work = WORKS[work]
   const [hovered, setHovered] = useState(false)
   const media = w.video && w.pixelVideo
     ? <PixelRevealMedia pixel={w.pixelVideo} actual={w.video} revealed={hovered} label={w.alt} />
-    : <img src={w.artwork} alt={w.alt} decoding="async" draggable={false} />
+    : w.video
+      ? <LoopVideo src={w.video} label={w.alt} />
+      : <img src={w.artwork} alt={w.alt} decoding="async" draggable={false} />
 
   const props = {
     className: `rl-upnext-card rl-upnext-card--${work}`,
@@ -22,7 +25,7 @@ function UpNextCard({ work }: { work: WorkKey }) {
   const content = (
     <>
       <div className="rl-upnext-artwork">
-        {w.framed ? <div className="rl-upnext-media">{media}</div> : media}
+        {media}
       </div>
       <div>
         <p className="rl-upnext-title">{w.title}</p>

@@ -10,7 +10,7 @@
   overflow: hidden;
   background: #000;
   color: #fff;
-  font-family: var(--font-pixel-display);
+  font-family: var(--font-body);
   /* Content sizes off the screen itself: --ds-u is 1px of a 321×241 Figma screen frame (268×200 is the same 4:3) */
   container-type: size;
   --ds-u: calc(100cqw / 321);

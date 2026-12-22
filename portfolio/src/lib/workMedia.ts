@@ -72,7 +72,22 @@ export const STREETS_BRAND_VIDEO: LoopVideoSource = { webm: streetsBrandWebm, mp
 export const STREETS_BRAND_PIXEL_VIDEO: LoopVideoSource = { webm: streetsBrandPixelWebm, mp4: streetsBrandPixelMp4, poster: streetsBrandPixelPoster }
 
 
+// Findy's landing-carousel clip (Figma 2509:1412): the cyan/periwinkle gradient loop with the Apple | accessibility
+// lockup baked in. 1038×584 = 2x the 393×292 box after cover, 30fps, 8s, tagged BT.709. Used by the carousel and Up Next.
+import findyLoopMp4    from '../assets/images/findy-work-loop.mp4'
+import findyLoopWebm   from '../assets/images/findy-work-loop.webm'
+import findyLoopPoster from '../assets/images/findy-work-loop-poster.jpg'
+export const FINDY_LOOP_VIDEO: LoopVideoSource = { webm: findyLoopWebm, mp4: findyLoopMp4, poster: findyLoopPoster }
+
+// Rocket Copilot summary (Figma 2522:77657, the carousel's 473×292 slot): one clip, no pixel reveal.
+// 946×584 = 2x the box, 30fps, 13.27s, tagged BT.709. Used by the carousel and Up Next.
+import rocketSummaryMp4    from '../assets/images/rocket-work-summary.mp4'
+import rocketSummaryWebm   from '../assets/images/rocket-work-summary.webm'
+import rocketSummaryPoster from '../assets/images/rocket-work-summary-poster.jpg'
+export const ROCKET_SUMMARY_VIDEO: LoopVideoSource = { webm: rocketSummaryWebm, mp4: rocketSummaryMp4, poster: rocketSummaryPoster }
+
 export const ALL_WORK_POSTERS = [
-  streetsPixelPoster, rocketPixelPoster, mementoPixelPoster, findyPixelPoster, d4aPixelPoster, auraPixelPoster, streetsBrandPixelPoster,
-  streetsPoster, mementoPoster, rocketPoster, findyPoster, d4aPoster, auraPoster, streetsBrandPoster,
+  streetsPixelPoster, rocketPixelPoster, mementoPixelPoster, findyPixelPoster, d4aPixelPoster, auraPixelPoster,
+  streetsPoster, mementoPoster, rocketPoster, findyPoster, d4aPoster, auraPoster,
+  findyLoopPoster, rocketSummaryPoster,
 ]
