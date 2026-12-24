@@ -112,19 +112,21 @@ function TabPanel({ tab, closing, onClosed }: { tab: TabKey; closing: boolean; o
           <div className="landing-tab-photo-columns">
             {PLAY_COLUMNS.map(col => (
               <div key={col.w} className="landing-tab-photo-column" style={{ width: lu(col.w) }}>
-                {col.items.map(it => it.kind === 'sprite' ? (
-                  <div key={it.src} className="landing-tab-sprite">
-                    <div className="landing-tab-sprite-card">
-                      <img src={it.src} alt={it.alt} decoding="async" draggable={false} />
-                    </div>
-                  </div>
-                ) : (
+                {col.items.map(it => (
                   <figure key={it.caption} className="landing-tab-photo" style={{ gap: lu(it.gap) }}>
-                    <LoopVideo
-                      src={it.video}
-                      className={`landing-tab-video${it.square ? ' landing-tab-video--square' : ''}`}
-                      style={{ height: lu(it.h) }}
-                    />
+                    {it.kind === 'sprite' ? (
+                      <div className="landing-tab-sprite">
+                        <div className="landing-tab-sprite-card">
+                          <img src={it.src} alt={it.alt} decoding="async" draggable={false} />
+                        </div>
+                      </div>
+                    ) : (
+                      <LoopVideo
+                        src={it.video}
+                        className={`landing-tab-video${it.square ? ' landing-tab-video--square' : ''}`}
+                        style={{ height: lu(it.h) }}
+                      />
+                    )}
                     <figcaption>
                       <span>{it.caption}</span>
                       <span className="landing-tab-photo-date">{it.date}</span>

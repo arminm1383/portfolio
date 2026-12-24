@@ -55,11 +55,12 @@ export const WORKS = {
 export type WorkKey = keyof typeof WORKS
 
 // The landing's two columns, top to bottom (Figma works 2451:29375)
-// Streets Brand System is disabled: its WORKS entry stays (its page still compiles) but it is in no column, so it
-// shows in neither the carousel nor any Up Next. Memento and Aura swapped columns to keep Figma's reading order
+// Streets Brand System and Aura (removed 2026-12-23, its slot was after Memento in the right column) are disabled:
+// their WORKS entries stay (their pages still compile) but they are in no column, so they show in neither the carousel
+// nor any Up Next
 export const LANDING_COLUMNS: [WorkKey[], WorkKey[]] = [
   ['rocket', 'streets', 'memento'],
-  ['findy', 'd4a', 'aura'],
+  ['findy', 'd4a'],
 ]
 
 // Reading order: across each row, left then right

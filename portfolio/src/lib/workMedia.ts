@@ -39,5 +39,5 @@ export const ROCKET_SUMMARY_VIDEO: LoopVideoSource = { webm: rocketSummaryWebm, 
 export const D4A_VIDEO: LoopVideoSource = { webm: d4aWebm, mp4: d4aMp4, poster: d4aPoster }
 
 export const ALL_WORK_POSTERS = [
-  streetsPoster, mementoPoster, auraPoster, findyLoopPoster, rocketSummaryPoster, d4aPoster,
+  streetsPoster, mementoPoster, findyLoopPoster, rocketSummaryPoster, d4aPoster, // Aura is off the landing for now
 ]

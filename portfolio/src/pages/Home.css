@@ -348,3 +348,12 @@ a.work-card {
 }
 
 
+
+/* Streets (Figma Artwork 2522:77655): the whole clip stays in view, fitted (not cropped) over Figma's #f3f0f3 fill,
+   which matches the clip's own background, so the letterbox reads as part of it. Up Next and the case-study hero
+   show it the same way */
+.work-card--streets .work-card-artwork video {
+  object-fit: contain;
+  object-position: center;
+  background: #f4f2f5;
+}

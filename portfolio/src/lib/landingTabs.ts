@@ -80,14 +80,14 @@ export const ABOUT_COLUMNS: { w: number; photos: TabPhoto[] }[] = [
 
 // Play (2542:1144, photos 2554:1398): the same grid with the columns reversed (264 / 326 / 228), every tile a looping
 // clip (WebM + MP4 + poster at 2x its box, Figma's crop baked in), plus the old landing sprite gif in a white card on
-// #f7f7f5 (2560:99021, no caption). `square`: the clip has no corner radius (Figma's 0-radius "Gif Container")
+// #f7f7f5 (2574:61682, captioned "me x pokemon"). `square`: the clip has no corner radius (Figma's 0-radius "Gif Container")
 export type PlayItem =
   | { kind: 'video'; video: LoopVideoSource; caption: string; date: string; h: number; gap: number; square?: boolean }
-  | { kind: 'sprite'; src: string; alt: string }
+  | { kind: 'sprite'; src: string; alt: string; caption: string; date: string; gap: number }
 export const PLAY_COLUMNS: { w: number; items: PlayItem[] }[] = [
   { w: 264, items: [
     { kind: 'video', video: { webm: ipodWebm, mp4: ipodMp4, poster: ipodPoster }, caption: 'ipod widget', date: '12.2026', h: 202, gap: 10 },
-    { kind: 'sprite', src: sprites, alt: 'pixel-art me running beside a growlithe' },
+    { kind: 'video', video: { webm: findyWebm, mp4: findyMp4, poster: findyPoster }, caption: 'findy animation', date: '10.2026', h: 128, gap: 10 },
     { kind: 'video', video: { webm: archivedWebm, mp4: archivedMp4, poster: archivedPoster }, caption: 'archived portfolio intro', date: '08.2026', h: 114, gap: 11 },
   ] },
   { w: 326, items: [
@@ -97,7 +97,7 @@ export const PLAY_COLUMNS: { w: number; items: PlayItem[] }[] = [
   { w: 228, items: [
     { kind: 'video', video: { webm: pitchWebm, mp4: pitchMp4, poster: pitchPoster }, caption: 'civic by design designathon', date: '10.2026', h: 128, gap: 10 },
     { kind: 'video', video: { webm: auraWebm, mp4: auraMp4, poster: auraPoster }, caption: 'aura radar chart', date: '04.2026', h: 169, gap: 10, square: true },
-    { kind: 'video', video: { webm: findyWebm, mp4: findyMp4, poster: findyPoster }, caption: 'findy animation', date: '10.2026', h: 128, gap: 10 },
+    { kind: 'sprite', src: sprites, alt: 'pixel-art me running beside a growlithe', caption: 'me x pokemon', date: '09.2026', gap: 10 },
   ] },
 ]
 

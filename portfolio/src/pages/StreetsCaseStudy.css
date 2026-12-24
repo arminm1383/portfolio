@@ -8,13 +8,13 @@
 /* Sidebar tabs scroll a section so its label lands level with BACK (y=100): 100 − the section's 56px padding */
 .fcs-page--streets .fcs-section[id] { scroll-margin-top: calc(var(--case-pad-y) - var(--case-section-gap)); }
 
-/* ── Header hero: 779×450, radius 12, the Streets clip ── */
+/* ── Header hero: 779×450, radius 12, the Streets clip, fitted whole over #f4f2f5 as on the landing card ── */
 .scs-hero {
   width: 779px;
   max-width: 100%;
   aspect-ratio: 779 / 450;
   border-radius: var(--radius-md);
-  background: #f4f4f3;
+  background: #f4f2f5;
   overflow: hidden;
 }
 
@@ -22,7 +22,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 /* Background: the role icons are the shared Material Symbols SVGs recoloured to Figma's green (#14651b) */

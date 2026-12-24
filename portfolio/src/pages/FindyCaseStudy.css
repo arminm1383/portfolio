@@ -1559,8 +1559,6 @@
 
 .fcs-numbered-card-num {
   display: block;
-  position: sticky;
-  top: 16px;
   font-family: var(--font-heading);
   font-size: 32px;
   font-weight: 700;
@@ -2468,4 +2466,19 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Bands = the clip's own background as Chrome renders it (#f4f2f5), not Figma's #f3f0f3, which showed as a seam */
+.rl-upnext-card--streets .rl-upnext-artwork > video {
+  object-fit: contain;
+  background: #f4f2f5;
+}
+
+/* Design 4 Access framed as on the landing card (Home.css): lockup scaled up and nudged right */
+.rl-upnext-card--d4a .rl-upnext-artwork {
+  background: #502c88;
+}
+
+.rl-upnext-card--d4a .rl-upnext-artwork > video {
+  transform: translateX(2.2%) scale(1.15);
 }
