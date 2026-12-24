@@ -1,9 +1,9 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import Home from './pages/Home'
-import About from './pages/About'
 import Art from './pages/Art'
-import Play from './pages/Play'
+import TabPage from './pages/TabPage'
+import LandingLayout from './components/LandingLayout'
 import HomeAlt from './pages/HomeAlt'
 import CaseStudy from './pages/CaseStudy'
 import FindyCaseStudy from './pages/FindyCaseStudy'
@@ -51,10 +51,13 @@ export default function App() {
       <RouteTitle />
       <CustomCursor />
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
+        {/* The landing, About and Play share the fixed breadcrumb and navbar (LandingLayout) */}
+        <Route element={<LandingLayout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<TabPage key="about" tab="about" />} />
+          <Route path="/play" element={<TabPage key="play" tab="play" />} />
+        </Route>
         <Route path="/art" element={<Art />} />
-        <Route path="/play" element={<Play />} />
         <Route path="/alt" element={<HomeAlt />} />
         {/* No works index page: /work goes back to the landing, where the works are */}
         <Route path="/work" element={<Navigate to="/" replace />} />

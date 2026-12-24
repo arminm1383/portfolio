@@ -31,12 +31,12 @@ html.landing-scroll-lock body {
   touch-action: none; /* swipes are handled by the carousel's Lenis (syncTouch), not the browser */
 }
 
-/* ── Intro (2509:1392): Inter Regular 25.92, phrases and chips 4.86 apart, starting at x 87. The second row starts
+/* ── Intro (2509:1392): Inter Regular 25.92, phrases and chips 4.86 apart, starting at x 120 (Main 2509:1391 moved from 87 on 2026-12-24). The second row starts
    40 below the first though each row is 48 tall, so rows overlap by 8 (a negative margin, since CSS gap can't go
    below 0). ── */
 .landing-intro {
   margin: 0;
-  padding-left: calc(87 * var(--lu));
+  padding-left: calc(120 * var(--lu));
   min-height: calc(90 * var(--lu)); /* Figma's frame is 90 tall; its overlapping rows only fill 88 */
   display: flex;
   flex-direction: column;
@@ -164,11 +164,11 @@ html.landing-scroll-lock body {
   width: calc(27 * var(--lu));
 }
 
-/* ── Carousel (2509:1407): 393×292 slides, 51 apart, starting at x=87 and running off the right edge. The block
+/* ── Carousel (2509:1407): 393×292 slides, 51 apart, starting at x=120 and running off the right edge. The block
    padding leaves room for the cards' hover lift inside the clipping scroller. ── */
 .landing-carousel {
   --carousel-gap: calc(51 * var(--lu));
-  --carousel-inset: calc(87 * var(--lu));
+  --carousel-inset: calc(120 * var(--lu));
   /* Room inside the clipping scroller for the hover lift (above) and the name that slides out below the cards;
      the negative margins keep the cards where Figma puts them */
   padding-block: calc(24 * var(--lu)) calc(56 * var(--lu));

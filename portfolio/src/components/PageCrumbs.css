@@ -1,0 +1,113 @@
+/* ── Breadcrumb (Figma Home 2586:61796, About 2586:61807, Play 2586:62018; components/PageCrumbs.tsx). Sizes are
+   Figma px × --lu, the landing's width-based unit. One fixed spot on every page: x 120 (the landing's Main), a 40-tall
+   row from y 55 (the Play frame's row and the Home frame's top). The three frames disagree (About's row sits at
+   (115, 63), Play's at (67, 55), Home's chip-less 14-tall row at (120, 55)); since it must never move between pages,
+   it keeps the 40 row everywhere, so on the landing "home" sits 13 lower than the Home frame draws it. ── */
+.page-crumbs {
+  --lu: max(100vw / 1648, 0.546px);
+  --spring-snappy: linear(0, 0.001, 0.044, 0.130, 0.240, 0.362, 0.484, 0.599, 0.703, 0.793, 0.868, 0.928, 0.974, 1.008, 1.031, 1.045, 1.052, 1.055, 1.053, 1.049, 1.043, 1.036, 1.029, 1.023, 1.017, 1.012, 1.008, 1.005, 1.002, 1.000, 0.999, 0.998, 0.997, 0.997, 0.997, 0.997, 0.998, 0.998, 0.998, 0.999, 0.999, 0.999, 1.000, 1.000, 1.000, 1);
+  position: fixed;
+  top: calc(55 * var(--lu));
+  left: calc(120 * var(--lu));
+  z-index: 10;
+  height: calc(40 * var(--lu));
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--lu));
+  font-family: var(--font-body);
+}
+
+.page-crumbs-root,
+.page-crumbs-label {
+  font-size: calc(14 * var(--lu));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.page-crumbs-root {
+  width: calc(39 * var(--lu)); /* Figma's text box (auto width rounds up), so the chip lands at Figma's x */
+  color: #a1a1a1;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a.page-crumbs-root:hover,
+a.page-crumbs-root:focus-visible {
+  color: #282828;
+}
+
+/* 14×14 box around the 15×15 chevron, centred */
+.page-crumbs-sep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(14 * var(--lu));
+  height: calc(14 * var(--lu));
+}
+
+.page-crumbs-sep img {
+  flex: none;
+  width: calc(15 * var(--lu));
+  height: calc(15 * var(--lu));
+}
+
+/* Page chip (2586:61813 / 2586:62023): #f3f3f3, padding 8, radius 8, gap 3. It springs out of the chevron (origin at
+   its left edge) and folds back into it, like the navbar tags */
+.page-crumbs-chip {
+  display: flex;
+  align-items: center;
+  gap: calc(3 * var(--lu));
+  padding: calc(8 * var(--lu));
+  border-radius: calc(8 * var(--lu));
+  background: #f3f3f3;
+  text-decoration: none;
+  transform-origin: 0 50%;
+  animation: page-crumbs-chip-in 0.51s var(--spring-snappy) both;
+}
+
+.page-crumbs-chip--leaving {
+  pointer-events: none;
+  animation: page-crumbs-chip-out 0.16s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+@keyframes page-crumbs-chip-in {
+  from { opacity: 0; transform: translateX(calc(-6 * var(--lu))) scale(0.92); filter: blur(2px); }
+  40% { opacity: 1; filter: blur(0); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@keyframes page-crumbs-chip-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateX(calc(-6 * var(--lu))) scale(0.92); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes page-crumbs-chip-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes page-crumbs-chip-out { from { opacity: 1; } to { opacity: 0; } }
+}
+
+/* Half an intro chip: white, padding 3, radius 5.54, the page's 18×18 icon */
+.page-crumbs-icon {
+  display: flex;
+  padding: calc(3 * var(--lu));
+  border-radius: calc(5.54 * var(--lu));
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 calc(0.554 * var(--lu)) calc(1.108 * var(--lu)) rgba(40, 40, 40, 0.08),
+    0 0 0 calc(0.554 * var(--lu)) rgba(237, 237, 237, 0.1);
+}
+
+.page-crumbs-icon img {
+  display: block;
+  width: calc(18 * var(--lu));
+  height: calc(18 * var(--lu));
+  object-fit: cover;
+}
+
+.page-crumbs-label {
+  padding: 0 calc(2 * var(--lu));
+  color: #282828;
+  font-feature-settings: 'salt' 1;
+}

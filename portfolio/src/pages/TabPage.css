@@ -1,0 +1,129 @@
+/* ── About (Figma 2542:962) and Play (2542:1107) pages, pages/TabPage.tsx. Sizes are Figma px × --lu, the landing's
+   width-based unit. The breadcrumb (components/PageCrumbs.css) is fixed at (120, 55); the bio sits 32 under its 40
+   row and is fixed with it, and the grid starts level with the row's top at each frame's x (`--grid-x`: About 404,
+   Play 454) and scrolls with the page. The 149 below it is the About frame's (grid bottom 875 of 1024), so the last
+   row clears the navbar. Both frames place the sidebar left of 120 (About 115, Play 67); it follows the breadcrumb
+   here, since that never moves. ── */
+.tab-page {
+  --lu: max(100vw / 1648, 0.546px);
+  box-sizing: border-box;
+  min-height: 100dvh;
+  padding: calc(55 * var(--lu)) 0 calc(149 * var(--lu)) calc(var(--grid-x) * var(--lu));
+  font-family: var(--font-body);
+}
+
+.tab-page-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Bio: Open Sans 12 on Figma's 16 lines (About's 9 lines are 144 tall); its two paragraphs are a blank line apart */
+.tab-page-bio {
+  position: fixed;
+  top: calc(127 * var(--lu));
+  left: calc(120 * var(--lu));
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--lu));
+}
+
+.tab-page-bio p {
+  margin: 0;
+  font-size: calc(12 * var(--lu));
+  line-height: calc(16 * var(--lu));
+  color: #000;
+}
+
+/* Grid (2586:61821 / 2586:61903): three columns 14 apart, photos 16 apart */
+.tab-page-grid {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(14 * var(--lu));
+}
+
+.tab-page-column {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--lu));
+}
+
+.tab-page-photo {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.tab-page-photo img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  border-radius: calc(1.6 * var(--lu));
+  user-select: none;
+}
+
+/* Caption: Open Sans 9.6, the place left, the date right */
+.tab-page-photo figcaption {
+  display: flex;
+  align-items: flex-start;
+  font-size: calc(9.6 * var(--lu));
+  line-height: 1.362;
+  color: #000;
+}
+
+.tab-page-photo figcaption span:first-child {
+  white-space: nowrap;
+}
+
+.tab-page-date {
+  flex: 1 0 0;
+  text-align: right;
+}
+
+/* Play clips (2554:1398): cover-filled at their Figma heights, the photos' 1.6 radius; the aura clip fills a
+   0-radius "Gif Container" in Figma, so it stays square */
+.tab-page-video {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  border-radius: calc(1.6 * var(--lu));
+  background: #f7f7f5;
+}
+
+.tab-page-video--square {
+  border-radius: 0;
+}
+
+/* Sprite tile (2574:61683): #f7f7f5, 135.72 tall with 12 top and bottom, the white radius-10.08 card
+   (174.72×111.72, 0/3.36/3.36 shadow at 8%) centred. The gif is the old landing one (248×150), cover-fitted */
+.tab-page-sprite {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(135.72 * var(--lu));
+  padding: calc(12 * var(--lu)) 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #f7f7f5;
+}
+
+.tab-page-sprite-card {
+  width: calc(174.72 * var(--lu));
+  height: calc(111.72 * var(--lu));
+  border-radius: calc(10.08 * var(--lu));
+  background: #fff;
+  box-shadow: 0 calc(3.36 * var(--lu)) calc(3.36 * var(--lu)) rgba(0, 0, 0, 0.08);
+}
+
+.tab-page-sprite-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: calc(10.08 * var(--lu));
+  user-select: none;
+}

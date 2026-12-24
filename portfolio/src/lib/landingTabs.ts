@@ -1,4 +1,5 @@
-// Landing tabs (Figma About 2542:962, Play 2542:1107): content for components/LandingTab.tsx
+// About and Play pages (Figma About 2542:962, Play 2542:1107): content for pages/TabPage.tsx and the breadcrumb
+// (components/PageCrumbs.tsx)
 import photoAnteater    from '../assets/images/about-photo-anteater.jpg'
 import photoFilet       from '../assets/images/about-photo-filet.jpg'
 import photoLucas       from '../assets/images/about-photo-lucas.jpg'
@@ -10,7 +11,7 @@ import photoFruit       from '../assets/images/about-photo-fruit.jpg'
 import photoMonet       from '../assets/images/about-photo-monet.jpg'
 import sprites          from '../assets/images/landing-sprites.gif'
 import starChip         from '../assets/images/landing-tab-star.png'
-import sealChip         from '../assets/images/landing-tab-seal.png'
+import lionChip         from '../assets/images/landing-tab-lion.png'
 import type { LoopVideoSource } from '../components/LoopVideo'
 import ipodWebm         from '../assets/images/play-ipod-widget.webm'
 import ipodMp4          from '../assets/images/play-ipod-widget.mp4'
@@ -37,26 +38,33 @@ import findyPoster      from '../assets/images/play-findy-animation-poster.jpg'
 
 export type TabKey = 'about' | 'play'
 
-// The navbar icon each tab opens from and closes back into (LandingNavbar's `landing-navbar-icon--<key>`)
-export const ICON_FOR: Record<TabKey, string> = { about: 'user-star', play: 'dices' }
-
-// Figma About (2542:962) and Play (2542:1144): a breadcrumb, a short bio and three columns of photos / clips
-// Breadcrumb chip icon (2542:1035 / 2542:1152): About shows the blue evil-eye star (cover-cropped), Play the stone
-// relief seal (Figma crops it 106.67% tall, 6.67% above, hence its bottom-anchored focus)
-export const TABS: Record<TabKey, { label: string; bio: string; icon: string; iconFocus: string }> = {
+// Figma About (2542:962) and Play (2542:1107): a breadcrumb chip, a short bio and three columns of photos / clips.
+// Chip icons (2586:61815 / 2586:62025): About the blue evil-eye star, Play the stone lion relief (Figma's crop baked in,
+// 72×72 = 4x the 18 box). `bioWidth` / `gridX`: each frame's bio width and photo-grid x (Figma px)
+export const TABS: Record<TabKey, { label: string; path: string; bio: string[]; bioWidth: number; gridX: number; icon: string }> = {
   about: {
-    label: 'About Me',
-    bio: 'from the stories 6-year-old me used to doodle in my journal to the design stories i now inspire my audience to connect with, i’ve always been a storyteller; i carry that with me in every conversation, moment, and thoughts that define my story.',
+    label: 'about me',
+    path: '/about',
+    bio: [
+      'from the stories 6-year-old me used to doodle in my journal to the design stories i now inspire my audience to connect with, i’ve always been a storyteller',
+      'i carry that with me in every conversation, moment, and thoughts that define my story.',
+    ],
+    bioWidth: 185,
+    gridX: 404,
     icon: starChip,
-    iconFocus: '50% 50%',
   },
   play: {
-    label: 'Play',
-    bio: 'just some of the little sparks of curiosity i’ve been imagining and building',
-    icon: sealChip,
-    iconFocus: '50% 100%',
+    label: 'play',
+    path: '/play',
+    bio: ['just some of the little sparks of curiosity i’ve been imagining and building'],
+    bioWidth: 286,
+    gridX: 454,
+    icon: lionChip,
   },
 }
+
+export const tabForPath = (pathname: string): TabKey | null =>
+  (Object.keys(TABS) as TabKey[]).find(k => TABS[k].path === pathname.replace(/\/+$/, '')) ?? null
 
 // `h`: the photo's Figma height (columns are 228 / 326 / 264 wide); `gap`: photo to caption; `focus`: the Figma crop
 export type TabPhoto = { src: string; caption: string; date: string; h: number; gap: number; focus?: string }

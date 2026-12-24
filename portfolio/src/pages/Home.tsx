@@ -2,10 +2,8 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type R
 import { Link } from 'react-router-dom'
 import './Home.css'
 import HorizontalCarousel from '../components/HorizontalCarousel'
-import LandingNavbar from '../components/LandingNavbar'
-import LandingTabs from '../components/LandingTab'
 import ArtifactCard from '../components/ArtifactCard'
-import { preloadTabImages, type TabKey } from '../lib/landingTabs'
+import { preloadTabImages } from '../lib/landingTabs'
 import LoopVideo, { type LoopVideoSource } from '../components/LoopVideo'
 import { registerPageImages } from '../lib/pageAssets'
 import { useStagedReveal } from '../lib/pageReady'
@@ -171,29 +169,22 @@ function BullChip({ src, open, onToggle, chipRef }: {
 }
 
 export default function Home() {
-  // The navbar's About / Play tab (components/LandingTab.tsx); its icon again, Home, a press outside or Escape closes it
-  const [tab, setTab] = useState<TabKey | null>(null)
-  // The bull chip's card (components/ArtifactCard.tsx); opening a tab closes it
+  // The bull chip's card (components/ArtifactCard.tsx)
   const [bullOpen, setBullOpen] = useState(false)
   const bullChip = useRef<HTMLButtonElement>(null)
-  const selectTab = (next: TabKey | null) => {
-    setTab(next)
-    if (next) setBullOpen(false)
-  }
 
-  // Entrance: once everything has loaded, the intro fades up first, then the carousel and navbar follow just after
+  // Entrance: once everything has loaded, the intro fades up first, then the carousel just after (the breadcrumb and
+  // navbar belong to components/LandingLayout.tsx, which fades them in on first load)
   useStagedReveal([
     { selector: '.landing-intro', at: 0, duration: 0.55, rise: 8 },
     { selector: '.landing-carousel', at: 0.18, duration: 0.6, rise: 12 },
-    // The navbar is centred with a CSS translateX, so it only fades (a GSAP y would take over its transform)
-    { selector: '.landing-navbar', at: 0.18, duration: 0.6 },
   ])
 
   useEffect(() => {
     const root = document.documentElement
     window.scrollTo(0, 0)
     root.classList.add('landing-scroll-lock')
-    // Warm the tabs' photos and the bull card's views once the landing is idle, so neither pops in when opened
+    // Warm the About / Play media and the bull card's views once the landing is idle, so neither pops in when opened
     const preload = () => {
       preloadTabImages()
       new Image().src = bullViews
@@ -227,7 +218,7 @@ export default function Home() {
         </h1>
         {/* Fixed to the viewport, but placed right after the intro so Tab goes from the bull chip into its card */}
         <ArtifactCard id={BULL_CARD_ID} open={bullOpen} anchor={bullChip} onDismiss={() => setBullOpen(false)} />
-        <HorizontalCarousel className="landing-carousel" label="Selected work" captureScroll paused={tab !== null}>
+        <HorizontalCarousel className="landing-carousel" label="Selected work" captureScroll>
           {CAROUSEL_WORKS.map(key => {
             const { title, description, alt, ...w } = WORKS[key]
             return (
@@ -244,8 +235,6 @@ export default function Home() {
           })}
         </HorizontalCarousel>
       </main>
-      <LandingTabs open={tab} onDismiss={() => setTab(null)} />
-      <LandingNavbar openTab={tab} onSelect={selectTab} />
     </>
   )
 }
