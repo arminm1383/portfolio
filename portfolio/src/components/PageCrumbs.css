@@ -111,3 +111,21 @@ a.page-crumbs-root:focus-visible {
   color: #282828;
   font-feature-settings: 'salt' 1;
 }
+
+/* design 4 access: the AccessComputing lockup in a 42×18 clip (Figma 2594:78416), drawn 44.25×16.75 at (−1, 1) */
+.page-crumbs-icon-wide {
+  position: relative;
+  display: block;
+  width: calc(42 * var(--lu));
+  height: calc(18 * var(--lu));
+  overflow: hidden;
+}
+
+.page-crumbs-icon .page-crumbs-icon-wide img {
+  position: absolute;
+  left: calc(-1 * var(--lu));
+  top: calc(1 * var(--lu));
+  width: calc(44.25 * var(--lu));
+  height: calc(16.75 * var(--lu));
+  max-width: none;
+}

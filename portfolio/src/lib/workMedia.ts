@@ -26,9 +26,6 @@ import rocketSummaryMp4    from '../assets/images/rocket-work-summary.mp4'
 import rocketSummaryWebm   from '../assets/images/rocket-work-summary.webm'
 import rocketSummaryPoster from '../assets/images/rocket-work-summary-poster.jpg'
 // Design 4 Access: the UW + AccessComputing lockup animating in on #502c88, 1026×634, 30fps, 3.2s, tagged BT.709
-import d4aMp4    from '../assets/images/d4a-work.mp4'
-import d4aWebm   from '../assets/images/d4a-work.webm'
-import d4aPoster from '../assets/images/d4a-work-poster.jpg'
 
 export const STREETS_VIDEO: LoopVideoSource = { webm: streetsWebm, mp4: streetsMp4, poster: streetsPoster }
 export const MEMENTO_VIDEO: LoopVideoSource = { webm: mementoWebm, mp4: mementoMp4, poster: mementoPoster }
@@ -36,8 +33,7 @@ export const AURA_VIDEO: LoopVideoSource = { webm: auraWebm, mp4: auraMp4, poste
 export const STREETS_BRAND_VIDEO: LoopVideoSource = { webm: streetsBrandWebm, mp4: streetsBrandMp4, poster: streetsBrandPoster }
 export const FINDY_LOOP_VIDEO: LoopVideoSource = { webm: findyLoopWebm, mp4: findyLoopMp4, poster: findyLoopPoster }
 export const ROCKET_SUMMARY_VIDEO: LoopVideoSource = { webm: rocketSummaryWebm, mp4: rocketSummaryMp4, poster: rocketSummaryPoster }
-export const D4A_VIDEO: LoopVideoSource = { webm: d4aWebm, mp4: d4aMp4, poster: d4aPoster }
 
 export const ALL_WORK_POSTERS = [
-  streetsPoster, mementoPoster, findyLoopPoster, rocketSummaryPoster, d4aPoster, // Aura is off the landing for now
+  streetsPoster, mementoPoster, findyLoopPoster, rocketSummaryPoster, // Aura is off the landing for now
 ]

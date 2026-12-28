@@ -25,8 +25,8 @@
   color: #000;
 }
 
-/* 2561:99035: the statue, 155×96, centred against the label column. A turntable (ArtifactCard.tsx): 4 stacked views from one sprite (4 × 310×192,
-   Figma's crop baked in), one shown at a time. A step cuts straight to the new view while the old one fades out under
+/* 2561:99035: the statue, 155×96, centred against the label column. A turntable (ArtifactCard.tsx): stacked views from one sprite
+   (--frames × 310×192, lib/artifacts.ts), one shown at a time. A step cuts straight to the new view while the old one fades out under
    it in 0.14s, so the turn reads as discrete positions with only a trace of motion between them. */
 .artifact-card-media {
   position: relative;
@@ -55,8 +55,8 @@
   position: absolute;
   inset: 0;
   background-repeat: no-repeat;
-  background-size: 400% 100%;
-  background-position: calc(var(--frame) * 100% / 3) 0;
+  background-size: calc(var(--frames) * 100%) 100%;
+  background-position: calc(var(--frame) * 100% / (var(--frames) - 1)) 0;
   opacity: 0;
   pointer-events: none;
 }
@@ -157,12 +157,16 @@
   transition: background-color 0.15s ease, transform 0.2s cubic-bezier(0.2, 0, 0, 1);
 }
 
-.artifact-card-source:hover {
+.artifact-card-source--placeholder {
+  cursor: default;
+}
+
+.artifact-card-source:not(.artifact-card-source--placeholder):hover {
   background: #d8d8d8;
   transform: translateY(calc(-1 * var(--lu)));
 }
 
-.artifact-card-source:active {
+.artifact-card-source:not(.artifact-card-source--placeholder):active {
   transform: scale(0.96);
 }
 
@@ -202,6 +206,11 @@
   top: calc(0.887 * var(--lu) - 8.226 * var(--lu) * 0.0324);
   width: calc(7.5 * var(--lu) * 1.1194);
   height: calc(8.226 * var(--lu) * 1.0529);
+}
+
+/* Sources not chosen yet: a plain dot where the mark goes */
+.artifact-card-source-icon--placeholder {
+  background: #c4c4c4;
 }
 
 /* The Met's mark (vector), 6.07×6 on its red */

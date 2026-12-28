@@ -331,12 +331,6 @@
   gap: var(--space-1);
 }
 
-.fcs-org-logo {
-  height: 25px;
-  width: auto;
-  object-fit: contain;
-}
-
 .fcs-org-name {
   /* Label/Default at 65% */
   font-family: var(--font-body);
@@ -2132,24 +2126,6 @@
 /* Sidebar tabs scroll a section so its label lands level with BACK (y=100): 100 − the section's 56px padding */
 .fcs-page--findy .fcs-section[id] { scroll-margin-top: calc(var(--case-pad-y) - var(--case-section-gap)); }
 
-/* Org logo — Figma crops the Design @ UCI mark into a 23×25 frame */
-.findy-org-logo {
-  position: relative;
-  flex-shrink: 0;
-  width: 23px;
-  height: 25px;
-  overflow: hidden;
-}
-
-.findy-org-logo img {
-  position: absolute;
-  left: -32.2%;
-  top: -12.9%;
-  width: 150.12%;
-  height: 125.81%;
-  max-width: none;
-}
-
 /* Figma hero frame: 779×450, radius 12, filled #fafdff like the landing card. The landing's phone clip (622×1240, shown at
    its native 311×616 so it stays 2x sharp) is centred, with the same crop as the landing card: the phone starts above the
    frame and only its lower part shows, ending 68px above the bottom edge. */
@@ -2474,11 +2450,3 @@
   background: #f4f2f5;
 }
 
-/* Design 4 Access framed as on the landing card (Home.css): lockup scaled up and nudged right */
-.rl-upnext-card--d4a .rl-upnext-artwork {
-  background: #502c88;
-}
-
-.rl-upnext-card--d4a .rl-upnext-artwork > video {
-  transform: translateX(2.2%) scale(1.15);
-}

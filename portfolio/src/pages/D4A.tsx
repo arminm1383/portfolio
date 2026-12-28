@@ -14,8 +14,6 @@ import heroWebm from '../assets/images/d4a-cs-hero.webm'
 import heroPoster from '../assets/images/d4a-cs-hero-poster.jpg'
 // Org row: the Design4Access mark (vector) and the NSF seal (blended vector layers, so a transparent 2x PNG of its
 // 24px box), split by a small divider
-import orgD4A from '../assets/images/org-d4a.svg'
-import orgNSF from '../assets/images/org-nsf.png'
 // Material Symbols glyphs, outlined from Figma in the case-study icon boxes (24×29, 32×38), AccessComputing purple
 import iconCampaign from '../assets/images/cs-icon-campaign.svg'
 import iconAccountTree from '../assets/images/cs-icon-account-tree.svg'
@@ -298,7 +296,7 @@ export default function D4A() {
   return (
     <div className="fcs-page fcs-page--d4a">
 
-      <TopNavbar />
+      <TopNavbar page="d4a" />
 
       <div className="fcs-body">
 
@@ -326,11 +324,6 @@ export default function D4A() {
             <header className="fcs-header">
               <div className="fcs-name-org">
                 <div className="fcs-org-row">
-                  <span className="d4a-org-logos">
-                    <img src={orgD4A} alt="" className="d4a-org-d4a" draggable={false} />
-                    <span className="d4a-org-divider" aria-hidden />
-                    <img src={orgNSF} alt="National Science Foundation" className="d4a-org-nsf" draggable={false} />
-                  </span>
                   <span className="fcs-org-name">Design4Access @ UCI</span>
                 </div>
                 <h1 className="fcs-title">UW x AccessComputing</h1>

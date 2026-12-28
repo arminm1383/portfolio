@@ -2,7 +2,7 @@
 // Up Next so both always list the same works, in the same order, with the same link and cursor.
 import { type LoopVideoSource } from '../components/LoopVideo'
 import {
-  STREETS_VIDEO, MEMENTO_VIDEO, ROCKET_SUMMARY_VIDEO, FINDY_LOOP_VIDEO, D4A_VIDEO, AURA_VIDEO, STREETS_BRAND_VIDEO,
+  STREETS_VIDEO, MEMENTO_VIDEO, ROCKET_SUMMARY_VIDEO, FINDY_LOOP_VIDEO, AURA_VIDEO, STREETS_BRAND_VIDEO,
 } from './workMedia'
 
 // Landing filter categories; a work can sit in several (Rocket and Design 4 Access are ui/ux and ux research)
@@ -15,6 +15,7 @@ export interface Work {
   alt: string
   video?: LoopVideoSource      // the card's looping clip
   artwork?: string             // a still, for works without a clip yet
+  graphic?: 'uw'               // live card art instead (Design 4 Access: components/UwGraphic.tsx)
   to?: string                  // case study route
   href?: string                // external page (devpost)
   // Neither `to` nor `href`: the card shows the "coming soon" cursor until its case study ships
@@ -32,7 +33,7 @@ export const WORKS = {
   d4a: {
     title: 'Design 4 Access', categories: ['uiux', 'research'], description: 'uci hci lab redesigning accessibility resources for UW',
     alt: 'Design 4 Access: University of Washington and AccessComputing',
-    video: D4A_VIDEO, to: '/work/design-4-access',
+    graphic: 'uw', to: '/work/design-4-access',
   },
   aura: {
     title: 'Aura', categories: ['uiux'], description: 'delivering a 0→1 skill-learning experience in 12 weeks', alt: 'Aura',

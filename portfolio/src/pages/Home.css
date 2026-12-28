@@ -78,8 +78,8 @@ html.landing-scroll-lock body {
 }
 
 /* Hover: a slight lift and tilt, the old work-card logic (±1°, alternating in reading order: chips 1 and 3 lean
-   left, 2 and 4 lean right). Only the bull chip (3) does anything on click: it opens its card (ArtifactCard.tsx) and
-   stays lifted while the card is open. */
+   left, 2 and 4 lean right). Each chip opens its artifact card on click (ArtifactCard.tsx) and stays lifted while
+   the card is open. */
 .landing-intro-phrase:nth-child(odd) .landing-chip:hover,
 .landing-intro-phrase:nth-child(odd) .landing-chip[aria-expanded='true'] {
   transform: translateY(calc(-3 * var(--lu))) rotate(-1deg);
@@ -90,7 +90,7 @@ html.landing-scroll-lock body {
   transform: translateY(calc(-3 * var(--lu))) rotate(1deg);
 }
 
-/* The bull chip is a <button>: drop the UA button look, squash a touch while pressed */
+/* The chips are <button>s: drop the UA button look, squash a touch while pressed */
 .landing-chip--button {
   margin: 0;
   border: 0;
@@ -200,16 +200,6 @@ html.landing-scroll-lock body {
 
 .landing-slide.work-card--rocket .work-card-artwork {
   aspect-ratio: 473 / 292;
-}
-
-/* Design 4 Access (2510:1518): Figma's lockup is 290 wide and centred; the clip's is 252 at cover and sits 7.6 left
-   of centre, so the clip is scaled up 1.15 and nudged right (the purple is baked into the clip edge to edge) */
-.landing-slide.work-card--d4a .work-card-artwork {
-  background: #502c88;
-}
-
-.landing-slide.work-card--d4a .work-card-artwork > video {
-  transform: translateX(2.2%) scale(1.15);
 }
 
 /* ── Work Card ── */

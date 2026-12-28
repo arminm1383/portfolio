@@ -9,7 +9,6 @@ import './FindyCaseStudy.css'
 import TopNavbar from '../components/TopNavbar'
 import { useRevealWhenReady } from '../lib/pageReady'
 
-import orgLogo          from '../assets/images/findy-v2-org.png'
 import bubbleDetective  from '../assets/images/findy-v2-detective.svg'
 import bubbleZen        from '../assets/images/findy-v2-zen.svg'
 import headphones       from '../assets/images/findy-v2-headphones.svg'
@@ -192,7 +191,7 @@ export default function FindyCaseStudy() {
   return (
     <div className="fcs-page fcs-page--findy">
 
-      <TopNavbar />
+      <TopNavbar page="findy" />
 
       <div className="fcs-body">
 
@@ -220,7 +219,6 @@ export default function FindyCaseStudy() {
             <header className="fcs-header">
               <div className="fcs-name-org">
                 <div className="fcs-org-row">
-                  <span className="findy-org-logo"><img src={orgLogo} alt="" /></span>
                   <span className="fcs-org-name">Design @ UCI</span>
                 </div>
                 <h1 className="fcs-title">Findy</h1>

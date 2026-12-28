@@ -197,7 +197,6 @@ export default function StreetsBrandSystem() {
             <header className="fcs-header">
               <div className="fcs-name-org">
                 <div className="fcs-org-row">
-                  <StreetsMark className="sbs-org-mark" />
                   <span className="fcs-org-name">Streets</span>
                 </div>
                 <h1 className="fcs-title">Streets Brand Identity</h1>

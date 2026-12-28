@@ -1,0 +1,41 @@
+/* Figma "Hero Graphic" 2594:78502, a 393×292 frame: sizes are Figma px × --g, 1/393 of the card's width. The images
+   are scoped under .uw-graphic to beat the cards' generic `artwork img` fill rules. */
+.uw-graphic {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #502c88;
+}
+
+.uw-graphic-row {
+  --g: calc(100cqw / 393);
+  display: flex;
+  align-items: center;
+  gap: calc(10.382 * var(--g));
+}
+
+.uw-graphic .uw-graphic-w {
+  display: block;
+  width: calc(89.667 * var(--g));
+  height: calc(60.184 * var(--g));
+  object-fit: cover;
+  object-position: center;
+}
+
+.uw-graphic-divider {
+  flex: none;
+  width: calc(1.971 * var(--g));
+  height: calc(98.535 * var(--g));
+  border-radius: calc(5.191 * var(--g));
+  background: rgba(217, 217, 217, 0.9);
+}
+
+.uw-graphic .uw-graphic-lockup {
+  display: block;
+  width: calc(174.407 * var(--g));
+  height: calc(66.018 * var(--g));
+  object-fit: fill;
+}

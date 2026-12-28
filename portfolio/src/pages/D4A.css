@@ -12,31 +12,6 @@
 /* Sidebar tabs scroll a section so its label lands level with BACK (y=100): 100 − the section's 56px padding */
 .fcs-page--d4a .fcs-section[id] { scroll-margin-top: calc(var(--case-pad-y) - var(--case-section-gap)); }
 
-/* Org row: two logos at the shared 24px logo height (Streets, Aura, Rocket), split by a 1×16 divider in the
-   design system's divider grey, 8 each side; then the usual 4 to the org name */
-.d4a-org-logos {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  flex-shrink: 0;
-}
-
-.d4a-org-d4a,
-.d4a-org-nsf {
-  display: block;
-  height: 24px;
-}
-
-.d4a-org-d4a { width: auto; aspect-ratio: 569 / 291.5; }
-.d4a-org-nsf { width: 24px; }
-
-.d4a-org-divider {
-  width: 1px;
-  height: 16px;
-  border-radius: var(--radius-pill);
-  background: var(--color-divider);
-}
-
 /* Figma wraps the role at 174 ("Design Research / Assistant") */
 .d4a-role-value { max-width: 174px; }
 

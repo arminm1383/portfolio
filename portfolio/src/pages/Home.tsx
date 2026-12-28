@@ -5,13 +5,14 @@ import HorizontalCarousel from '../components/HorizontalCarousel'
 import ArtifactCard from '../components/ArtifactCard'
 import { preloadTabImages } from '../lib/landingTabs'
 import LoopVideo, { type LoopVideoSource } from '../components/LoopVideo'
+import UwGraphic from '../components/UwGraphic'
 import { registerPageImages } from '../lib/pageAssets'
 import { useStagedReveal } from '../lib/pageReady'
 import introChip1 from '../assets/images/landing-intro-chip-1.png'
 import introChip2 from '../assets/images/landing-intro-chip-2.png'
 import introChip3 from '../assets/images/landing-intro-chip-3.png'
 import introChip4 from '../assets/images/landing-intro-chip-4.png'
-import bullViews from '../assets/images/landing-bull-views.webp'
+import { ARTIFACTS, artifactCardId, type ArtifactKey } from '../lib/artifacts'
 
 import { ALL_WORK_POSTERS } from '../lib/workMedia'
 import { WORKS, LANDING_ORDER, cursorFor, type WorkKey } from '../lib/works'
@@ -21,6 +22,7 @@ registerPageImages('/', [...ALL_WORK_POSTERS, introChip1, introChip2, introChip3
 interface WorkCardProps {
   artwork?: string
   video?: LoopVideoSource // looping clip instead of `artwork`
+  graphic?: 'uw' // live card art instead of either
   artworkAlt?: string
   title: string
   description?: string
@@ -33,7 +35,7 @@ interface WorkCardProps {
   overlay?: ReactNode // drawn over the artwork (e.g. a logo lockup)
 }
 
-export function WorkCard({ artwork, video, artworkAlt, title, description, isGif, to, href, objectPosition, className, hideCaption, overlay }: WorkCardProps) {
+export function WorkCard({ artwork, video, graphic, artworkAlt, title, description, isGif, to, href, objectPosition, className, hideCaption, overlay }: WorkCardProps) {
   const imgRef = useRef<HTMLImageElement>(null)
   const artworkRef = useRef<HTMLDivElement>(null)
 
@@ -68,6 +70,8 @@ export function WorkCard({ artwork, video, artworkAlt, title, description, isGif
 
   const image = video ? (
     <LoopVideo src={video} label={artworkAlt} style={objectPosition ? { objectPosition } : undefined} />
+  ) : graphic === 'uw' ? (
+    <UwGraphic label={artworkAlt} />
   ) : artwork && (
     <img
       ref={imgRef}
@@ -117,8 +121,8 @@ const CAROUSEL_LEAD: WorkKey[] = ['findy', 'rocket', 'streets', 'd4a']
 const CAROUSEL_WORKS: WorkKey[] = [...CAROUSEL_LEAD, ...LANDING_ORDER.filter(key => !CAROUSEL_LEAD.includes(key))]
 
 // Figma intro (2509:1392): two lines of text, each phrase followed by an icon chip. `variant` picks the chip's image
-// box and crop (Home.css), as each Figma image has its own size
-type ChipVariant = 'relief' | 'bull' | 'capital' | 'vase'
+// box and crop (Home.css), as each Figma image has its own size, and the artifact card it opens (lib/artifacts.ts)
+type ChipVariant = ArtifactKey
 // `width` is Figma's text box (auto-width rounds up to whole px, and the next chip is placed from that edge), so the
 // chips land exactly where Figma puts them rather than up to 1px left
 const INTRO_LINES: { text: string; chip: string; variant: ChipVariant; width: number }[][] = [
@@ -131,22 +135,12 @@ const INTRO_LINES: { text: string; chip: string; variant: ChipVariant; width: nu
     { text: 'and shipping with craft', chip: introChip4, variant: 'vase', width: 299 },
   ],
 ]
+const CHIP_VARIANTS = INTRO_LINES.flat().map(p => p.variant)
 
-const BULL_CARD_ID = 'landing-artifact-bull'
-
-function IntroChip({ src, variant }: { src: string; variant: ChipVariant }) {
-  return (
-    <span className={`landing-chip landing-chip--${variant}`} aria-hidden>
-      <span className="landing-chip-image">
-        <img src={src} alt="" decoding="async" />
-      </span>
-    </span>
-  )
-}
-
-// The two-headed bull chip (2510:1485) opens its card (2550:1307); the other chips stay decorative
-function BullChip({ src, open, onToggle, chipRef }: {
+// Every chip opens its artifact card (2550:1307); one card is open at a time
+function ArtifactChip({ src, variant, open, onToggle, chipRef }: {
   src: string
+  variant: ChipVariant
   open: boolean
   onToggle: () => void
   chipRef: RefObject<HTMLButtonElement | null>
@@ -155,10 +149,10 @@ function BullChip({ src, open, onToggle, chipRef }: {
     <button
       ref={chipRef}
       type="button"
-      className="landing-chip landing-chip--capital landing-chip--button"
-      aria-label="Two-headed bull, Persepolis"
+      className={`landing-chip landing-chip--${variant} landing-chip--button`}
+      aria-label={ARTIFACTS[variant].name}
       aria-expanded={open}
-      aria-controls={open ? BULL_CARD_ID : undefined}
+      aria-controls={open ? artifactCardId(variant) : undefined}
       onClick={onToggle}
     >
       <span className="landing-chip-image">
@@ -169,9 +163,14 @@ function BullChip({ src, open, onToggle, chipRef }: {
 }
 
 export default function Home() {
-  // The bull chip's card (components/ArtifactCard.tsx)
-  const [bullOpen, setBullOpen] = useState(false)
-  const bullChip = useRef<HTMLButtonElement>(null)
+  // The open chip's card (components/ArtifactCard.tsx)
+  const [openCard, setOpenCard] = useState<ChipVariant | null>(null)
+  const chipRefs = {
+    relief: useRef<HTMLButtonElement>(null),
+    bull: useRef<HTMLButtonElement>(null),
+    capital: useRef<HTMLButtonElement>(null),
+    vase: useRef<HTMLButtonElement>(null),
+  }
 
   // Entrance: once everything has loaded, the intro fades up first, then the carousel just after (the breadcrumb and
   // navbar belong to components/LandingLayout.tsx, which fades them in on first load)
@@ -184,10 +183,10 @@ export default function Home() {
     const root = document.documentElement
     window.scrollTo(0, 0)
     root.classList.add('landing-scroll-lock')
-    // Warm the About / Play media and the bull card's views once the landing is idle, so neither pops in when opened
+    // Warm the About / Play media and the artifact cards' views once the landing is idle, so neither pops in when opened
     const preload = () => {
       preloadTabImages()
-      new Image().src = bullViews
+      for (const a of Object.values(ARTIFACTS)) new Image().src = a.views
     }
     const idle = window.requestIdleCallback?.(preload) ?? window.setTimeout(preload, 1500)
     return () => {
@@ -206,18 +205,29 @@ export default function Home() {
               {line.map(({ text, chip, variant, width }) => (
                 <span key={text} className="landing-intro-phrase">
                   <span className="landing-intro-text" style={{ '--text-w': width } as CSSProperties}>{text}</span>
-                  {variant === 'capital' ? (
-                    <BullChip src={chip} open={bullOpen} onToggle={() => setBullOpen(o => !o)} chipRef={bullChip} />
-                  ) : (
-                    <IntroChip src={chip} variant={variant} />
-                  )}
+                  <ArtifactChip
+                    src={chip}
+                    variant={variant}
+                    open={openCard === variant}
+                    onToggle={() => setOpenCard(o => (o === variant ? null : variant))}
+                    chipRef={chipRefs[variant]}
+                  />
                 </span>
               ))}
             </span>
           ))}
         </h1>
-        {/* Fixed to the viewport, but placed right after the intro so Tab goes from the bull chip into its card */}
-        <ArtifactCard id={BULL_CARD_ID} open={bullOpen} anchor={bullChip} onDismiss={() => setBullOpen(false)} />
+        {/* Fixed to the viewport, but placed right after the intro so Tab reaches the open card after the chips */}
+        {CHIP_VARIANTS.map(v => (
+          <ArtifactCard
+            key={v}
+            id={artifactCardId(v)}
+            artifact={ARTIFACTS[v]}
+            open={openCard === v}
+            anchor={chipRefs[v]}
+            onDismiss={() => setOpenCard(o => (o === v ? null : o))}
+          />
+        ))}
         <HorizontalCarousel className="landing-carousel" label="Selected work" captureScroll>
           {CAROUSEL_WORKS.map(key => {
             const { title, description, alt, ...w } = WORKS[key]

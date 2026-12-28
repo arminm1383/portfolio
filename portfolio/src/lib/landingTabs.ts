@@ -57,8 +57,8 @@ export const TABS: Record<TabKey, { label: string; path: string; bio: string[]; 
     label: 'play',
     path: '/play',
     bio: ['just some of the little sparks of curiosity i’ve been imagining and building'],
-    bioWidth: 286,
-    gridX: 454,
+    bioWidth: 185,
+    gridX: 401,
     icon: lionChip,
   },
 }

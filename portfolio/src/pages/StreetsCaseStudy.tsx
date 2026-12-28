@@ -8,7 +8,6 @@ import StreetsDemo from '../components/StreetsDemo'
 import LoopVideo, { type LoopVideoSource } from '../components/LoopVideo'
 import { useRevealWhenReady } from '../lib/pageReady'
 
-import orgStreets from '../assets/images/org-streets.png'
 import heroMp4 from '../assets/images/streets-v2-hero.mp4'
 import heroWebm from '../assets/images/streets-v2-hero.webm'
 import heroPoster from '../assets/images/streets-v2-hero-poster.jpg'
@@ -228,7 +227,7 @@ export default function StreetsCaseStudy() {
   return (
     <div className="fcs-page fcs-page--streets">
 
-      <TopNavbar />
+      <TopNavbar page="streets" />
 
       <div className="fcs-body">
 
@@ -256,7 +255,6 @@ export default function StreetsCaseStudy() {
             <header className="fcs-header">
               <div className="fcs-name-org">
                 <div className="fcs-org-row">
-                  <img src={orgStreets} alt="" className="fcs-org-logo" />
                   <span className="fcs-org-name">Streets</span>
                 </div>
                 <h1 className="fcs-title">Streets</h1>

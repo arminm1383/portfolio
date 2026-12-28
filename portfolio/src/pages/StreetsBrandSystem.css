@@ -76,14 +76,6 @@
   user-select: none;
 }
 
-/* Org row (2445:874): the ring mark itself, 24 wide (the rings are 99.49% of the mark's frame) */
-.sbs-org-mark {
-  display: block;
-  flex-shrink: 0;
-  width: 24.12px;
-  color: #000;
-}
-
 /* ── Header hero (2412:386): 900×506, the slowly scrolling halftone sky (and its mark) at Figma's 75% over white ── */
 .sbs-hero {
   width: 100%;

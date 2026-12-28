@@ -1,55 +1,35 @@
-/* ── Top navbar (Figma "Top Navbar" component 2042:155940; instance x=24 y=24, 1586×56, no side padding). Just
-   "armin mohammadi" in Open Sans 24, left-aligned (Figma dropped the Poké Ball). No fill, stroke, shadow or
-   background blur (Figma's 6.25 blur dropped 2026-12-23 by request). ── */
+/* ── Case-study top bar (Figma "nav_head" 2594:75884, replacing the 1586-wide "armin mohammadi" Top Navbar 2042:155940).
+   Only as wide as the breadcrumb, no fill, stroke, shadow or background blur. Its 40 row is centred where the old 56
+   bar's was (y 24–80) and "home" lines up with the sidebar's "< back" text (x 37 + 4 padding). Case studies aren't
+   scaled, so 1 Figma px = 1px here. ── */
 .top-navbar {
   position: fixed;
-  top: 24px;
-  left: 24px;
-  right: 38px; /* Figma: 24 + 1586 = 1610 of 1648 */
+  top: 32px;
+  left: 41px;
   z-index: 1000;
-  box-sizing: border-box;
-  height: 56px;
   display: flex;
-  align-items: center;
-  padding: 12px 0;
-  overflow: clip;
-  border-radius: 12px;
   pointer-events: none;
-  transform: translateY(calc(-100% - 24px));
+  transform: translateY(calc(-100% - 32px));
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .top-navbar--visible {
   transform: translateY(0);
-  pointer-events: all;
+  pointer-events: auto;
 }
 
-.top-navbar-name {
-  font-family: var(--font-body);
-  font-size: 24px;
-  line-height: normal;
-  color: #000;
-  white-space: nowrap;
-  text-decoration: none;
-}
-
-.top-navbar-name {
-  flex-shrink: 0;
+.top-navbar .page-crumbs--bar {
+  --lu: 1px;
+  position: static;
 }
 
 @media (max-width: 900px) {
   .top-navbar {
-    top: 16px;
-    left: 24px; /* aligned with the mobile side navbar's text */
-    right: 24px;
-    height: 56px;
-    padding: 12px 0;
-    transform: translateY(calc(-100% - 16px));
+    top: 24px;
+    left: 24px;
+    transform: translateY(calc(-100% - 24px));
   }
   .top-navbar--visible {
     transform: translateY(0);
-  }
-  .top-navbar-name {
-    font-size: 22px;
   }
 }

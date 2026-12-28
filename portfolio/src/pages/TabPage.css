@@ -1,7 +1,7 @@
 /* ── About (Figma 2542:962) and Play (2542:1107) pages, pages/TabPage.tsx. Sizes are Figma px × --lu, the landing's
    width-based unit. The breadcrumb (components/PageCrumbs.css) is fixed at (120, 55); the bio sits 32 under its 40
    row and is fixed with it, and the grid starts level with the row's top at each frame's x (`--grid-x`: About 404,
-   Play 454) and scrolls with the page. The 149 below it is the About frame's (grid bottom 875 of 1024), so the last
+   Play 401) and scrolls with the page. The 149 below it is the About frame's (grid bottom 875 of 1024), so the last
    row clears the navbar. Both frames place the sidebar left of 120 (About 115, Play 67); it follows the breadcrumb
    here, since that never moves. ── */
 .tab-page {

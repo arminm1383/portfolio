@@ -7,7 +7,6 @@ import { useRevealWhenReady } from '../lib/pageReady'
 import auraBg from '../assets/images/aura-bg.png'
 import auraMockup from '../assets/images/aura-mockup.png'
 import auraNewArtwork from '../assets/images/aura-new-artwork.png'
-import orgPacuci from '../assets/images/org-pacuci.png'
 
 const NAV_ITEMS = [
   { id: '',            label: 'Background',  routable: false },
@@ -156,7 +155,6 @@ export default function AuraCaseStudy() {
                 <img src={auraMockup} alt="" className="fcs-aura-mockup" draggable={false} />
               </div>
               <div className="fcs-org-row">
-                <img src={orgPacuci} alt="" className="fcs-org-logo" />
                 <span className="fcs-org-name">Product Association @ UCI</span>
               </div>
               <h1 className="fcs-title">Aura</h1>

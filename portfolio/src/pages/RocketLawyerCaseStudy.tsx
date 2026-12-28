@@ -38,7 +38,6 @@ import rocketBizCenterBefore from '../assets/images/rocket-cs-dashboard.png'
 import rqIcon1 from '../assets/images/rq-icon-1.svg'
 import rqIcon2 from '../assets/images/rq-icon-2.svg'
 import rqIcon3 from '../assets/images/rq-icon-3.svg'
-import orgRocket from '../assets/images/org-rocket.png'
 import rocketFinalDeliverable from '../assets/images/rocket-cs-final-deliverable.png'
 
 // Header chips (the skills this case study shows), like Streets and Findy
@@ -338,7 +337,7 @@ export default function RocketLawyerCaseStudy() {
   return (
     <div className="fcs-page fcs-page--rocket">
 
-      <TopNavbar />
+      <TopNavbar page="rocket" />
 
       <div className="fcs-body">
 
@@ -367,7 +366,6 @@ export default function RocketLawyerCaseStudy() {
             <header className="fcs-header">
               <div className="fcs-name-org">
                 <div className="fcs-org-row">
-                  <img src={orgRocket} alt="" className="fcs-org-logo" />
                   <span className="fcs-org-name">Rocket Lawyer</span>
                 </div>
                 <h1 className="fcs-title">Rocket Copilot</h1>

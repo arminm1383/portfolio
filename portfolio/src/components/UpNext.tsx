@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import LoopVideo from './LoopVideo'
+import UwGraphic from './UwGraphic'
 import { WORKS, upNextAfter, cursorFor, type Work, type WorkKey } from '../lib/works'
 
 // "Up Next": the two works after this case study in the landing's reading order (lib/works.ts), as the landing shows
@@ -8,6 +9,7 @@ function UpNextCard({ work }: { work: WorkKey }) {
   const w: Work = WORKS[work]
   const media = w.video
     ? <LoopVideo src={w.video} label={w.alt} />
+    : w.graphic === 'uw' ? <UwGraphic label={w.alt} />
     : <img src={w.artwork} alt={w.alt} decoding="async" draggable={false} />
 
   const props = {
