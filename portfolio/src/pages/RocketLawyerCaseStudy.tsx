@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import UpNext from '../components/UpNext'
 import './FindyCaseStudy.css'
-import { Stats, Figure, StageScreen, IconList, Card } from '../components/CaseStudyKit'
+import { Stats, Figure, StageScreen, IconList } from '../components/CaseStudyKit'
 import './RocketLawyerCaseStudy.css'
 import TopNavbar from '../components/TopNavbar'
 import LoopVideo, { type LoopVideoSource } from '../components/LoopVideo'
@@ -38,7 +38,7 @@ const NAV_ITEMS = [
   { id: 'research',   label: 'UX Research' },
   { id: 'process',    label: 'Design Process' },
   { id: 'final',      label: 'Final Designs' },
-  { id: 'next-steps', label: 'Next Steps' },
+  { id: 'results',    label: 'Reflection' },
 ]
 
 function cubicBezierEase(t: number, x1: number, y1: number, x2: number, y2: number): number {
@@ -96,12 +96,6 @@ const QUESTIONS = [
 const QUOTES = [
   { who: 'Small Business Owner', text: '“How do I have to get these pieces of critical information organized and communicated without constantly relying on an attorney at every step.”' },
   { who: 'Attorney', text: '“At what point in the process is...this core distinction of legal advice vs. information being communicated by Copilot.”' },
-]
-
-const NEXT_STEPS = [
-  { title: 'Expand the Business Center', text: 'Design engineering components built by me are to be continuously iterated upon and tested for future business center versions.' },
-  { title: 'Explore Validated Features', text: 'With version control and the document management system being validated, their functionality should be further explored by engineering teams.' },
-  { title: 'Apply AI Pipeline to UX Research', text: 'With these Claude skills shipped by me to the team, Rocket Lawyer is ready to overhaul their design process with a data-driven emphasis.' },
 ]
 
 export default function RocketLawyerCaseStudy() {
@@ -556,20 +550,27 @@ export default function RocketLawyerCaseStudy() {
               </div>
             </section>
 
-            {/* ── Next Steps ── */}
-            <section className="fcs-section ck-section" id="next-steps">
+            {/* ── Results (Figma 2691:16733) ── */}
+            <section className="fcs-section ck-section" id="results">
               <div className="ck-group">
-                <span className="fcs-section-label">Next Steps</span>
-                <h2 className="fcs-section-heading">Expanding upon my Work</h2>
+                <span className="fcs-section-label">Results</span>
+                <h2 className="fcs-section-heading">Moving Forward with Confidence</h2>
                 <p className="fcs-section-body">
-                  Throughout my time at Rocket Lawyer, my skills as a researcher and designer flourished as I integrated
-                  human-centric qualitative tasks with AI-powered quantitative methodologies to evolve the core UX
-                  research pipeline. Based on the direction I helped inform, the team will build upon my work in the
-                  following ways.
+                  Testing brought the work back to what users needed all along. In usability tests of the guided flow,
+                  users felt confident moving forward with the actions Copilot proposed. In our surveys, document authors
+                  asked for the same support version control and the document management hub were designed around.
                 </p>
-                <div className="ck-grid">
-                  {NEXT_STEPS.map(n => <Card key={n.title} title={n.title}>{n.text}</Card>)}
-                </div>
+                <Stats items={[
+                  { to: 60, suffix: '%', text: 'of document authors found my version control designs to be the most valuable integration in terms of Copilot features.' },
+                  { lead: 'users rated', to: 95, suffix: '%', unit: 'total confidence', text: 'in moving forward with Copilot recommendations when suggested as a guided matter.' },
+                  { to: 58.3, decimals: 1, suffix: '%', text: 'of document authors preferred my document management view, having a dashboard of all documents in progress.' },
+                ]} />
+                <p className="fcs-section-body">
+                  Throughout my time at Rocket Lawyer, my skills as a researcher and designer flourished as I studied
+                  AI-UX interaction patterns through quantitative methodologies. Owning both research and design
+                  initiatives of end-to-end projects, I directly saw my impact on the platform both by the numbers and
+                  through the people around me.
+                </p>
               </div>
             </section>
 

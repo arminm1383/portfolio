@@ -28,16 +28,19 @@ export function CountUp({ to, decimals = 0, suffix = '' }: { to: number; decimal
   return <span ref={spanRef}>{val.toFixed(decimals)}{suffix}</span>
 }
 
-// A stat counts up when it has a number; otherwise its label is shown as written ("3 → 3", "1st")
-export type Stat = { text: string } & ({ to: number; decimals?: number; suffix?: string } | { value: string })
+// A stat counts up when it has a number; otherwise its label is shown as written ("3 → 3", "1st").
+// `lead` is a Body/Stat line above the number, `unit` a Bold 16 accent word after it ("users rated / 95% total confidence")
+export type Stat = { text: string; lead?: string; unit?: string } & ({ to: number; decimals?: number; suffix?: string } | { value: string })
 
 export function Stats({ items }: { items: Stat[] }) {
   return (
     <div className="ck-grid">
       {items.map(s => (
         <div key={s.text} className="ck-panel ck-stat">
+          {s.lead && <p className="ck-body-stat">{s.lead}</p>}
           <span className="ck-stat-num">
             {'value' in s ? s.value : <CountUp to={s.to} decimals={s.decimals} suffix={s.suffix} />}
+            {s.unit && <>{' '}<span className="ck-stat-unit">{s.unit}</span></>}
           </span>
           <p className="ck-body-stat">{s.text}</p>
         </div>

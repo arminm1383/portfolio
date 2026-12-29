@@ -128,6 +128,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* A unit after the number, e.g. "95% total confidence" (Figma Results 2691:16750) */
+.ck-stat-unit {
+  font-size: var(--text-base);
+}
+
 /* Body/Stat */
 .ck-body-stat {
   margin: 0;
