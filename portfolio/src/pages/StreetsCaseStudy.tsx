@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
 import UpNext from '../components/UpNext'
 import './FindyCaseStudy.css'
 import './StreetsCaseStudy.css'
@@ -232,7 +231,6 @@ export default function StreetsCaseStudy() {
       <div className="fcs-body">
 
         <aside className="fcs-sidebar">
-          <Link to="/" className="fcs-nav-back">Back</Link>
           <nav className="fcs-nav">
             {NAV_ITEMS.map(({ id, label }) => (
               <button

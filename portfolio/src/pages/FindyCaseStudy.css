@@ -103,10 +103,10 @@
 .fcs-sidebar-sticky { display: contents; }
 
 /* ── Case-study nav, in the landing sidebar navbar's system (components/SidebarNav.css, Figma "navbar" 2373:4100),
-   adapted per case study: a "< back" row in Open Sans 12 (the pixel type of the landing's headings), then the
-   page's sections, each row a number + label in Open Sans 12 (lowercase, 8 apart, rows 4 apart, 17 tall). Rows sit at
-   50%, 80% on hover, 100% for the active section; no effects. The numbers and the arrow are CSS (a counter and
-   ::before), so each page's NAV_ITEMS and click / scroll-spy wiring stay exactly as they are. ── */
+   adapted per case study: just the page's sections, from the sidebar's top padding (y 100; the "< back" row above
+   them was removed 2026-12-28, the breadcrumb's "home" goes back). Each row is just its label in Open Sans 12
+   (lowercase, rows 4 apart, 17 tall; the 01/02… numbers were removed 2026-12-29, Figma Nav 2448:7), 50% at rest,
+   80% on hover, 100% for the active section; no effects. ── */
 .fcs-nav {
   display: flex;
   flex-direction: column;
@@ -115,14 +115,11 @@
   width: 198px;
   padding: 0 4px;
   box-sizing: border-box;
-  counter-reset: fcs-nav;
 }
 
-.fcs-nav-item,
-.fcs-nav-back {
+.fcs-nav-item {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
   min-height: 17px;
   padding: 0;
   margin: 0;
@@ -143,16 +140,7 @@
   transition: opacity 0.2s ease;
 }
 
-/* The number column (01, 02…): tabular figures so every label starts at the same x */
-.fcs-nav-item::before {
-  counter-increment: fcs-nav;
-  content: counter(fcs-nav, decimal-leading-zero);
-  min-width: 14px;
-  font-variant-numeric: tabular-nums;
-}
-
-.fcs-nav-item:hover,
-.fcs-nav-back:hover {
+.fcs-nav-item:hover {
   opacity: 0.8;
 }
 
@@ -167,22 +155,6 @@
 .fcs-nav-item--soon:hover {
   cursor: default;
   opacity: 0.5;
-}
-
-/* Back: in the slot the old "contents" heading had, 43 below the sidebar's top padding (the old 17px back row + its
-   26 gap), 14 tall and 4 above the sections, so the section rows keep their position. Open Sans throughout: its
-   "<" is the arrow (the font has no "←" glyph), sitting in the 14px number column so "back" lines up with the
-   section labels. */
-.fcs-nav-back {
-  min-height: 14px;
-  margin: 43px 0 4px;
-  padding: 0 4px;
-  font-family: var(--font-body);
-}
-
-.fcs-nav-back::before {
-  content: "<";
-  min-width: 14px;
 }
 
 /* Resume modal */
@@ -1899,15 +1871,14 @@
   margin: 0 0 var(--case-section-gap);
 }
 
-/* Cards row — 53px side padding, 48px gap (from Figma coordinates) */
+/* Cards row: the two cards share the column's full width, 48 apart (426 wide in the 900 column; Figma's 373 cards sat 53 in from each side) */
 .rl-upnext-row {
   display: flex;
-  justify-content: center;
   gap: var(--space-12);
 }
 
 .rl-upnext-card {
-  flex: 0 1 373px;
+  flex: 1 1 0;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -1925,7 +1896,7 @@
   transform: translateY(-10px) rotate(1deg);
 }
 
-/* Artwork — 373×217 ratio from Figma */
+/* Artwork: Figma's 373×217 ratio, scaled to the card's width */
 .rl-upnext-artwork {
   width: 100%;
   aspect-ratio: 373 / 217;
@@ -1935,7 +1906,7 @@
   position: relative;
 }
 
-/* Each work's clip covers the 373×217 box, like the landing cards */
+/* Each work's clip covers the box, like the landing cards */
 .rl-upnext-artwork > video {
   position: absolute;
   inset: 0;
@@ -2119,92 +2090,23 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   Findy case study (Figma node 1657:154223)
+   Findy case study (Figma Main 1657:189094, Core 1657:189123). Containers come from the shared kit in
+   CaseStudyKit.css; below is only what Findy alone uses: pain points, the states strip, phone figures
+   and the photo crops. Accent is Figma's accent/default.
    ═══════════════════════════════════════════════════════════════════════════ */
-.fcs-page--findy { --case-accent: #4b91de; }
+.fcs-page--findy { --case-accent: #2d8cbd; }
 
-/* Sidebar tabs scroll a section so its label lands level with BACK (y=100): 100 − the section's 56px padding */
+/* Sidebar tabs scroll a section so its label lands level with the first tab (y=100): 100 − the section's 56px padding */
 .fcs-page--findy .fcs-section[id] { scroll-margin-top: calc(var(--case-pad-y) - var(--case-section-gap)); }
 
-/* Figma hero frame: 779×450, radius 12, filled #fafdff like the landing card. The landing's phone clip (622×1240, shown at
-   its native 311×616 so it stays 2x sharp) is centred, with the same crop as the landing card: the phone starts above the
-   frame and only its lower part shows, ending 68px above the bottom edge. */
-.findy-hero {
-  position: relative;
-  width: 779px;
-  max-width: 100%;
-  aspect-ratio: 779 / 450;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-}
+/* Header chips sit on the v5 figure surface, like every panel on the page */
+.fcs-page--findy .fcs-chip { background: var(--surface-figure); }
 
-.findy-hero video {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+/* The Solution heading is set in the accent (Figma 2105:46070) */
+.fy-heading-accent { color: var(--case-accent); }
 
-/* ── Problem ── */
-.findy-problem-lead {
-  /* Label/Eyebrow, italic, sentence case */
-  margin: 0 0 var(--space-4);
-  font-family: var(--font-body);
-  font-size: 16px;
-  font-weight: 600;
-  font-style: italic;
-  line-height: 1.2;
-  letter-spacing: -0.32px;
-  color: var(--color-text-subtle);
-}
-
-.findy-pain-points {
-  display: flex;
-  gap: var(--space-4);
-  max-width: 896px;
-}
-
-.findy-pain-point {
-  flex: 0 1 288px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.findy-pain-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--space-5);
-  padding: var(--space-6) var(--space-4);
-  border-radius: var(--radius-xs);
-  background: #fdfdfd;
-  box-shadow: var(--shadow-media);
-  overflow: hidden;
-}
-
-.findy-pain-chip-row {
-  display: flex;
-  width: 100%;
-}
-
-.findy-pain-chip {
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-xs);
-  background: #5898e0;
-  font-family: -apple-system, 'SF Pro Text', system-ui, sans-serif; /* Figma: SF Pro Bold */
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.32px;
-  color: #fdfdfd;
-}
-
-.findy-pain-art {
+/* ── Pain point art: the mascot bubbles in Figma's 220 box ── */
+.fy-pain-art {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2213,198 +2115,82 @@
   max-width: 100%;
 }
 
-.findy-bubble { display: block; }
-.findy-bubble--detective { width: 139px; height: 210px; transform: scaleX(-1); }
-.findy-bubble--clumsy    { width: 142px; height: 207px; }
-.findy-bubble--listening { position: relative; width: 172px; height: 210px; }
+.fy-bubble { display: block; }
+.fy-bubble--detective { width: 139px; height: 210px; transform: scaleX(-1); }
+.fy-bubble--clumsy    { width: 142px; height: 207px; }
+.fy-bubble--listening { position: relative; width: 172px; height: 210px; }
 /* Figma insets 2.2% 15.52% 0 14.75% and 0 0 51.03% 0 — images need explicit sizes to fill them */
-.findy-bubble-zen        { position: absolute; left: 14.75%; top: 2.2%; width: 69.73%; height: 97.8%; }
-.findy-bubble-headphones { position: absolute; left: 0; top: 0; width: 100%; height: 48.97%; }
+.fy-bubble-zen        { position: absolute; left: 14.75%; top: 2.2%; width: 69.73%; height: 97.8%; }
+.fy-bubble-headphones { position: absolute; left: 0; top: 0; width: 100%; height: 48.97%; }
 
-.findy-pain-text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.findy-pain-title {
-  /* Body/Strong */
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 16px;
-  font-weight: 700;
-  line-height: normal;
-}
-
-.findy-pain-body {
-  /* Body/Reading */
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: var(--leading-lg);
-}
-
-/* ── Research figures ── */
-.fcs-media-card--padded.findy-figure--bleed {
-  /* Figma: the competitor image runs to the figure's bottom edge */
-  align-items: flex-start;
-  padding-bottom: 0;
-}
-
-.findy-competitors {
-  display: block;
-  width: 100%;
-  aspect-ratio: 850 / 430;
-  object-fit: cover;
-}
-
-.findy-media-row {
+/* ── States strip: three 232px states, 50 apart, 24 in from the panel (Figma 2105:46168) ── */
+.fy-states {
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  gap: var(--space-8);
-  max-width: 100%;
-}
-
-.findy-media {
-  margin: 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-}
-
-/* Every media frame is Figma's 408×233 slot */
-.findy-media-frame {
-  position: relative;
-  width: 408px;
-  max-width: 100%;
-  aspect-ratio: 408 / 233;
-  overflow: hidden;
-  border-radius: var(--radius-2xs);
-}
-
-.findy-media-frame img,
-.findy-media-frame video {
-  position: absolute;
-  max-width: none;
-}
-
-/* Figma crops: image box size and offset as % of the frame (--cover: the file is already cropped to fit) */
-.findy-media-frame--table img   { left: -5.68%; top: -5.79%; width: 105.79%; height: 112%; }
-.findy-media-frame--focus img   { left: -29.2%; top: 0; width: 129.29%; height: 100%; }
-.findy-media-frame--adriana img { left: -24.08%; top: -15.57%; width: 128%; height: 125.04%; }
-.findy-media-frame--cover img,
-.findy-media-frame--cover video { inset: 0; width: 100%; height: 100%; object-fit: cover; }
-
-/* Applying usability test results — 850-wide annotated screens (Figma 2162:1611) */
-.findy-usability-results {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* ── Solution ── */
-.fcs-media-card--padded.findy-figure--start { align-items: flex-start; }
-
-/* The assistance loop — three 232px states, 50px apart, on a pale blue strip that hugs them (Figma 2105:46071) */
-.findy-states {
-  box-sizing: border-box;
-  display: flex;
   gap: 50px;
-  max-width: 100%;
-  padding: var(--space-6);
-  border: 1px solid #9cd5f7;
-  background: rgba(206, 234, 251, 0.2);
+  padding: 0 var(--space-6);
 }
 
-.findy-state {
+.fy-state {
   flex: 0 1 232px;
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  overflow: hidden;
+  margin: 0;
 }
 
-.findy-state-img {
+.fy-state img {
   display: block;
-  width: 232px;
-  max-width: 100%;
+  width: 100%;
   aspect-ratio: 232 / 68;
   object-fit: cover;
 }
 
-.findy-state-text {
-  /* Label/Small, muted */
-  margin: 0;
+/* Label/Small, muted, centred */
+.fy-state figcaption {
   font-family: var(--font-body);
   font-size: 12px;
   line-height: normal;
+  text-align: center;
   color: var(--color-text-muted);
 }
 
-.findy-value-props {
-  display: flex;
+/* ── Phone figures, two per row: the clip, a 320 rule, then a Body/Small caption (Figma 2110:52180) ── */
+.fy-phones > figure { margin: 0; }
+
+.fy-phones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
-  margin-bottom: var(--space-4);
 }
 
-.findy-value-prop {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.findy-value-prop .fcs-icon { margin-bottom: var(--space-1); } /* Figma 4px spacer */
-
-.findy-value-title {
-  /* Heading/Card */
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: 20px;
-  line-height: normal;
-}
-
-.findy-value-text {
-  /* Body/Stat */
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: var(--leading-md);
-  color: var(--color-text-muted);
-}
-
-/* Phone figures — two per row */
-.findy-phone-row {
-  display: flex;
-  gap: var(--space-4);
-  margin-bottom: var(--space-4);
-}
-
-.fcs-media-card.findy-phone-figure {
-  flex: 1 1 0;
-  min-width: 0;
-  align-items: flex-start;
-  margin-bottom: 0;
-}
-
-.findy-phone-panel {
-  box-sizing: border-box;
+.fy-phone-stage {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-5);
-  width: 100%;
   padding: var(--space-8) 36px;
-  border-radius: var(--radius-2xs);
-  background: rgba(242, 243, 249, 0.75);
 }
 
-.findy-phone-caption {
-  /* Body/Small */
+.fy-phone {
+  display: block;
+  width: 282px;
+  max-width: 100%;
+  aspect-ratio: 282 / 560;
+  object-fit: contain;
+}
+
+.fy-phone-rule {
+  width: 320px;
+  max-width: 100%;
+  height: 1px;
+  border-radius: var(--radius-pill);
+  background: var(--color-divider);
+}
+
+/* Body/Small */
+.fy-phone-caption {
   width: 320px;
   max-width: 100%;
   margin: 0;
@@ -2414,26 +2200,14 @@
   text-align: center;
 }
 
-/* Phone gifs ship with their own bezel — Figma 282×560 slot */
-.findy-phone {
-  display: block;
-  flex-shrink: 0;
-  width: 282px;
-  max-width: 100%;
-  height: 560px;
-  object-fit: contain;
-}
+/* ── Photo crops: Figma's crop as image size and offset in % of the 408×233 frame ── */
+.ck-media-frame.fy-crop > img { position: absolute; max-width: none; object-fit: fill; }
+.ck-media-frame.fy-crop--table > img   { left: -5.68%; top: -5.79%; width: 105.79%; height: 112%; }
+.ck-media-frame.fy-crop--adriana > img { left: -24.08%; top: -15.57%; width: 128%; height: 125.04%; }
 
-/* ── Narrow screens: stack rows ── */
-@media (max-width: 1100px) {
-  .findy-pain-points,
-  .findy-value-props,
-  .findy-phone-row,
-  .findy-media-row,
-  .findy-states { flex-direction: column; align-items: stretch; }
-  .findy-pain-point { flex-basis: auto; }
-  .findy-media-frame { width: 100%; }
-  .fcs-media-card.findy-phone-figure { align-items: center; }
+@media (max-width: 900px) {
+  .fy-phones { grid-template-columns: minmax(0, 1fr); }
+  .fy-states { flex-direction: column; align-items: center; }
 }
 
 /* Up Next cards without a clip yet (Streets Brand System) show their still, covering the box like the clips */

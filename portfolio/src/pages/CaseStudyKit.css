@@ -1,0 +1,443 @@
+/* Case-study container kit (Figma Portfolio-v4 v5 case studies: Rocket Main 1536:179462, Findy Core 1657:189123,
+   D4A Main 2448:22).
+   Shared by every case study rebuilt on it; the page colour comes from --case-accent on .fcs-page--<page>.
+
+   Rules, taken from the Figma files and applied to every element of the same kind:
+   - Panel: --surface-figure fill, 1px --border-figure, --radius-figure, --shadow-figure, padding 32/24, gap 24.
+     Stat cards close to gap 8, cards (value props, next steps) to 16. Figures, lists, quotes are panels.
+   - Screen: any product mockup, photo or response card. --radius-screen, --shadow-card (Surface/Card).
+   - Tile: the hero and white cards / 40px icon tiles. --radius-tile, --shadow-card.
+   - Callout: white, --radius-screen, --shadow-card, accent Open Sans. Default 14/20, padding 10/12;
+     Compact 11/15, padding 8/10 (Figma "Breakdown / Callout" 2635:15631 / 2635:15633).
+   - Connector: 1.25 accent, square ends (Figma drew 1, 1.25, 1.45, 2 and 3; normalised to 1.25).
+   - Icons: Material Symbols glyphs, 20 in a 20 box, accent.
+   - Type: Caption/Figure for figure captions, Label/Eyebrow for a panel's own heading, Heading/Stat (Bold 24
+     accent) for card titles, Bold 40 accent for stat numbers, Body/Stat (16/28, 75%) for card copy.
+   - Pain point: a white tile (padding 24, gap 20, content at the bottom) with an accent chip (Bold 16, #fdfdfd,
+     padding 8/16, radius 4) above its art or stat, then Body/Strong title and Body/Reading copy 8 apart, 16 below.
+   - Rhythm: 16 between elements of a group, 56 between subsections and sections.
+   Annotated figures are drawn on their 850-wide Figma stage, scaled by --u (1 Figma px); below a 600px
+   figure the stage becomes the mockup with its callouts listed under it. */
+
+.ck-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--case-section-gap);
+}
+
+.ck-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ck-group > *,
+.ck-section > * {
+  margin: 0;
+}
+
+/* ── Hero (tile) ── */
+.ck-hero {
+  display: block;
+  width: 100%;
+  aspect-ratio: 900 / 520;
+  object-fit: cover;
+  border-radius: var(--radius-tile);
+  box-shadow: var(--shadow-card);
+  background: #fff;
+  overflow: hidden;
+}
+
+.ck-hero video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── Panel ── */
+.ck-panel {
+  background: var(--surface-figure);
+  border: 1px solid var(--border-figure);
+  border-radius: var(--radius-figure);
+  box-shadow: var(--shadow-figure);
+  padding: var(--space-8) var(--space-6);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.ck-panel > * {
+  margin: 0;
+}
+
+/* A figure whose artwork runs off the panel's bottom edge */
+.ck-panel--bleed {
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+/* Caption/Figure */
+.ck-caption {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-text-subtle);
+}
+
+.ck-panel-caption {
+  text-transform: uppercase;
+}
+
+/* A word whose casing is part of its name ("iOS") inside an uppercase caption */
+.ck-keep-case { text-transform: none; }
+
+/* Label/Eyebrow, a panel's own heading */
+.ck-panel-label {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+/* ── Three-up rows: stats, cards ── */
+.ck-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.ck-stat {
+  gap: var(--space-2);
+  justify-content: center;
+}
+
+.ck-stat-num {
+  font-family: var(--font-body);
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  line-height: normal;
+  color: var(--case-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Body/Stat */
+.ck-body-stat {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: var(--leading-md);
+  color: var(--color-text-muted);
+}
+
+/* Card: a panel with a title and copy, optionally led by an icon tile */
+.ck-card {
+  gap: var(--space-4);
+}
+
+/* Heading/Stat */
+.ck-card-title {
+  font-family: var(--font-body);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: normal;
+  color: var(--case-accent);
+}
+
+/* Row card: icon beside the title and copy (Figma "Principle" rows) */
+.ck-card--row {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.ck-card-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ck-card-copy > * { margin: 0; }
+
+/* Label/Eyebrow in italic sentence case, the lead-in to a row of pain points */
+.ck-lead {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-text-subtle);
+}
+
+/* ── Pain points ── */
+.ck-pain {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ck-pain-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-5);
+  padding: var(--space-6);
+}
+
+.ck-pain-chip {
+  align-self: flex-start;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-figure);
+  background: var(--case-accent);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fdfdfd;
+}
+
+.ck-pain-chip--wide { align-self: stretch; }
+
+.ck-pain-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ck-pain-text > * { margin: 0; }
+
+/* Body/Strong */
+.ck-pain-title {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: normal;
+}
+
+/* Body/Reading */
+.ck-pain-body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-lg);
+}
+
+/* ── Tiles ── */
+.ck-tile {
+  background: #fff;
+  border-radius: var(--radius-tile);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.ck-tile-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-tile);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ck-tile-icon img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* ── Icon list: rows 24 from a 1px divider on each side (Rocket 2638:21667, Findy 2107:50185) ── */
+.ck-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-6) * 2 + 1px);
+}
+
+.ck-list-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.ck-list-item + .ck-list-item {
+  position: relative;
+}
+
+.ck-list-item + .ck-list-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--space-6) * -1 - 1px);
+  height: 1px;
+  border-radius: var(--radius-pill);
+  background: var(--color-divider);
+}
+
+.ck-list-item p {
+  margin: 0;
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-lg);
+}
+
+/* ── Media row: two screens with captions under them (Findy 2105:46045) ── */
+.ck-media-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.ck-media {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin: 0;
+}
+
+.ck-media-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 408 / 233;
+}
+
+.ck-media-frame > img,
+.ck-media-frame > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── Figures ── */
+.ck-figure {
+  container-type: inline-size;
+}
+
+.ck-figure-media {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ck-screen {
+  background: #fff;
+  border-radius: var(--radius-screen);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* Annotated stage: Figma's 850-wide stage, every box in Figma px × --u */
+.ck-stage {
+  --u: calc(100cqw / 850);
+  position: relative;
+  width: 100%;
+  height: calc(var(--h) * var(--u));
+}
+
+.ck-stage-item {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  box-sizing: border-box;
+}
+
+.ck-stage-shot {
+  height: calc(var(--ih) * var(--u));
+}
+
+.ck-stage-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ck-callout {
+  margin: 0;
+  background: #fff;
+  border-radius: var(--radius-screen);
+  box-shadow: var(--shadow-card);
+  padding: calc(10 * var(--u)) calc(12 * var(--u));
+  font-family: var(--font-body);
+  font-size: calc(14 * var(--u));
+  font-weight: 400;
+  line-height: calc(20 * var(--u));
+  color: var(--case-accent);
+  white-space: pre-line;
+  z-index: 1;
+}
+
+.ck-callout--compact {
+  padding: calc(8 * var(--u)) calc(10 * var(--u));
+  font-size: calc(11 * var(--u));
+  line-height: calc(15 * var(--u));
+}
+
+.ck-connector {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--lh) * var(--u));
+  background: var(--case-accent);
+  pointer-events: none;
+}
+
+/* Narrow figures: the mockup at full width, its callouts listed beneath, connectors dropped */
+@container (max-width: 600px) {
+  .ck-stage {
+    --u: 1px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .ck-stage-item {
+    position: static;
+    width: auto;
+  }
+
+  .ck-stage-shot {
+    height: auto;
+  }
+
+  .ck-stage-shot img {
+    height: auto;
+  }
+
+  .ck-callout {
+    order: 1;
+  }
+
+  .ck-connector {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .ck-grid,
+  .ck-media-row {
+    grid-template-columns: 1fr;
+  }
+}

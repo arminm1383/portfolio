@@ -5,7 +5,6 @@ import HorizontalCarousel from '../components/HorizontalCarousel'
 import ArtifactCard from '../components/ArtifactCard'
 import { preloadTabImages } from '../lib/landingTabs'
 import LoopVideo, { type LoopVideoSource } from '../components/LoopVideo'
-import UwGraphic from '../components/UwGraphic'
 import { registerPageImages } from '../lib/pageAssets'
 import { useStagedReveal } from '../lib/pageReady'
 import introChip1 from '../assets/images/landing-intro-chip-1.png'
@@ -15,14 +14,13 @@ import introChip4 from '../assets/images/landing-intro-chip-4.png'
 import { ARTIFACTS, artifactCardId, type ArtifactKey } from '../lib/artifacts'
 
 import { ALL_WORK_POSTERS } from '../lib/workMedia'
-import { WORKS, LANDING_ORDER, cursorFor, type WorkKey } from '../lib/works'
+import { WORKS, CAROUSEL_ORDER, cursorFor } from '../lib/works'
 
 registerPageImages('/', [...ALL_WORK_POSTERS, introChip1, introChip2, introChip3, introChip4])
 
 interface WorkCardProps {
   artwork?: string
   video?: LoopVideoSource // looping clip instead of `artwork`
-  graphic?: 'uw' // live card art instead of either
   artworkAlt?: string
   title: string
   description?: string
@@ -35,7 +33,7 @@ interface WorkCardProps {
   overlay?: ReactNode // drawn over the artwork (e.g. a logo lockup)
 }
 
-export function WorkCard({ artwork, video, graphic, artworkAlt, title, description, isGif, to, href, objectPosition, className, hideCaption, overlay }: WorkCardProps) {
+export function WorkCard({ artwork, video, artworkAlt, title, description, isGif, to, href, objectPosition, className, hideCaption, overlay }: WorkCardProps) {
   const imgRef = useRef<HTMLImageElement>(null)
   const artworkRef = useRef<HTMLDivElement>(null)
 
@@ -70,8 +68,6 @@ export function WorkCard({ artwork, video, graphic, artworkAlt, title, descripti
 
   const image = video ? (
     <LoopVideo src={video} label={artworkAlt} style={objectPosition ? { objectPosition } : undefined} />
-  ) : graphic === 'uw' ? (
-    <UwGraphic label={artworkAlt} />
   ) : artwork && (
     <img
       ref={imgRef}
@@ -114,11 +110,6 @@ export function WorkCard({ artwork, video, graphic, artworkAlt, title, descripti
 
   return <div className={cls} data-cursor={cursorVariant} {...hover}>{content}</div>
 }
-
-// Carousel order (Figma 2509:1407): Findy, Rocket Copilot, Streets Enterprise System, Design 4 Access, then the
-// rest in the landing's reading order
-const CAROUSEL_LEAD: WorkKey[] = ['findy', 'rocket', 'streets', 'd4a']
-const CAROUSEL_WORKS: WorkKey[] = [...CAROUSEL_LEAD, ...LANDING_ORDER.filter(key => !CAROUSEL_LEAD.includes(key))]
 
 // Figma intro (2509:1392): two lines of text, each phrase followed by an icon chip. `variant` picks the chip's image
 // box and crop (Home.css), as each Figma image has its own size, and the artifact card it opens (lib/artifacts.ts)
@@ -229,7 +220,7 @@ export default function Home() {
           />
         ))}
         <HorizontalCarousel className="landing-carousel" label="Selected work" captureScroll>
-          {CAROUSEL_WORKS.map(key => {
+          {CAROUSEL_ORDER.map(key => {
             const { title, description, alt, ...w } = WORKS[key]
             return (
               <WorkCard

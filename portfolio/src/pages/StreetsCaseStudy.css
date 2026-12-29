@@ -5,7 +5,7 @@
    ══════════════════════════════════════════════════════════ */
 .fcs-page--streets { --case-accent: #14651b; }
 
-/* Sidebar tabs scroll a section so its label lands level with BACK (y=100): 100 − the section's 56px padding */
+/* Sidebar tabs scroll a section so its label lands level with the first tab (y=100): 100 − the section's 56px padding */
 .fcs-page--streets .fcs-section[id] { scroll-margin-top: calc(var(--case-pad-y) - var(--case-section-gap)); }
 
 /* ── Header hero: 779×450, radius 12, the Streets clip, fitted whole over #f4f2f5 as on the landing card ── */

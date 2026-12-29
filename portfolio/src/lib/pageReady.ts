@@ -71,7 +71,7 @@ export function waitForPage(root: ParentNode = document): Promise<void> {
 
 // For pages without the gif (case studies): hold the whole page until its fonts and images are ready,
 // then fade it in — nothing renders in a fallback font or loads in visibly.
-export function useRevealWhenReady(selectors: string[] = ['.top-navbar', '.fcs-page']) {
+export function useRevealWhenReady(selectors: string[] = ['.fcs-page']) {
   useLayoutEffect(() => {
     const targets = selectors.join(',')
     gsap.set(targets, { opacity: 0 })

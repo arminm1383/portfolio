@@ -1,62 +1,58 @@
-import { useState, useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import { useState, useEffect, useRef, type ReactNode } from 'react'
 import UpNext from '../components/UpNext'
 import LoopVideo, { type LoopVideoSource } from '../components/LoopVideo'
-import findyHeroMp4    from '../assets/images/findy-cs-hero.mp4'
-import findyHeroWebm   from '../assets/images/findy-cs-hero.webm'
-import findyHeroPoster from '../assets/images/findy-cs-hero-poster.jpg'
 import './FindyCaseStudy.css'
+import { Stats, Card, IconList, Figure, MediaRow, PainPoint, type Callout, type Box } from '../components/CaseStudyKit'
 import TopNavbar from '../components/TopNavbar'
 import { useRevealWhenReady } from '../lib/pageReady'
 
+import findyHeroMp4    from '../assets/images/findy-cs-hero.mp4'
+import findyHeroWebm   from '../assets/images/findy-cs-hero.webm'
+import findyHeroPoster from '../assets/images/findy-cs-hero-poster.jpg'
 import bubbleDetective  from '../assets/images/findy-v2-detective.svg'
 import bubbleZen        from '../assets/images/findy-v2-zen.svg'
 import headphones       from '../assets/images/findy-v2-headphones.svg'
 import bubbleClumsy     from '../assets/images/findy-v2-clumsy.svg'
-import competitors      from '../assets/images/findy-v2-competitors.png'
 import tableSetup       from '../assets/images/findy-v2-table-setup.jpg'
 import usabilityShot    from '../assets/images/findy-v2-usability.jpg'
 import adrianaHomes     from '../assets/images/findy-v2-adriana-homes.jpg'
-import usabilityResults from '../assets/images/findy-v2-usability-results.png'
 import stateDefault     from '../assets/images/findy-v2-state-default.png'
 import stateListening   from '../assets/images/findy-v2-state-listening.png'
 import stateAssisting   from '../assets/images/findy-v2-state-assisting.png'
 import demoDay          from '../assets/images/findy-v2-demo-day.jpg'
+import iosAccessibility    from '../assets/images/findy-cs-ios-accessibility.webp'
+import usabilityIterations from '../assets/images/findy-cs-usability-iterations.webp'
 import researchSetupWebm   from '../assets/images/findy-v2-research-setup.webm'
 import researchSetupMp4    from '../assets/images/findy-v2-research-setup.mp4'
 import researchSetupPoster from '../assets/images/findy-v2-research-setup-poster.jpg'
 import focusGroupWebm   from '../assets/images/findy-v2-focus-group.webm'
 import focusGroupMp4    from '../assets/images/findy-v2-focus-group.mp4'
 import focusGroupPoster from '../assets/images/findy-v2-focus-group-poster.jpg'
-import phoneHomeWebm   from '../assets/images/findy-v2-phone-home.webm'
-import phoneHomeMp4    from '../assets/images/findy-v2-phone-home.mp4'
-import phoneHomePoster from '../assets/images/findy-v2-phone-home-poster.jpg'
-import phoneSpotlightWebm   from '../assets/images/findy-v2-phone-spotlight.webm'
-import phoneSpotlightMp4    from '../assets/images/findy-v2-phone-spotlight.mp4'
-import phoneSpotlightPoster from '../assets/images/findy-v2-phone-spotlight-poster.jpg'
-import phoneNavigationWebm   from '../assets/images/findy-v2-phone-navigation.webm'
-import phoneNavigationMp4    from '../assets/images/findy-v2-phone-navigation.mp4'
-import phoneNavigationPoster from '../assets/images/findy-v2-phone-navigation-poster.jpg'
-import phonePayWebm   from '../assets/images/findy-v2-phone-pay.webm'
-import phonePayMp4    from '../assets/images/findy-v2-phone-pay.mp4'
-import phonePayPoster from '../assets/images/findy-v2-phone-pay-poster.jpg'
-import iconExplore      from '../assets/images/cs-icon-explore.svg'
-import iconPalette      from '../assets/images/cs-icon-palette.svg'
-import iconForum        from '../assets/images/cs-icon-forum.svg'
-import iconSchool       from '../assets/images/cs-icon-school.svg'
-import iconAllInclusive from '../assets/images/cs-icon-all-inclusive.svg'
-import iconPhoneIphone  from '../assets/images/cs-icon-phone-iphone.svg'
-import iconSupportAgent from '../assets/images/cs-icon-support-agent.svg'
+import phoneHomeWebm   from '../assets/images/findy-cs-phone-home.webm'
+import phoneHomeMp4    from '../assets/images/findy-cs-phone-home.mp4'
+import phoneHomePoster from '../assets/images/findy-cs-phone-home-poster.jpg'
+import phoneSpotlightWebm   from '../assets/images/findy-cs-phone-spotlight.webm'
+import phoneSpotlightMp4    from '../assets/images/findy-cs-phone-spotlight.mp4'
+import phoneSpotlightPoster from '../assets/images/findy-cs-phone-spotlight-poster.jpg'
+import phoneNavigationWebm   from '../assets/images/findy-cs-phone-navigation.webm'
+import phoneNavigationMp4    from '../assets/images/findy-cs-phone-navigation.mp4'
+import phoneNavigationPoster from '../assets/images/findy-cs-phone-navigation-poster.jpg'
+import phonePayWebm   from '../assets/images/findy-cs-phone-pay.webm'
+import phonePayMp4    from '../assets/images/findy-cs-phone-pay.mp4'
+import phonePayPoster from '../assets/images/findy-cs-phone-pay-poster.jpg'
+import iconExplore      from '../assets/images/findy-cs-icon-explore.svg'
+import iconPalette      from '../assets/images/findy-cs-icon-palette.svg'
+import iconForum        from '../assets/images/findy-cs-icon-forum.svg'
+import iconSchool       from '../assets/images/findy-cs-icon-school.svg'
+import iconAllInclusive from '../assets/images/findy-cs-icon-all-inclusive.svg'
+import iconPhoneIphone  from '../assets/images/findy-cs-icon-phone-iphone.svg'
+import iconSupportAgent from '../assets/images/findy-cs-icon-support-agent.svg'
 
-// The landing card's Findy loop (findy-work-loop) re-cut for the 779×450 hero: the 1280×720 source cropped 17px a
-// side to 1246×720 (the frame's 779:450), never upscaled. That is 1.6x the box; the source is the ceiling
+// The landing card's Findy loop re-cut for the 900×520 hero (the same 779:450 aspect): 1246×720, the source's full height
 const FINDY_HERO_VIDEO: LoopVideoSource = { webm: findyHeroWebm, mp4: findyHeroMp4, poster: findyHeroPoster }
 
-// Figma sidebar tabs (1657:189080), one per labelled section, in page order. Research covers the
-// unlabelled competitor and usability-testing sections that follow it.
-// Every animation on this page ships as video, like the landing's work cards (WebM + MP4 + poster): 2x sharp at a fraction of the
-// size of an animated WebP. The phone clips carry the panel colour (#f2f3f7) behind their transparent corners. Spotlight & dimming is
-// trimmed to start after the screen recording's first 5.5 seconds (the status-bar glitch) so the loop never shows it.
+// Phone clips are 564×1120 (2x the 282×560 box) on the figure surface #f0efee, which shows through the bezel corners.
+// Spotlight & dimming starts 5.5s into the recording so the status-bar glitch never plays.
 const RESEARCH_SETUP_VIDEO: LoopVideoSource = { webm: researchSetupWebm, mp4: researchSetupMp4, poster: researchSetupPoster }
 const FOCUS_GROUP_VIDEO: LoopVideoSource = { webm: focusGroupWebm, mp4: focusGroupMp4, poster: focusGroupPoster }
 const PHONE_HOME_VIDEO: LoopVideoSource = { webm: phoneHomeWebm, mp4: phoneHomeMp4, poster: phoneHomePoster }
@@ -84,35 +80,76 @@ const ROLE_ITEMS = [
 ]
 
 const PAIN_POINTS = [
-  { chip: 'Confusion',   title: 'Confusion creates friction',          text: 'Navigational confusion without clarity is the source of users’ core struggles.' },
-  { chip: 'Exclusion',   title: 'Exclusion hinders empowerment',       text: 'Without support tailored to their dynamic needs, users feel neglected.' },
-  { chip: 'Frustration', title: 'Frustration results from overwhlem',  text: 'Overwhelming interfaces fuel frustration and distaste towards tech.' },
+  { chip: 'Confusion',   title: 'Confusion creates friction',         text: 'Navigational confusion without clarity is the source of users’ core struggles.' },
+  { chip: 'Exclusion',   title: 'Exclusion hinders empowerment',      text: 'Without support tailored to their dynamic needs, users feel neglected.' },
+  { chip: 'Frustration', title: 'Frustration results from overwhlem', text: 'Overwhelming interfaces fuel frustration and distaste towards tech.' },
+]
+
+const PAIN_ART: ReactNode[] = [
+  <img src={bubbleDetective} alt="" className="fy-bubble fy-bubble--detective" draggable={false} />,
+  <div className="fy-bubble fy-bubble--listening">
+    <img src={bubbleZen} alt="" className="fy-bubble-zen" draggable={false} />
+    <img src={headphones} alt="" className="fy-bubble-headphones" draggable={false} />
+  </div>,
+  <img src={bubbleClumsy} alt="" className="fy-bubble fy-bubble--clumsy" draggable={false} />,
 ]
 
 const STATES = [
-  { label: 'DEFAULT',   img: stateDefault,   text: 'Always waiting on screen for user input.' },
-  { label: 'LISTENING', img: stateListening, text: 'Findy records user audio, a research-validated form of input.' },
-  { label: 'ASSISTING', img: stateAssisting, text: 'Findy guides step by step, with a menu for support whenever needed.' },
+  { img: stateDefault,   alt: 'Findy at rest',      text: 'Always waiting on screen for user input.' },
+  { img: stateListening, alt: 'Findy listening',    text: 'Findy records user audio, a research-validated form of input.' },
+  { img: stateAssisting, alt: 'Findy assisting',    text: 'Findy guides step by step, with a menu for support whenever needed.' },
 ]
 
 const VALUE_PROPS = [
-  { icon: iconAllInclusive, title: 'Persistent Support', text: 'Findy is available on any screen, at any time, so seniors never have to go looking for help.' },
-  { icon: iconPhoneIphone,  title: 'iOS Ecosystem',      text: 'Rather than forcing users to learn a completely new experience, Findy is integrated directly into iOS.' },
-  { icon: iconSupportAgent, title: 'Friendly Assistant', text: 'Findy is not just a tool, but a tech-support style assistant that feels like a patient helper.' },
+  { icon: iconAllInclusive, title: 'Persistent Support', text: 'We wanted our solution to be available on any screen, at any time, so seniors never have to go looking for help.' },
+  { icon: iconPhoneIphone,  title: 'iOS Ecosystem',      text: 'Rather than forcing users to learn a completely new experience, our solution is integrated directly into iOS.' },
+  { icon: iconSupportAgent, title: 'Friendly Assistant', text: 'We wanted our approach to be more than a tool, to be a tech-support style assistant that feels like a friend.' },
 ]
 
-function PhoneFigure({ label, caption, children }: { label: string; caption: string; children: React.ReactNode }) {
-  return (
-    <div className="fcs-media-card fcs-media-card--padded findy-phone-figure">
-      <p className="fcs-media-card-label">{label}</p>
-      <div className="findy-phone-panel">
-        {children}
-        <div className="fcs-divider" />
-        <p className="findy-phone-caption">{caption}</p>
-      </div>
-    </div>
-  )
-}
+const PHONES = [
+  [
+    { label: 'ON THE HOME SCREEN', video: PHONE_HOME_VIDEO, alt: 'Findy listening on the iOS home screen',
+      caption: 'The main button ensures Findy is apparent, readily-available, and easy to interact with.' },
+    { label: 'SPOTLIGHT & DIMMING', video: PHONE_SPOTLIGHT_VIDEO, alt: 'Findy dimming the screen to spotlight one control',
+      caption: 'After talking to experts in aging psychology, we added spotlight/dimming to guide seniors’ focus' },
+  ],
+  [
+    { label: 'ASSISTED NAVIGATION WITH GUIDED CHECKS', video: PHONE_NAVIGATION_VIDEO, alt: 'Findy asking before redirecting to another app',
+      caption: 'Before every redirect, the user is informed and prompted, ensuring seniors are the ones in control, not their phones.' },
+    { label: 'CONNECTIVITY WITH APPLE PAY', video: PHONE_PAY_VIDEO, alt: 'Findy completing a purchase with Apple Pay',
+      caption: 'By synching with Apple Pay, transactions are simplified without burderning users hesitant to share financial information.' },
+  ],
+]
+
+// Annotated figures: Figma boxes on the 850-wide stage (Core 1657:189123)
+const IOS_CALLOUTS: Callout[] = [
+  { at: [0, 103.76, 202.12, 87.57], compact: true,
+    text: 'Seniors main concern with buttons is not pressing the wrong button, its figuring out how to go back' },
+  { at: [647.88, 119.74, 202.12, 161.66], compact: true,
+    text: 'Seniors don’t want a stripped back experience that removes critical features.\n\nThey want the same level of dignity and empowerment as other users, just with a slight helping hand.' },
+]
+const IOS_LINES: Box[] = [
+  [202.54, 119.95, 110.61, 1.25], [556.36, 17.02, 31.54, 1.25], [586.45, 17.02, 1.25, 404.04],
+  [556.98, 419.6, 30.92, 1.25], [586.45, 199.01, 61.43, 1.25],
+]
+
+const ITERATION_CALLOUTS: Callout[] = [
+  { at: [0, 88.82, 133.02, 92.97], compact: true,
+    text: 'The old mascot was intended to simplistically guide attention, but its relevance was unclear.' },
+  { at: [0, 213.54, 119.95, 157.92], compact: true,
+    text: 'Options are unclear and navigation is poorly accounted for.\n\nWhile it does simplify the flow, this menu does not bring users clarity.' },
+  { at: [725.07, 54.99, 124.93, 125.34], compact: true,
+    text: 'Redirects are always communicated to the user, as unclear transitions where an incredibly common pain point seen in elderly users.' },
+  { at: [670.08, 193.82, 124.1, 190.3], compact: true,
+    text: 'Control is in the users’ hands at all time.\n\nTotal interactions are kept minimal, and the ability to ask questions provides users with a call to action if they are confused.' },
+]
+const ITERATION_LINES: Box[] = [
+  [630.03, 58.11, 53.96, 1.25], [682.74, 58.11, 1.25, 135.72], [705.36, 62.88, 19.71, 1.25], [705.36, 62.88, 1.25, 92.97],
+  [614.88, 154.6, 91.72, 1.25], [133.02, 117.87, 54.99, 1.25], [137.59, 141.11, 26.77, 1.25], [136.96, 141.11, 1.25, 233.87],
+  [136.96, 373.74, 26.98, 1.25], [119.95, 256.91, 17.02, 1.25], [630.03, 371.46, 40.05, 1.25],
+]
+
+const RESEARCH_BODY = 'By actually talking to elderly users, it became clear how beautifully unique this core group was. Instead of simply making assumptions about how elderly users act, we now understood the specific pain points they come across every day.'
 
 export default function FindyCaseStudy() {
   useRevealWhenReady()
@@ -196,7 +233,6 @@ export default function FindyCaseStudy() {
       <div className="fcs-body">
 
         <aside className="fcs-sidebar">
-          <Link to="/" className="fcs-nav-back">Back</Link>
           <nav className="fcs-nav">
             {NAV_ITEMS.map(({ id, label }) => (
               <button
@@ -228,16 +264,12 @@ export default function FindyCaseStudy() {
                   ))}
                 </ul>
               </div>
-              <p className="fcs-section-body fcs-section-body--muted findy-intro">
-                Findy is a B2B AI companion designed to be built into iOS to assist elderly users. Grounded in hands-on research, Findy
-                takes on an innovative approach towards addressing elderly care through its AI-powered native
-                integration into local interfaces.
+              <p className="fcs-section-body fcs-section-body--muted">
+                Findy is an AI companion built into iOS to assist elderly users. Grounded in hands-on research, Findy takes
+                on an innovative approach towards addressing elderly care through its AI-powered native integration into
+                local interfaces.
               </p>
-              {/* Figma hero frame (779×450, radius 12) playing the landing card's clip: the cyan/periwinkle loop with the
-                  Apple | accessibility lockup, cover-cropped to the frame (only gradient is trimmed at the sides) */}
-              <div className="findy-hero">
-                <LoopVideo src={FINDY_HERO_VIDEO} label="Findy: Apple and accessibility lockup on a cyan and periwinkle gradient" />
-              </div>
+              <LoopVideo src={FINDY_HERO_VIDEO} label="Findy: Apple and accessibility lockup on a cyan and periwinkle gradient" className="ck-hero" />
               <div className="fcs-tags">
                 <div className="fcs-tag">
                   <span className="fcs-tag-label">Role</span>
@@ -264,223 +296,158 @@ export default function FindyCaseStudy() {
             </header>
 
             {/* ── Background ── */}
-            <section className="fcs-section" id="background">
-              <span className="fcs-section-label">Background</span>
-              <h2 className="fcs-section-heading">
-                How could we bring hands-on care to seniors without complicating their screens?
-              </h2>
-              <p className="fcs-section-body">
-                As our team ideated concepts towards helping others navigate the unknown, we shared memories helping
-                out our grandparents with their phones. Whenever faced with trouble, the nurturing support of another
-                individual patiently guiding them resonated, and we were inspired to scale that experience for those
-                without nearby family or support.
-              </p>
-              <div className="fcs-card fcs-role-card">
-                <p className="fcs-card-label">My role as Lead UI/UX Designer</p>
-                {ROLE_ITEMS.map((item, i) => (
-                  <div key={item.icon} className="fcs-role-group">
-                    {i > 0 && <div className="fcs-divider" />}
-                    <div className="fcs-role-item">
-                      <img src={item.icon} alt="" className="fcs-icon" aria-hidden draggable={false} />
-                      <p className="fcs-role-text">{item.text}</p>
-                    </div>
-                  </div>
-                ))}
+            <section className="fcs-section ck-section" id="background">
+              <div className="ck-group">
+                <span className="fcs-section-label">Background</span>
+                <h2 className="fcs-section-heading">
+                  How could we bring hands-on care to seniors without complicating their screens?
+                </h2>
+                <p className="fcs-section-body">
+                  As our team ideated concepts towards helping others navigate the unknown, we shared memories helping out
+                  our grandparents with their phones. Whenever faced with trouble, the nurturing support of another
+                  individual patiently guiding them resonated, and we were inspired to scale that experience for those
+                  without nearby family or support.
+                </p>
+                <IconList label="My role as Lead UI/UX Designer" items={ROLE_ITEMS} />
               </div>
             </section>
 
             {/* ── Problem ── */}
-            <section className="fcs-section" id="problem">
-              <span className="fcs-section-label">Problem</span>
-              <h2 className="fcs-section-heading">
-                As tech embeds itself deeper within everyday interactions, seniors are left navigating unfamiliar
-                systems on their own.
-              </h2>
-              <p className="findy-problem-lead">leading to feelings of....</p>
-              <div className="findy-pain-points">
-                {PAIN_POINTS.map((point, i) => (
-                  <div key={point.chip} className="findy-pain-point">
-                    <div className="findy-pain-card">
-                      <div className="findy-pain-chip-row"><span className="findy-pain-chip">{point.chip}</span></div>
-                      <div className="findy-pain-art" aria-hidden>
-                        {i === 0 && <img src={bubbleDetective} alt="" className="findy-bubble findy-bubble--detective" draggable={false} />}
-                        {i === 1 && (
-                          <div className="findy-bubble findy-bubble--listening">
-                            <img src={bubbleZen} alt="" className="findy-bubble-zen" draggable={false} />
-                            <img src={headphones} alt="" className="findy-bubble-headphones" draggable={false} />
-                          </div>
-                        )}
-                        {i === 2 && <img src={bubbleClumsy} alt="" className="findy-bubble findy-bubble--clumsy" draggable={false} />}
-                      </div>
-                    </div>
-                    <div className="findy-pain-text">
-                      <p className="findy-pain-title">{point.title}</p>
-                      <p className="findy-pain-body">{point.text}</p>
-                    </div>
-                  </div>
-                ))}
+            <section className="fcs-section ck-section" id="problem">
+              <div className="ck-group">
+                <span className="fcs-section-label">Problem</span>
+                <h2 className="fcs-section-heading">
+                  As tech embeds itself deeper within everyday interactions, seniors are left navigating unfamiliar
+                  systems on their own.
+                </h2>
+                <p className="ck-lead">leading to feelings of....</p>
+                <div className="ck-grid">
+                  {PAIN_POINTS.map((point, i) => (
+                    <PainPoint key={point.chip} chip={point.chip} title={point.title}
+                      art={<div className="fy-pain-art" aria-hidden>{PAIN_ART[i]}</div>}>
+                      {point.text}
+                    </PainPoint>
+                  ))}
+                </div>
               </div>
             </section>
 
             {/* ── Research ── */}
-            <section className="fcs-section" id="research">
-              <span className="fcs-section-label">Research</span>
-              <h2 className="fcs-section-heading">
-                To actually understand the problem, we needed to talk to those who knew best...actual seniors!
-              </h2>
-              <div className="fcs-media-card fcs-media-card--padded">
-                <p className="fcs-media-card-label">CONDUCTING RESEARCH IN PERSON</p>
-                <div className="findy-media-row">
-                  <figure className="findy-media">
-                    <div className="findy-media-frame findy-media-frame--cover">
-                      <LoopVideo src={RESEARCH_SETUP_VIDEO} label="Setting up at the Huntington Beach Council of Aging" />
-                    </div>
-                    <figcaption className="fcs-media-card-label">Setting Up at the Huntington Beach Council of Aging</figcaption>
-                  </figure>
-                  <figure className="findy-media">
-                    <div className="findy-media-frame findy-media-frame--cover">
-                      <LoopVideo src={FOCUS_GROUP_VIDEO} label="Focus group with individuals aged 75-90+" />
-                    </div>
-                    <figcaption className="fcs-media-card-label">Focus Group with Individuals Aged 75-90+</figcaption>
-                  </figure>
-                </div>
+            <section className="fcs-section ck-section" id="research">
+              <div className="ck-group">
+                <span className="fcs-section-label">Research</span>
+                <h2 className="fcs-section-heading">
+                  To actual understand the problem, we needed to talk to those who knew best: actual seniors!
+                </h2>
+                <MediaRow caption="Conducting research in person" items={[
+                  { caption: 'Setting Up at the Huntington Beach Council of Aging', alt: '',
+                    video: <LoopVideo src={RESEARCH_SETUP_VIDEO} label="Setting up at the Huntington Beach Council of Aging" /> },
+                  { caption: 'Focus Group with Individuals Aged 75-90+', alt: '',
+                    video: <LoopVideo src={FOCUS_GROUP_VIDEO} label="Focus group with individuals aged 75-90+" /> },
+                ]} />
+                <p className="fcs-section-body">{RESEARCH_BODY}</p>
               </div>
-              <p className="fcs-section-body">
-                By actually talking to elderly users, it became clear how beautifully unique this core group was.
-                Instead of simply making assumptions about how elderly users act, we now understood the specific pain
-                points they come across every day.
-              </p>
-            </section>
-
-            <section className="fcs-section">
-              <h2 className="fcs-section-heading">Analyzing Competitors Revealed Gaps in Approaches to Senior Care</h2>
-              <div className="fcs-media-card fcs-media-card--padded findy-figure--bleed">
-                <p className="fcs-media-card-label">BREAKING DOWN iOS ACCESSIBILITY MODE</p>
-                <img src={competitors} alt="Breakdown of iOS Assistive Access" className="findy-competitors" draggable={false} />
-              </div>
-            </section>
-
-            <section className="fcs-section">
-              <h2 className="fcs-section-heading">
-                Usability testing helped us identify navigational challenges within our design
-              </h2>
-              <div className="fcs-media-card fcs-media-card--padded">
-                <p className="fcs-media-card-label">CONDUCTING RESEARCH IN PERSON</p>
-                <div className="findy-media-row">
-                  <figure className="findy-media">
-                    <div className="findy-media-frame findy-media-frame--adriana">
-                      <img src={adrianaHomes} alt="Adriana Elderly Homes" draggable={false} />
-                    </div>
-                    <figcaption className="fcs-media-card-label">Adriana Elderly Homes</figcaption>
-                  </figure>
-                  <figure className="findy-media">
-                    <div className="findy-media-frame findy-media-frame--cover">
-                      <img src={usabilityShot} alt="A senior taking an assisted usability test" draggable={false} />
-                    </div>
-                    <figcaption className="fcs-media-card-label">Conducting Assisted Usability Tests</figcaption>
-                  </figure>
-                </div>
-              </div>
-              <p className="fcs-section-body">
-                By actually talking to elderly users, it became clear how beautifully unique this core group was.
-                Instead of simply making assumptions about how elderly users act, we now understood the specific pain
-                points they come across every day.
-              </p>
-              {/* Figma 2162:1611 — annotated before → after screens */}
-              <div className="fcs-media-card fcs-media-card--padded findy-figure--start">
-                <p className="fcs-media-card-label">APPLYING USABILITY TEST RESULTS ACROSS ITERATIONS</p>
-                <img
-                  src={usabilityResults}
-                  alt="Findy before and after usability testing, annotated with what each iteration changed"
-                  className="findy-usability-results"
-                  draggable={false}
+              <div className="ck-group">
+                <h2 className="fcs-section-heading">Analyzing iOS Accessibility Mode Revealed Gaps in Senior Care</h2>
+                <p className="fcs-section-body">
+                  Immediately, we recognized gaps in Apple’s current options tailored for seniors and sought after building
+                  a boundary-defining experience for iOS that would better recognize elderly users’ voices and needs.
+                </p>
+                <Figure
+                  caption={<>Breaking down <span className="ck-keep-case">iOS</span> Accessibility Mode</>}
+                  height={430}
+                  bleed
+                  shots={[{ src: iosAccessibility, at: [0, 0, 850, 430], alt: 'iOS Assistive Access home screen and an app screen' }]}
+                  callouts={IOS_CALLOUTS}
+                  lines={IOS_LINES}
                 />
+                <p className="fcs-section-body">
+                  Apple’s current accessibility mode simple strips the iPhone to too bare bones of a state where seniors
+                  even felt acceptable using it. Our approach, instead of removing or limiting features, focussed on
+                  redefining the iPhone’s standard interface to create an experience that felt much more guided, optional,
+                  and alive then Apple’s offerings.
+                </p>
+                <div className="ck-grid">
+                  {VALUE_PROPS.map(v => <Card key={v.title} icon={v.icon} title={v.title}>{v.text}</Card>)}
+                </div>
               </div>
             </section>
 
             {/* ── Solution ── */}
-            <section className="fcs-section" id="solution">
-              <span className="fcs-section-label">Solution</span>
-              <h2 className="fcs-section-heading">
-                A conversational assistant built to integrate directly within already comfortable experiences.
-              </h2>
-              <div className="fcs-media-card fcs-media-card--padded findy-figure--start">
-                <p className="fcs-media-card-label">THE ASSISTANCE LOOP</p>
-                <div className="findy-states">
-                  {STATES.map(state => (
-                    <div key={state.label} className="findy-state">
-                      <p className="fcs-media-card-label">{state.label}</p>
-                      <img src={state.img} alt="" className="findy-state-img" draggable={false} />
-                      <p className="findy-state-text">{state.text}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="findy-value-props">
-                {VALUE_PROPS.map(prop => (
-                  <div key={prop.title} className="fcs-card findy-value-prop">
-                    <img src={prop.icon} alt="" className="fcs-icon fcs-icon--lg" aria-hidden draggable={false} />
-                    <p className="findy-value-title">{prop.title}</p>
-                    <p className="findy-value-text">{prop.text}</p>
+            <section className="fcs-section ck-section" id="solution">
+              <div className="ck-group">
+                <span className="fcs-section-label">Solution</span>
+                <h2 className="fcs-section-heading fy-heading-accent">
+                  A conversational assistant built to integrate directly within already comfortable experiences.
+                </h2>
+                <figure className="ck-panel">
+                  <figcaption className="ck-caption ck-panel-caption">Different states communicate guidance</figcaption>
+                  <div className="fy-states">
+                    {STATES.map(state => (
+                      <figure key={state.alt} className="fy-state">
+                        <img src={state.img} alt={state.alt} draggable={false} />
+                        <figcaption>{state.text}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </figure>
+                <p className="fcs-section-body">
+                  Findy redefines what it means for seniors to interact with their mobile devices. Instead of asking them
+                  to learn something new, it works inside the system they already know.
+                </p>
+                {PHONES.map((row, r) => (
+                  <div key={r} className="fy-phones">
+                    {row.map(p => (
+                      <figure key={p.label} className="ck-panel">
+                        <figcaption className="ck-caption ck-panel-caption">{p.label}</figcaption>
+                        <div className="fy-phone-stage">
+                          <LoopVideo src={p.video} label={p.alt} className="fy-phone" />
+                          <div className="fy-phone-rule" />
+                          <p className="fy-phone-caption">{p.caption}</p>
+                        </div>
+                      </figure>
+                    ))}
                   </div>
                 ))}
               </div>
-              <p className="fcs-section-body">
-                Findy redefines what it means for seniors to interact with their mobile devices. Instead of asking
-                them to learn something new, it works inside the system they already know.
-              </p>
-              <div className="findy-phone-row">
-                <PhoneFigure label="THE MAIN INTERACTION - HOME" caption="The main button ensures Findy is apparent, readily-available, and easy to interact with.">
-                  <LoopVideo src={PHONE_HOME_VIDEO} label="Findy listening on the iOS home screen" className="findy-phone" />
-                </PhoneFigure>
-                <PhoneFigure label="SPOTLIGHT & DIMMING" caption="After talking to experts in aging psychology, we added spotlight/dimming to guide seniors’ focus">
-                  <LoopVideo src={PHONE_SPOTLIGHT_VIDEO} label="Findy dimming the screen to spotlight one control" className="findy-phone" />
-                </PhoneFigure>
-              </div>
-              <div className="findy-phone-row">
-                <PhoneFigure label="ASSISTED NAVIGATION WITH GUIDED CHECKS" caption="Before every redirect, the user is informed and prompted, ensuring seniors are the ones in control, not their phones.">
-                  <LoopVideo src={PHONE_NAVIGATION_VIDEO} label="Findy asking before redirecting to another app" className="findy-phone" />
-                </PhoneFigure>
-                <PhoneFigure label="CONNECTIVITY WITH APPLE PAY" caption="By synching with Apple Pay, transactions are simplified without burderning users hesitant to share financial information.">
-                  <LoopVideo src={PHONE_PAY_VIDEO} label="Findy completing a purchase with Apple Pay" className="findy-phone" />
-                </PhoneFigure>
+              <div className="ck-group">
+                <h2 className="fcs-section-heading">
+                  Usability testing helped us identify navigational challenges within our design
+                </h2>
+                <MediaRow caption="Conducting research in person" items={[
+                  { caption: 'Adriana Elderly Homes', alt: 'Adriana Elderly Homes', img: adrianaHomes, frame: 'fy-crop fy-crop--adriana' },
+                  { caption: 'Conducting Assisted Usability Tests', alt: 'A senior taking an assisted usability test', img: usabilityShot },
+                ]} />
+                <p className="fcs-section-body">{RESEARCH_BODY}</p>
+                <Figure
+                  caption="Applying usability test results across iterations"
+                  height={462}
+                  shots={[{ src: usabilityIterations, at: [0, 0, 850, 462], alt: 'Findy before and after usability testing' }]}
+                  callouts={ITERATION_CALLOUTS}
+                  lines={ITERATION_LINES}
+                />
               </div>
             </section>
 
             {/* ── Reflection ── */}
-            <section className="fcs-section" id="reflections">
-              <span className="fcs-section-label">Reflection</span>
-              <h2 className="fcs-section-heading">Every insight, feature, and flow, was shaped by genuine conversation</h2>
-              <p className="fcs-section-body">
-                Findy won first place as part of a case study competition hosted by Design @ UCI, proving that creative
-                vision and a dedication towards connecting with users is key towards building resonant emerging
-                interfaces.
-              </p>
-              <div className="fcs-stats">
-                {[['15', 'In-person interviews'], ['3 → 3', 'Insights mapped to features'], ['1st', 'Place, Design @ UCI competition']].map(([num, label]) => (
-                  <div key={label} className="fcs-stat">
-                    <span className="fcs-stat-num">{num}</span>
-                    <span className="fcs-stat-label">{label}</span>
-                  </div>
-                ))}
-              </div>
-              {/* Figma 2157:1597 */}
-              <div className="fcs-media-card fcs-media-card--padded">
-                <p className="fcs-media-card-label">DOCUMENTING OUR JOURNEY</p>
-                <div className="findy-media-row">
-                  <figure className="findy-media">
-                    <div className="findy-media-frame findy-media-frame--cover">
-                      <img src={demoDay} alt="Our team receiving first place at demo day" draggable={false} />
-                    </div>
-                    <figcaption className="fcs-media-card-label">Receiving First Place at Demo Day</figcaption>
-                  </figure>
-                  <figure className="findy-media">
-                    <div className="findy-media-frame findy-media-frame--table">
-                      <img src={tableSetup} alt="Our table at the first round of UX research" draggable={false} />
-                    </div>
-                    <figcaption className="fcs-media-card-label">First Round of UX Research</figcaption>
-                  </figure>
-                </div>
+            <section className="fcs-section ck-section" id="reflections">
+              <div className="ck-group">
+                <span className="fcs-section-label">Reflection</span>
+                <h2 className="fcs-section-heading">Every insight, feature, and flow, was shaped by genuine conversation</h2>
+                <Stats items={[
+                  { to: 15, text: 'In-person interviews' },
+                  { value: '3 → 3', text: 'Insights mapped to features' },
+                  { value: '1st', text: 'Place, Design @ UCI competition' },
+                ]} />
+                <p className="fcs-section-body">
+                  Findy won first place as part of a case study competition hosted by Design @ UCI, proving that creative
+                  vision and a dedication towards connecting with users is key towards building resonant emerging
+                  interfaces.
+                </p>
+                <MediaRow caption="Documenting our journey" items={[
+                  { caption: 'Receiving First Place at Demo Day', alt: 'Our team receiving first place at demo day', img: demoDay },
+                  { caption: 'First Round of UX Research', alt: 'Our table at the first round of UX research', img: tableSetup, frame: 'fy-crop fy-crop--table' },
+                ]} />
               </div>
             </section>
 

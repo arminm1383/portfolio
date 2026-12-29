@@ -9,7 +9,7 @@
   --sbs-ink: #180f0f;
 }
 
-/* Sidebar tabs scroll a section so its label lands level with BACK (y=100): 100 − the section's 56px padding */
+/* Sidebar tabs scroll a section so its label lands level with the first tab (y=100): 100 − the section's 56px padding */
 .fcs-page--streets-brand .fcs-section[id] { scroll-margin-top: calc(var(--case-pad-y) - var(--case-section-gap)); }
 
 /* ── Gallery: 16 below the copy (on top of the copy's own 16), tiles 16 apart ── */

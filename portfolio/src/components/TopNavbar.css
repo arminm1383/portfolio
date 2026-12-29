@@ -1,35 +1,27 @@
 /* ── Case-study top bar (Figma "nav_head" 2594:75884, replacing the 1586-wide "armin mohammadi" Top Navbar 2042:155940).
-   Only as wide as the breadcrumb, no fill, stroke, shadow or background blur. Its 40 row is centred where the old 56
-   bar's was (y 24–80) and "home" lines up with the sidebar's "< back" text (x 37 + 4 padding). Case studies aren't
-   scaled, so 1 Figma px = 1px here. ── */
+   Only as wide as the breadcrumb, no fill, stroke, shadow, blur or motion, and always in view. Its 40 row is centred
+   where the old 56 bar's was (y 24–80) and "home" lines up with the sidebar's tab numbers (x 37 + 4 padding). The
+   breadcrumb keeps PageCrumbs' own --lu scale, so "home" and the chip are the same size as on the landing, About and
+   Play at every window width. ── */
 .top-navbar {
   position: fixed;
   top: 32px;
   left: 41px;
   z-index: 1000;
   display: flex;
-  pointer-events: none;
-  transform: translateY(calc(-100% - 32px));
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.top-navbar--visible {
-  transform: translateY(0);
-  pointer-events: auto;
 }
 
 .top-navbar .page-crumbs--bar {
-  --lu: 1px;
   position: static;
+}
+
+.top-navbar .page-crumbs--bar .page-crumbs-chip {
+  animation: none;
 }
 
 @media (max-width: 900px) {
   .top-navbar {
     top: 24px;
     left: 24px;
-    transform: translateY(calc(-100% - 24px));
-  }
-  .top-navbar--visible {
-    transform: translateY(0);
   }
 }

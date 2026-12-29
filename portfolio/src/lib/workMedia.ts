@@ -34,6 +34,19 @@ export const STREETS_BRAND_VIDEO: LoopVideoSource = { webm: streetsBrandWebm, mp
 export const FINDY_LOOP_VIDEO: LoopVideoSource = { webm: findyLoopWebm, mp4: findyLoopMp4, poster: findyLoopPoster }
 export const ROCKET_SUMMARY_VIDEO: LoopVideoSource = { webm: rocketSummaryWebm, mp4: rocketSummaryMp4, poster: rocketSummaryPoster }
 
+import d4aUwMp4    from '../assets/images/d4a-work-uw-loop.mp4'
+import d4aUwWebm   from '../assets/images/d4a-work-uw-loop.webm'
+import d4aUwPoster from '../assets/images/d4a-work-uw-loop-poster.jpg'
+// Design 4 Access: UWAccessComputingLoop (2026-12-28), cover-cropped to the card with its lockup centred
+export const D4A_VIDEO: LoopVideoSource = { webm: d4aUwWebm, mp4: d4aUwMp4, poster: d4aUwPoster }
+
 export const ALL_WORK_POSTERS = [
-  streetsPoster, mementoPoster, findyLoopPoster, rocketSummaryPoster, // Aura is off the landing for now
+  streetsPoster, mementoPoster, findyLoopPoster, rocketSummaryPoster, d4aUwPoster, // Aura is off the landing for now
 ]
+
+import d4aUpNextMp4    from '../assets/images/d4a-upnext-uw-loop.mp4'
+import d4aUpNextWebm   from '../assets/images/d4a-upnext-uw-loop.webm'
+import d4aUpNextPoster from '../assets/images/d4a-upnext-uw-loop-poster.jpg'
+
+// Up Next's 373:217 cut of the same loop at 852×496 (2x the 426-wide card in the 900 column); the landing card's 4:3 cut tops out at 1.85x there
+export const D4A_UPNEXT_VIDEO: LoopVideoSource = { webm: d4aUpNextWebm, mp4: d4aUpNextMp4, poster: d4aUpNextPoster }

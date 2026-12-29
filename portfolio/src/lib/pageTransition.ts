@@ -38,14 +38,8 @@ export function runPageEntrance(): () => void {
   const aloneSince = gifAloneSince ?? performance.now()
   const path = window.location.pathname
 
-  // The top navbar owns a CSS transform transition (scroll reveal) that would fight GSAP mid-tween
-  const topbar = document.querySelector<HTMLElement>('.top-navbar')
-  if (topbar) topbar.style.transition = 'none'
-  const restore = () => requestAnimationFrame(() => { if (topbar) topbar.style.transition = '' })
-
   const hidden = gsap.context(() => {
     gsap.set(PAGE_CONTENT, { opacity: 0 })
-    gsap.set('.top-navbar', { y: -80 })
 
     const sprite = document.querySelector<HTMLElement>('.pixel-sprites')
     const to = gifPosition()
@@ -64,11 +58,10 @@ export function runPageEntrance(): () => void {
   waitForPage().then(() => {
     if (cancelled) return
     gifAloneSince = null
-    const done = () => { restore(); prefetchOtherPages(path) }
+    const done = () => { prefetchOtherPages(path) }
 
     if (reduceMotion) {
       gsap.set(PAGE_CONTENT, { clearProps: 'opacity' })
-      gsap.set('.top-navbar', { clearProps: 'transform' })
       done()
       return
     }
@@ -83,9 +76,6 @@ export function runPageEntrance(): () => void {
         { opacity: 1, x: 0, duration: 0.45, ease: EASE, clearProps: 'opacity,transform' }, REVEAL)
       tl.fromTo('.pixel-title > span:last-child', { opacity: 0, x: -8 },
         { opacity: 1, x: 0, duration: 0.45, ease: EASE, clearProps: 'opacity,transform' }, REVEAL)
-
-      // Top navbar — same slide-down as the previous landing's cs-topbar
-      tl.fromTo('.top-navbar', { y: -80 }, { y: 0, duration: 0.55, ease: EASE, clearProps: 'transform' }, REVEAL)
 
       tl.fromTo('.pixel-page-intro', { opacity: 0, y: 6 },
         { opacity: 1, y: 0, duration: 0.45, ease: EASE, clearProps: 'opacity,transform' }, REVEAL + 0.08)
@@ -109,19 +99,15 @@ export function runPageEntrance(): () => void {
     cancelled = true
     reveal?.revert()
     hidden.revert()
-    if (topbar) topbar.style.transition = ''
   }
 }
 
-// Exit — everything but the gif fades out (top navbar slides back up)
+// Exit — everything but the gif fades out (the case-study top bar stays put)
 function runPageExit(): Promise<void> {
   return new Promise(resolve => {
-    const topbar = document.querySelector<HTMLElement>('.top-navbar')
-    if (topbar) topbar.style.transition = 'none'
     const tl = gsap.timeline({ onComplete: resolve })
     tl.to(PAGE_CONTENT, { opacity: 0, duration: 0.25, ease: 'power2.in' }, 0)
     tl.call(() => { gifAloneSince = performance.now() }, undefined, 0.25)
-    if (topbar) tl.to(topbar, { y: -80, duration: 0.3, ease: 'power2.in' }, 0)
   })
 }
 

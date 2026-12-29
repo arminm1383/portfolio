@@ -1,6 +1,6 @@
 import './UwGraphic.css'
-import uwW from '../assets/images/d4a-uw-w.png'
-import accessComputing from '../assets/images/d4a-accesscomputing-lockup.svg'
+import uwW from '../assets/archive/d4a-uw-w.png'
+import accessComputing from '../assets/archive/d4a-accesscomputing-lockup.svg'
 
 // Design 4 Access card art (Figma "Hero Graphic" 2594:78502): the UW W | AccessComputing lockup on UW purple, drawn
 // live (the W is a 4x raster, the lockup a vector, the divider CSS) and sized from the card's width, so it fits the

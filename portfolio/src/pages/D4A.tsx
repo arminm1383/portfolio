@@ -1,44 +1,38 @@
 import { useState, useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
 import UpNext from '../components/UpNext'
 import './FindyCaseStudy.css'
+import { Stats, Card, IconList, Figure, PainPoint, type Callout, type Box } from '../components/CaseStudyKit'
 import './D4A.css'
 import TopNavbar from '../components/TopNavbar'
 import LoopVideo, { type LoopVideoSource } from '../components/LoopVideo'
 import { useRevealWhenReady } from '../lib/pageReady'
 
-// Hero (Figma "Hero Graphic" 2466:1757, 779×450): the landing card's real clip, the UW | AccessComputing lockup
-// animating in on UW purple, re-encoded at 2x of the hero (1558×900, cover-cropped) from its 2052×1268 source
-import heroMp4 from '../assets/images/d4a-cs-hero.mp4'
-import heroWebm from '../assets/images/d4a-cs-hero.webm'
-import heroPoster from '../assets/images/d4a-cs-hero-poster.jpg'
-// Org row: the Design4Access mark (vector) and the NSF seal (blended vector layers, so a transparent 2x PNG of its
-// 24px box), split by a small divider
-// Material Symbols glyphs, outlined from Figma in the case-study icon boxes (24×29, 32×38), AccessComputing purple
-import iconCampaign from '../assets/images/cs-icon-campaign.svg'
-import iconAccountTree from '../assets/images/cs-icon-account-tree.svg'
-import iconWeb from '../assets/images/cs-icon-web.svg'
-import iconAccessibility from '../assets/images/cs-icon-accessibility-new.svg'
-import iconQuote from '../assets/images/cs-icon-format-quote.svg'
-import iconGiving from '../assets/images/cs-icon-volunteer-activism.svg'
-import iconMonitoring from '../assets/images/cs-icon-monitoring.svg'
-import iconStudents from '../assets/images/cs-icon-diversity-3.svg'
-import iconFormatSize from '../assets/images/cs-icon-format-size.svg'
-import iconVoiceOver from '../assets/images/cs-icon-record-voice-over.svg'
+import heroMp4    from '../assets/images/d4a-cs-hero-v5.mp4'
+import heroWebm   from '../assets/images/d4a-cs-hero-v5.webm'
+import heroPoster from '../assets/images/d4a-cs-hero-v5-poster.jpg'
+import iconCampaign    from '../assets/images/d4a-cs-icon-campaign.svg'
+import iconAccountTree from '../assets/images/d4a-cs-icon-account-tree.svg'
+import iconWeb         from '../assets/images/d4a-cs-icon-web.svg'
+import iconQuote       from '../assets/images/d4a-cs-icon-format-quote.svg'
+import iconGiving      from '../assets/images/d4a-cs-icon-volunteer-activism.svg'
+import iconMonitoring  from '../assets/images/d4a-cs-icon-monitoring.svg'
+import iconStudents    from '../assets/images/d4a-cs-icon-diversity-3.svg'
+import iconFormatSize  from '../assets/images/d4a-cs-icon-format-size.svg'
+import iconVoiceOver   from '../assets/images/d4a-cs-icon-record-voice-over.svg'
 // Website renders: real pages (photos, tiny Montserrat/Lexend type) shown at thumbnail scale, so they ship as 2x
-// Figma exports inside live browser windows rather than being rebuilt
-import currentSite from '../assets/images/d4a-cs-current-site.jpg'
-import campaignHero from '../assets/images/d4a-cs-campaign-hero.jpg'
-import campaignStats from '../assets/images/d4a-cs-campaign-stats.jpg'
-import campaignStory from '../assets/images/d4a-cs-campaign-story.jpg'
-import evoBefore from '../assets/images/d4a-cs-evo-before.jpg'
-import evoV2 from '../assets/images/d4a-cs-evo-v2.jpg'
-import evoV3 from '../assets/images/d4a-cs-evo-v3.jpg'
-import evoV4 from '../assets/images/d4a-cs-evo-v4.jpg'
-import finalStudents from '../assets/images/d4a-cs-final-students.jpg'
-import finalPrograms from '../assets/images/d4a-cs-final-programs.jpg'
-import finalAsk from '../assets/images/d4a-cs-final-ask.jpg'
-import finalPaths from '../assets/images/d4a-cs-final-paths.jpg'
+// Figma exports (4x for the 200-wide evolution shots) inside live browser windows rather than being rebuilt
+import currentSite    from '../assets/images/d4a-cs-current-site.jpg'
+import campaignHero   from '../assets/images/d4a-cs-campaign-hero.jpg'
+import campaignStats  from '../assets/images/d4a-cs-campaign-stats.jpg'
+import campaignStory  from '../assets/images/d4a-cs-campaign-story.jpg'
+import evoBefore      from '../assets/images/d4a-cs-evo-before.jpg'
+import evoV2          from '../assets/images/d4a-cs-evo-v2.jpg'
+import evoV3          from '../assets/images/d4a-cs-evo-v3.jpg'
+import evoV4          from '../assets/images/d4a-cs-evo-v4.jpg'
+import finalStudents  from '../assets/images/d4a-cs-final-students.jpg'
+import finalPrograms  from '../assets/images/d4a-cs-final-programs.jpg'
+import finalAsk       from '../assets/images/d4a-cs-final-ask.jpg'
+import finalPaths     from '../assets/images/d4a-cs-final-paths.jpg'
 
 // Sidebar tabs in page order (the Figma frame lists Solution before Design System, but the page runs the other way,
 // and the scroll-spy needs page order)
@@ -51,12 +45,13 @@ const NAV_ITEMS = [
   { id: 'reflection',    label: 'Reflection'    },
 ]
 
+// UWAccessComputingLoop cut to the 900×450 hero: 1280×640 from the 1280×720 source (1.42x; the source caps it)
 const HERO_VIDEO: LoopVideoSource = { webm: heroWebm, mp4: heroMp4, poster: heroPoster }
 
 const SPY_LINE = 0.35        // a section is current once its top passes this fraction of the window
 const SCROLL_LOCK_MS = 1200  // fallback for browsers without `scrollend`
 
-const CHIPS = ['UX Research', 'Accessible Design', 'UI/UX']
+const CHIPS = ['UX Research', 'Accessible Design', 'Information Architecture', 'Stakeholder Interviews', 'UX/UI']
 const TEAM = ['HCI Faculty', 'PhD Researchers', 'Industry Designer', 'Student Designers']
 const TOOLS = ['Figma', 'FigJam', 'WCAG', 'Claude']
 
@@ -64,16 +59,15 @@ const ROLE_ITEMS = [
   { icon: iconCampaign, text: 'Translated survey data and student stories into TogetherUW, a fundraising campaign shipped to UW.' },
   { icon: iconAccountTree, text: 'Mapped the AccessComputing site’s information architecture to find where key resources were buried.' },
   { icon: iconWeb, text: 'Drove the homepage redesign, merging three design directions into the high-fidelity version handed to UW.' },
-  { icon: iconAccessibility, text: 'Built a Claude skill that applies screen-reader rules and tags across our designs.' },
 ]
 
 const GAPS = [
-  { pill: 'Funding', stat: '$3M', caption: 'in NSF funding lost in 2026', title: 'Lost funding put programs at risk',
-    text: 'Travel grants, mentorship, and community events all depended on federal dollars.' },
-  { pill: 'Visibility', stat: '18+', caption: 'student and resource pages in nested menus', title: 'Resources were buried in menus',
-    text: 'Members relied on the newsletter, finding helpful pages only when we showed them.' },
-  { pill: 'Storytelling', stat: '0', caption: 'student stories on the homepage', title: 'The homepage had no story',
-    text: 'It sorted visitors by audience, and Donate led to an unbranded UW gifts page.' },
+  { pill: 'Funding Cuts Affected Resources and Events', stat: '$3M', caption: 'in NSF funding lost in 2026',
+    title: 'Lost funding put programs at risk', text: 'Travel grants, mentorship, and community events all depended on federal dollars.' },
+  { pill: 'Poor Site Visibility Affected User Engagement', stat: '18+', caption: 'student and resource pages in nested menus',
+    title: 'Resources were buried in menus', text: 'Members relied on the newsletter, finding helpful pages only when we showed them.' },
+  { pill: 'No Stories Reflecting the Actual Students Supported', stat: '0', caption: 'student stories on the homepage',
+    title: 'The homepage had no story', text: 'It sorted visitors by audience, and Donate led to an unbranded UW gifts page.' },
 ]
 
 const SURVEY = [
@@ -89,22 +83,19 @@ const QUOTES = [
     who: 'AccessComputing member survey' },
 ]
 
-// Annotated site (2456:1666): callouts and their leader lines in the 850×430 Figma stage. Each leader is a 1px line
-// from the callout's edge to a 7px dot on the screenshot; `drop` adds the vertical tail on the lower-right callout.
-const SITE_CALLOUTS = [
-  { x: 20, y: 22, text: 'Looking for travel funding, a hard-of-hearing PhD graduate hit a dead end two menus deep.' },
-  { x: 630, y: 22, text: 'Donate sent visitors to a UW gifts page with no AccessComputing branding.' },
-  { x: 630, y: 200, text: 'The homepage sorted visitors by audience, but never showed the impact behind the program.' },
-  { x: 20, y: 280, text: 'Helpful pages like employment resources sat below the fold, and members didn’t know they existed.' },
+// Annotated site (Figma "Annotated Site", 850×430 stage)
+const SITE_CALLOUTS: Callout[] = [
+  { at: [20, 22, 200, 100], text: 'Looking for travel funding, a hard-of-hearing PhD graduate hit a dead end two menus deep.' },
+  { at: [630, 22, 200, 100], text: 'Donate sent visitors to a UW gifts page with no AccessComputing branding.' },
+  { at: [630, 200, 200, 100], text: 'The homepage sorted visitors by audience, but never showed the impact behind the program.' },
+  { at: [20, 280, 200, 120], text: 'Helpful pages like employment resources sat below the fold, and members didn’t know they existed.' },
 ]
-const SITE_LEADERS = [
-  { x: 220, y: 40, w: 185, dot: 401.5 },
-  { x: 555, y: 40, w: 75, dot: 551.5 },
-  { x: 505, y: 200, w: 125, dot: 501.5, drop: 32 },
-  { x: 220, y: 300, w: 95, dot: 311.5 },
+const SITE_LINES: Box[] = [
+  [220, 30, 185, 1.25], [403.75, 30, 1.25, 16], [580, 52, 50, 1.25],
+  [505, 200, 125, 1.25], [630, 200, 1.25, 32], [220, 300, 62, 1.25],
 ]
 
-// Current information architecture (2462:1214): five menus under Home; highlighted pages are the ones members hunted for
+// Current information architecture: five menus under Home; highlighted pages are the ones members hunted for
 const IA_MENUS: { menu: string; pages: (string | { hit: string })[] }[] = [
   { menu: 'About', pages: ['Mission and Vision', 'People', 'Projects', 'History', 'Partners', 'News', 'Contact Us'] },
   { menu: 'For Students', pages: ['Overview of Programs', 'Community', 'Webinars', 'Research Funding', { hit: 'Travel Funding' },
@@ -175,49 +166,31 @@ const FINAL: Module[] = [
     text: 'Students, educators and employers, and donors each get their own entry point, reflecting the groups we mapped in research.' },
 ]
 
-const STATS = [
-  { num: '2', label: 'Mockups designed and shipped to UW' },
-  { num: '4', label: 'Homepage iterations' },
-  { num: '1', label: 'Claude skill for screen-reader tagging' },
-]
-
-function Figure({ label, className = '', children }: { label: string; className?: string; children?: React.ReactNode }) {
+function BrowserWindow({ src, alt, chrome = false }: { src: string; alt: string; chrome?: boolean }) {
   return (
-    <div className={`fcs-media-card fcs-media-card--padded ${className}`}>
-      <p className="fcs-media-card-label">{label}</p>
-      {children}
+    <div className="ck-screen d4a-browser">
+      {chrome && <div className="d4a-browser-chrome" aria-hidden><span /><span /><span /></div>}
+      <img src={src} alt={alt} draggable={false} />
     </div>
   )
 }
 
-// Figma "Browser Window": a white, rounded, bordered frame with the Media elevation; the first of each set carries the
-// "CS/Browser Chrome" title bar (2482:1213)
-function BrowserWindow({ src, alt, chrome = false, className = '' }: { src: string; alt: string; chrome?: boolean; className?: string }) {
+function Modules({ caption, modules }: { caption: string; modules: Module[] }) {
   return (
-    <div className={`d4a-browser ${className}`}>
-      {chrome && (
-        <div className="d4a-browser-chrome" aria-hidden>
-          <span /><span /><span />
-        </div>
-      )}
-      <img src={src} alt={alt} className="d4a-browser-shot" draggable={false} />
-    </div>
-  )
-}
-
-function ModuleList({ modules }: { modules: Module[] }) {
-  return (
-    <div className="d4a-modules">
-      {modules.map(m => (
-        <div key={m.title} className="d4a-module">
-          <BrowserWindow src={m.src} alt={m.alt} chrome={m.chrome} className="d4a-module-window" />
-          <div className="d4a-module-copy">
-            <p className="d4a-card-title">{m.title}</p>
-            <p className="d4a-module-text">{m.text}</p>
+    <figure className="ck-panel">
+      <figcaption className="ck-caption ck-panel-caption">{caption}</figcaption>
+      <div className="d4a-modules">
+        {modules.map(m => (
+          <div key={m.title} className="d4a-module">
+            <BrowserWindow src={m.src} alt={m.alt} chrome={m.chrome} />
+            <div className="d4a-module-copy">
+              <p className="d4a-module-title">{m.title}</p>
+              <p className="d4a-module-text">{m.text}</p>
+            </div>
           </div>
-        </div>
-      ))}
-    </div>
+        ))}
+      </div>
+    </figure>
   )
 }
 
@@ -301,7 +274,6 @@ export default function D4A() {
       <div className="fcs-body">
 
         <aside className="fcs-sidebar">
-          <Link to="/" className="fcs-nav-back">Back</Link>
           <nav className="fcs-nav">
             {NAV_ITEMS.map(({ id, label }) => (
               <button
@@ -320,13 +292,13 @@ export default function D4A() {
         <main className="fcs-content">
           <div className="fcs-inner">
 
-            {/* ── Header (2456:1543) ── */}
+            {/* ── Header ── */}
             <header className="fcs-header">
               <div className="fcs-name-org">
                 <div className="fcs-org-row">
                   <span className="fcs-org-name">Design4Access @ UCI</span>
                 </div>
-                <h1 className="fcs-title">UW x AccessComputing</h1>
+                <h1 className="fcs-title">AccessComputing</h1>
                 <ul className="fcs-chips">
                   {CHIPS.map(chip => <li key={chip} className="fcs-chip">{chip}</li>)}
                 </ul>
@@ -336,9 +308,7 @@ export default function D4A() {
                 thrive in computing. After its federal funding was cut, our lab partnered with their team to design a donor
                 campaign and redesign their website, grounding every decision in the voices of disabled students.
               </p>
-              <div className="d4a-hero">
-                <LoopVideo src={HERO_VIDEO} label="University of Washington and AccessComputing logos on UW purple" className="d4a-hero-video" />
-              </div>
+              <LoopVideo src={HERO_VIDEO} label="University of Washington and AccessComputing logos on UW purple" className="ck-hero d4a-hero" />
               <div className="fcs-tags">
                 <div className="fcs-tag">
                   <span className="fcs-tag-label">Role</span>
@@ -363,269 +333,222 @@ export default function D4A() {
               </div>
             </header>
 
-            {/* ── Background (2456:1586) ── */}
-            <section className="fcs-section" id="background">
-              <span className="fcs-section-label">Background</span>
-              <h2 className="fcs-section-heading">
-                How do you keep a community for disabled computing students alive after its funding disappears?
-              </h2>
-              <p className="fcs-section-body">
-                For over 20 years, AccessComputing has helped disabled students graduate with computing degrees and become
-                leaders in tech. In 2026, shifting NSF priorities cut $3 million of its funding. Through Design4Access, a lab
-                run by Professor Stacy Branham’s at UC Irvine, we partnered with the AccessComputing team to help rebuild their
-                support from the ground up.
-              </p>
-              <div className="fcs-card fcs-role-card">
-                <p className="fcs-card-label">My role as Design Research Assistant</p>
-                {ROLE_ITEMS.map((item, i) => (
-                  <div key={item.text} className="fcs-role-group">
-                    {i > 0 && <div className="fcs-divider" />}
-                    <div className="fcs-role-item">
-                      <img src={item.icon} alt="" className="fcs-icon" aria-hidden draggable={false} />
-                      <p className="fcs-role-text">{item.text}</p>
-                    </div>
-                  </div>
-                ))}
+            {/* ── Background ── */}
+            <section className="fcs-section ck-section" id="background">
+              <div className="ck-group">
+                <span className="fcs-section-label">Background</span>
+                <h2 className="fcs-section-heading">
+                  How do you keep a community for disabled computing students alive after its funding disappears?
+                </h2>
+                <p className="fcs-section-body">
+                  For over 20 years, AccessComputing has helped disabled students graduate with computing degrees and become
+                  leaders in tech. In 2026, shifting NSF priorities cut $3 million of its funding. Through Design4Access, a lab
+                  run by Professor Stacy Branham’s at UC Irvine, we partnered with the AccessComputing team to help rebuild
+                  their support from the ground up.
+                </p>
+                <IconList label="My role as Design Research Assistant" items={ROLE_ITEMS} />
               </div>
             </section>
 
-            {/* ── Problem (2456:1612) ── */}
-            <section className="fcs-section" id="problem">
-              <span className="fcs-section-label">Problem</span>
-              <h2 className="fcs-section-heading">
-                AccessComputing was changing students’ lives, but its website wasn’t telling that story to anyone.
-              </h2>
-              <p className="d4a-lead-in">leaving three gaps to close....</p>
-              <ul className="d4a-gaps">
-                {GAPS.map(g => (
-                  <li key={g.pill} className="d4a-gap">
-                    <div className="d4a-gap-card">
-                      <span className="d4a-pill">{g.pill}</span>
+            {/* ── Problem ── */}
+            <section className="fcs-section ck-section" id="problem">
+              <div className="ck-group">
+                <span className="fcs-section-label">Problem</span>
+                <h2 className="fcs-section-heading">
+                  AccessComputing was changing students’ lives, but its website wasn’t telling that story to anyone.
+                </h2>
+                <p className="ck-lead">leaving three gaps to close....</p>
+                <div className="ck-grid">
+                  {GAPS.map(g => (
+                    <PainPoint key={g.stat} chip={g.pill} wide title={g.title} art={
                       <div className="d4a-gap-stat">
-                        <span className="d4a-gap-num">{g.stat}</span>
-                        <span className="d4a-gap-caption">{g.caption}</span>
+                        <p className="d4a-gap-num">{g.stat}</p>
+                        <p className="d4a-gap-caption">{g.caption}</p>
                       </div>
-                    </div>
-                    <div className="d4a-gap-copy">
-                      <p className="d4a-gap-title">{g.title}</p>
-                      <p className="d4a-gap-text">{g.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+                    }>
+                      {g.text}
+                    </PainPoint>
+                  ))}
+                </div>
+              </div>
             </section>
 
-            {/* ── Research (2456:1648) ── */}
-            <section className="fcs-section" id="research">
-              <span className="fcs-section-label">Research</span>
-              <div className="fcs-sub-group">
-
-                {/* Listening to Members (2456:1649) */}
-                <div className="fcs-sub">
-                  <h3 className="fcs-subsection-heading">
-                    To understand what was at stake, we started by listening to the people AccessComputing serves.
-                  </h3>
-                  <Figure label="MEMBER SURVEY HIGHLIGHTS" className="d4a-figure--start">
-                    <ul className="d4a-survey">
-                      {SURVEY.map(s => (
-                        <li key={s.stat} className="d4a-survey-stat">
-                          <span className="d4a-survey-num">{s.stat}</span>
-                          <span className="d4a-survey-text">{s.text}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </Figure>
-                  <p className="fcs-section-body">
-                    Alongside survey data from AccessComputing members, we held a Q&amp;A with Cameron, a blind and low vision
-                    PhD student whose path into computing ran through AccessComputing. Again and again, members described it as
-                    the first place they felt they belonged in tech.
-                  </p>
-                  <div className="fcs-card fcs-role-card">
-                    <p className="fcs-card-label">In their own words</p>
-                    {QUOTES.map((q, i) => (
-                      <div key={q.who} className="fcs-role-group">
-                        {i > 0 && <div className="fcs-divider" />}
-                        <figure className="fcs-role-item d4a-quote">
-                          <img src={iconQuote} alt="" className="fcs-icon" aria-hidden draggable={false} />
-                          <div>
-                            <blockquote className="d4a-quote-text">{q.quote}</blockquote>
-                            <figcaption className="d4a-quote-who">{q.who}</figcaption>
-                          </div>
-                        </figure>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Interviews (2456:1662) */}
-                <div className="fcs-sub">
-                  <h3 className="fcs-subsection-heading">
-                    Interviews revealed that members were barely using the website at all.
-                  </h3>
-                  <Figure label="BREAKING DOWN THE CURRENT ACCESSCOMPUTING SITE" className="d4a-figure--start d4a-figure--flush">
-                    <div className="d4a-annotated">
-                      <div className="d4a-annotated-stage">
-                        <div className="d4a-annotated-site">
-                          <img
-                            src={currentSite}
-                            alt="The AccessComputing homepage: a photo banner, a mission paragraph, and audience sections further down"
-                            draggable={false}
-                          />
-                        </div>
-                        {SITE_LEADERS.map(l => (
-                          <span key={l.dot} aria-hidden>
-                            <span className="d4a-leader" style={{ '--x': l.x, '--y': l.y, '--w': l.w } as React.CSSProperties} />
-                            {l.drop && (
-                              <span className="d4a-leader d4a-leader--drop" style={{ '--x': l.x + l.w, '--y': l.y, '--h': l.drop } as React.CSSProperties} />
-                            )}
-                            <span className="d4a-leader-dot" style={{ '--x': l.dot, '--y': l.y - 3 } as React.CSSProperties} />
-                          </span>
-                        ))}
-                        {SITE_CALLOUTS.map(c => (
-                          <p key={c.text} className="d4a-callout" style={{ '--x': c.x, '--y': c.y } as React.CSSProperties}>{c.text}</p>
-                        ))}
-                      </div>
-                    </div>
-                  </Figure>
-                  <p className="fcs-section-body">
-                    Through think-aloud interviews on the live site, both members we spoke with said they rely on the weekly
-                    newsletter instead. Each stumbled onto resources they never knew existed, from webinar recordings to
-                    disability-focused job boards.
-                  </p>
-                </div>
-
-                {/* Reframing (2456:1667) */}
-                <div className="fcs-sub">
-                  <h3 className="fcs-subsection-heading">So who was the redesign actually for?</h3>
-                  <Figure label="MAPPING THE CURRENT SITE’S INFORMATION ARCHITECTURE" className="d4a-figure--start">
-                    <div className="d4a-ia">
-                      <span className="d4a-ia-home">Home</span>
-                      <ul className="d4a-ia-menus">
-                        {IA_MENUS.map(({ menu, pages }) => (
-                          <li key={menu} className="d4a-ia-menu">
-                            <span className="d4a-ia-node">{menu}</span>
-                            <ul className="d4a-ia-pages">
-                              {pages.map(p => typeof p === 'string'
-                                ? <li key={p} className={p.startsWith('+') ? 'd4a-ia-indent' : undefined}>{p}</li>
-                                : <li key={p.hit} className="d4a-ia-hit">{p.hit}</li>)}
-                            </ul>
-                          </li>
-                        ))}
-                      </ul>
-                      <p className="d4a-ia-legend">
-                        With so many resources and pages nested across dozens of pages, students get lost even attempting to
-                        navigate the website for suppot.
-                      </p>
-                    </div>
-                  </Figure>
-                  <p className="fcs-section-body">
-                    Members already found value through the newsletter and a 300-person Discord, so our team reframed the
-                    goal: <strong className="d4a-emphasis">make AccessComputing’s impact obvious to funders and to students who
-                    hadn’t found it yet</strong>, without breaking what already worked. Reviewing 10 peer nonprofit sites then
-                    gave us three principles to design around.
-                  </p>
-                  <ul className="d4a-principles">
-                    {PRINCIPLES.map(p => (
-                      <li key={p.title} className="fcs-card d4a-principle">
-                        <img src={p.icon} alt="" className="fcs-icon fcs-icon--lg" aria-hidden draggable={false} />
-                        <p className="d4a-card-title">{p.title}</p>
-                        <p className="d4a-card-text">{p.text}</p>
+            {/* ── Research ── */}
+            <section className="fcs-section ck-section" id="research">
+              <div className="ck-group">
+                <span className="fcs-section-label">Research</span>
+                <h2 className="fcs-section-heading">
+                  To understand what was at stake, we started by listening to the people AccessComputing serves.
+                </h2>
+                <figure className="ck-panel">
+                  <figcaption className="ck-caption ck-panel-caption">Member survey highlights</figcaption>
+                  <ul className="d4a-survey">
+                    {SURVEY.map(s => (
+                      <li key={s.stat}>
+                        <span className="d4a-survey-num">{s.stat}</span>
+                        <p className="d4a-survey-text">{s.text}</p>
                       </li>
                     ))}
                   </ul>
+                </figure>
+                <p className="fcs-section-body">
+                  Alongside survey data from AccessComputing members, we held a Q&amp;A with Cameron, a blind and low vision
+                  PhD student whose path into computing ran through AccessComputing. Again and again, members described it as
+                  the first place they felt they belonged in tech.
+                </p>
+                <div className="ck-panel">
+                  <h3 className="ck-panel-label">In their own words</h3>
+                  {QUOTES.map(q => (
+                    <figure key={q.who} className="d4a-quote">
+                      <img src={iconQuote} alt="" aria-hidden draggable={false} />
+                      <div>
+                        <blockquote>{q.quote}</blockquote>
+                        <figcaption>{q.who}</figcaption>
+                      </div>
+                    </figure>
+                  ))}
                 </div>
-
               </div>
-            </section>
 
-            {/* ── Design System (2487:1221) ── */}
-            <section className="fcs-section" id="design-system">
-              <span className="fcs-section-label">Design System</span>
-              <h2 className="fcs-section-heading">
-                Working within UW’s brand meant every color had to pass for the students we were representing.
-              </h2>
-              <Figure label="UW COLORS, CHECKED AGAINST WCAG 2.2 CONTRAST" className="d4a-figure--start">
-                <ul className="d4a-swatches">
-                  {SWATCHES.map(s => (
-                    <li key={s.name} className="d4a-swatch">
-                      <div className="d4a-swatch-sample" style={{ background: s.hex, color: s.ink }} aria-hidden>Aa</div>
-                      <div className="d4a-swatch-copy">
-                        <p className="d4a-swatch-name">{s.name}</p>
-                        <p className="d4a-swatch-use">{s.hex}  ·  {s.use}</p>
-                        <p className={`d4a-swatch-ratio${s.fails ? ' d4a-swatch-ratio--fail' : ''}`}>{s.ratio}  ·  {s.verdict}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </Figure>
-              <p className="fcs-section-body">
-                As a UW program, AccessComputing had to follow the university’s brand and web guidelines, but its audience
-                includes blind, low vision, deaf, and neurodivergent students. We built a lightweight system from UW’s purple and
-                gold, then checked our color pairings against WCAG 2.2 contrast standards before they reached a mockup.
-              </p>
-              <ul className="d4a-rules">
-                {SYSTEM_RULES.map(r => (
-                  <li key={r.title} className="fcs-card d4a-rule">
-                    <img src={r.icon} alt="" className="fcs-icon fcs-icon--lg" aria-hidden draggable={false} />
-                    <div className="d4a-rule-copy">
-                      <p className="d4a-card-title">{r.title}</p>
-                      <p className="d4a-card-text">{r.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </section>
+              <div className="ck-group">
+                <h2 className="fcs-section-heading">Interviews revealed that members were barely using the website at all.</h2>
+                <Figure
+                  caption="Breaking down the current AccessComputing site"
+                  height={430}
+                  bleed
+                  shots={[{ src: currentSite, at: [255, 24, 340, 406], screen: true,
+                    alt: 'The AccessComputing homepage: a photo banner, a mission paragraph, and audience sections further down' }]}
+                  callouts={SITE_CALLOUTS}
+                  lines={SITE_LINES}
+                />
+                <p className="fcs-section-body">
+                  Through think-aloud interviews on the live site, both members we spoke with said they rely on the weekly
+                  newsletter instead. Each stumbled onto resources they never knew existed, from webinar recordings to
+                  disability-focused job boards.
+                </p>
+              </div>
 
-            {/* ── Solution (2456:1682) ── */}
-            <section className="fcs-section" id="solution">
-              <span className="fcs-section-label">Solution</span>
-              <h2 className="fcs-section-heading">First, we turned the research into a campaign donors could feel.</h2>
-              <Figure label="TOGETHERUW CAMPAIGN PAGE, SHIPPED TO UW" className="d4a-figure--start">
-                <ModuleList modules={CAMPAIGN} />
-              </Figure>
-              <p className="fcs-section-body">
-                Within my team, I outlined the campaign story and took the page from lo-fi visuals to the version shipped to UW.
-                Feedback rounds with my advisors and collaborators refined the layout, and every graphic was paired with alt
-                text so screen reader users get the same story.
-              </p>
-              <h3 className="fcs-section-heading">Then, we rebuilt the core of AccessComputing.</h3>
-              <Figure label="HOW THE HOMEPAGE EVOLVED" className="d4a-figure--start">
-                <ol className="d4a-steps">
-                  {EVOLUTION.map(s => (
-                    <li key={s.label} className="d4a-step">
-                      <BrowserWindow src={s.src} alt={s.alt} className="d4a-step-window" />
-                      <div className="d4a-step-copy">
-                        <p className="d4a-step-label">{s.label}</p>
-                        <p className="d4a-step-text">{s.text}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </Figure>
-              <Figure label="THE FINAL HOMEPAGE SYSTEM" className="d4a-figure--start">
-                <ModuleList modules={FINAL} />
-              </Figure>
-            </section>
-
-            {/* ── Reflection (2456:1745) ── */}
-            <section className="fcs-section" id="reflection">
-              <span className="fcs-section-label">Reflection</span>
-              <h2 className="fcs-section-heading">
-                Designing with disabled students, not just for them, shaped every decision.
-              </h2>
-              <div className="fcs-stats">
-                {STATS.map(s => (
-                  <div key={s.label} className="fcs-stat">
-                    <span className="fcs-stat-num">{s.num}</span>
-                    <span className="fcs-stat-label">{s.label}</span>
+              <div className="ck-group">
+                <h2 className="fcs-section-heading">So who was the redesign actually for?</h2>
+                <figure className="ck-panel">
+                  <figcaption className="ck-caption ck-panel-caption">Mapping the current site’s information architecture</figcaption>
+                  <div className="d4a-ia">
+                    <span className="d4a-ia-node d4a-ia-home">Home</span>
+                    <ul className="d4a-ia-menus">
+                      {IA_MENUS.map(({ menu, pages }) => (
+                        <li key={menu} className="d4a-ia-menu">
+                          <span className="d4a-ia-node">{menu}</span>
+                          <ul className="d4a-ia-pages">
+                            {pages.map(p => typeof p === 'string'
+                              ? <li key={p} className={p.startsWith('+') ? 'd4a-ia-indent' : undefined}>{p}</li>
+                              : <li key={p.hit} className="d4a-ia-hit">{p.hit}</li>)}
+                          </ul>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="d4a-ia-legend">
+                      With so many resources and pages nested across dozens of pages, students get lost even attempting to
+                      navigate the website for suppot.
+                    </p>
                   </div>
-                ))}
+                </figure>
+                <p className="fcs-section-body">
+                  Members already found value through the newsletter and a 300-person Discord, so our team reframed the
+                  goal: <strong className="d4a-emphasis">make AccessComputing’s impact obvious to funders and to students who
+                  hadn’t found it yet</strong>, without breaking what already worked. Reviewing 10 peer nonprofit sites then
+                  gave us three principles to design around.
+                </p>
+                <div className="ck-grid">
+                  {PRINCIPLES.map(p => <Card key={p.title} icon={p.icon} title={p.title}>{p.text}</Card>)}
+                </div>
               </div>
-              <p className="fcs-section-body">
-                AccessComputing taught me that accessible design starts long before contrast checks, with whose voices shape
-                the problem in the first place. Next, we hand the redesign to UW’s web team and design the remaining pages,
-                while I carry these methods into PACE, a tool helping computing faculty choose accessible software.
-              </p>
+            </section>
+
+            {/* ── Design System ── */}
+            <section className="fcs-section ck-section" id="design-system">
+              <div className="ck-group">
+                <span className="fcs-section-label">Design System</span>
+                <h2 className="fcs-section-heading">
+                  Working within UW’s brand meant every color had to pass for the students we were representing.
+                </h2>
+                <figure className="ck-panel">
+                  <figcaption className="ck-caption ck-panel-caption">UW colors, checked against WCAG 2.2 contrast</figcaption>
+                  <ul className="d4a-swatches">
+                    {SWATCHES.map(s => (
+                      <li key={s.name} className="ck-screen">
+                        <div className="d4a-swatch-sample" style={{ background: s.hex, color: s.ink }} aria-hidden>Aa</div>
+                        <div className="d4a-swatch-copy">
+                          <p className="d4a-swatch-name">{s.name}</p>
+                          <p className="d4a-swatch-use">{s.hex}  ·  {s.use}</p>
+                          <p className={`d4a-swatch-ratio${s.fails ? ' d4a-swatch-ratio--fail' : ''}`}>{s.ratio}  ·  {s.verdict}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </figure>
+                <p className="fcs-section-body">
+                  As a UW program, AccessComputing had to follow the university’s brand and web guidelines, but its audience
+                  includes blind, low vision, deaf, and neurodivergent students. We built a lightweight system from UW’s purple
+                  and gold, then checked our color pairings against WCAG 2.2 contrast standards before they reached a mockup.
+                </p>
+                <div className="d4a-rules">
+                  {SYSTEM_RULES.map(r => <Card key={r.title} icon={r.icon} title={r.title} row>{r.text}</Card>)}
+                </div>
+              </div>
+            </section>
+
+            {/* ── Solution ── */}
+            <section className="fcs-section ck-section" id="solution">
+              <div className="ck-group">
+                <span className="fcs-section-label">Solution</span>
+                <h2 className="fcs-section-heading d4a-heading-accent">
+                  First, we turned the research into a campaign donors could feel.
+                </h2>
+                <Modules caption="TogetherUW campaign page, shipped to UW" modules={CAMPAIGN} />
+                <p className="fcs-section-body">
+                  Within my team, I outlined the campaign story and took the page from lo-fi visuals to the version shipped to
+                  UW. Feedback rounds with my advisors and collaborators refined the layout, and every graphic was paired with
+                  alt text so screen reader users get the same story.
+                </p>
+              </div>
+              <div className="ck-group">
+                <h2 className="fcs-section-heading d4a-heading-accent">Then, we rebuilt the core of AccessComputing.</h2>
+                <figure className="ck-panel">
+                  <figcaption className="ck-caption ck-panel-caption">How the homepage evolved</figcaption>
+                  <ol className="d4a-steps">
+                    {EVOLUTION.map(s => (
+                      <li key={s.label} className="d4a-step">
+                        <BrowserWindow src={s.src} alt={s.alt} />
+                        <div className="d4a-step-copy">
+                          <p className="d4a-step-label">{s.label}</p>
+                          <p className="d4a-step-text">{s.text}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </figure>
+                <Modules caption="The final homepage system" modules={FINAL} />
+              </div>
+            </section>
+
+            {/* ── Reflection ── */}
+            <section className="fcs-section ck-section" id="reflection">
+              <div className="ck-group">
+                <span className="fcs-section-label">Reflection</span>
+                <h2 className="fcs-section-heading">
+                  Designing with disabled students, not just for them, shaped every decision.
+                </h2>
+                <Stats items={[
+                  { to: 2, text: 'Mockups designed and shipped to UW' },
+                  { to: 4, text: 'Homepage iterations' },
+                  { to: 1, text: 'Claude skill for screen-reader tagging' },
+                ]} />
+                <p className="fcs-section-body">
+                  AccessComputing taught me that accessible design starts long before contrast checks, with whose voices shape
+                  the problem in the first place. Next, we hand the redesign to UW’s web team and design the remaining pages,
+                  while I carry these methods into PACE, a tool helping computing faculty choose accessible software.
+                </p>
+              </div>
             </section>
 
             <div className="fcs-divider fcs-divider--section" />

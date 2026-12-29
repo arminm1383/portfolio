@@ -1,15 +1,14 @@
 import { Link } from 'react-router-dom'
 import LoopVideo from './LoopVideo'
-import UwGraphic from './UwGraphic'
 import { WORKS, upNextAfter, cursorFor, type Work, type WorkKey } from '../lib/works'
 
 // "Up Next": the two works after this case study in the landing's reading order (lib/works.ts), as the landing shows
 // them: its looping clip (or the still), the same title and subtext, and the same link and cursor (case study, devpost, or coming soon).
 function UpNextCard({ work }: { work: WorkKey }) {
   const w: Work = WORKS[work]
-  const media = w.video
-    ? <LoopVideo src={w.video} label={w.alt} />
-    : w.graphic === 'uw' ? <UwGraphic label={w.alt} />
+  const video = w.upNextVideo ?? w.video
+  const media = video
+    ? <LoopVideo src={video} label={w.alt} />
     : <img src={w.artwork} alt={w.alt} decoding="async" draggable={false} />
 
   const props = {

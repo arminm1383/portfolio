@@ -1,15 +1,15 @@
+import { createPortal } from 'react-dom'
 import { Link, useLocation } from 'react-router-dom'
 import './PageCrumbs.css'
 import './TopNavbar.css'
 import { CrumbChipBody, CrumbSep } from './PageCrumbs'
 import { CASE_CRUMBS, type CaseCrumbKey } from '../lib/crumbs'
-import { useScrollReveal } from '../lib/useScrollReveal'
 import { useTransitionNavigate } from '../lib/pageTransition'
 
 // Figma "nav_head" (2594:75884): the landing's breadcrumb, "home ›" then this case study's chip (the Default variant,
-// no chip, where a page has none). Shown at the top, on scroll-up and once scrolling pauses; hidden while scrolling down.
+// no chip, where a page has none). Always in view and static: portalled to <body> so the page's load fade and route
+// transitions never move or hide it.
 export default function TopNavbar({ page }: { page?: CaseCrumbKey }) {
-  const visible = useScrollReveal(true, 700)
   const { pathname } = useLocation()
   const go = useTransitionNavigate()
   const chip = page ? CASE_CRUMBS[page] : null
@@ -25,8 +25,8 @@ export default function TopNavbar({ page }: { page?: CaseCrumbKey }) {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  return (
-    <header className={`top-navbar${visible ? ' top-navbar--visible' : ''}`}>
+  return createPortal(
+    <header className="top-navbar">
       <nav className="page-crumbs page-crumbs--bar" aria-label="Breadcrumb">
         <Link to="/" className="page-crumbs-root" onClick={onHome}>home</Link>
         <CrumbSep />
@@ -36,6 +36,7 @@ export default function TopNavbar({ page }: { page?: CaseCrumbKey }) {
           </Link>
         )}
       </nav>
-    </header>
+    </header>,
+    document.body,
   )
 }
